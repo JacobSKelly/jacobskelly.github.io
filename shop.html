@@ -496,6 +496,8 @@ footer a{
 .gateway-controls button:hover{background:#ededed;}
 .gateway-controls span{font-size:.75rem;min-width:3.5em;text-align:center;}
 @media (pointer:coarse){.gateway-controls button{min-width:44px;min-height:44px;}}
+.gateway-crop{display:block;width:100%;height:100%;overflow:hidden;}
+.gateway-crop[hidden], img[hidden]#gatewayPhoto, img[hidden]#gatewayFull{display:none!important;}
 </style>
 </head>
 <body>
@@ -828,12 +830,16 @@ footer a{
         <div class="product-card">
           <div class="product-image-frame gateway-frame">
             <a href="gateway.html" id="gatewayLink" aria-label="View The Gateway, 2026" style="display:block;width:100%;height:100%;">
-              <img id="gatewayPhoto" src="images/gateway/gateway-02.webp" alt="The Gateway: framed work on the wall" loading="lazy">
+              <img id="gatewayPhoto" src="images/gateway/gateway-02.webp" alt="The Gateway: framed work on the wall" loading="lazy" hidden>
+            <svg id="gatewayShopCrop" class="gateway-crop" viewBox="31 185 557 745" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Gateway: artwork-only crop of the white paper and holographic hearts">
+        <defs><clipPath id="gatewayShopCropClip"><rect x="31" y="185" width="557" height="745"/></clipPath></defs>
+        <image href="images/gateway/gateway-04.webp" width="619" height="1100" clip-path="url(#gatewayShopCropClip)"/>
+      </svg>
             </a>
           </div>
           <div class="carousel-controls gateway-controls" aria-label="Gateway photos">
             <button type="button" id="gatewayPrev" aria-label="Previous Gateway photo">←</button>
-            <span id="gatewayCount" aria-live="polite">1 / 11</span>
+            <span id="gatewayCount" aria-live="polite">1 / 12</span>
             <button type="button" id="gatewayNext" aria-label="Next Gateway photo">→</button>
           </div>
           <div class="product-info">
@@ -976,14 +982,17 @@ if (location.hash === "#original-works") {
 }
 
 {
-  const photos = [[2,22,"framed work on the wall"],[1,60,"close view of the black frame"],[3,34,"wider installation view"],[4,53,"close view of the framed work"],[5,61,"surface detail 1"],[6,12,"surface detail 2"],[7,98,"surface detail 3"],[8,32,"surface detail 4"],[9,68,"surface detail 5"],[10,77,"surface detail 6"],[11,65,"surface detail 7"]];
+  const photos = [[4,50,"paper surface without the frame",true],[4,53,"close view of the framed work"],[1,60,"close view of the black frame"],[2,22,"framed work on the wall"],[3,34,"wider installation view"],[5,61,"surface detail 1"],[6,12,"surface detail 2"],[7,98,"surface detail 3"],[8,32,"surface detail 4"],[9,68,"surface detail 5"],[10,77,"surface detail 6"],[11,65,"surface detail 7"]];
   let imageIndex = 0;
   const photo = document.getElementById("gatewayPhoto");
+  const cropped = document.getElementById("gatewayShopCrop");
   const link = document.getElementById("gatewayLink");
   const count = document.getElementById("gatewayCount");
   function turnGateway(dir){
     imageIndex = (imageIndex + dir + photos.length) % photos.length;
-    const [file, vertical, description] = photos[imageIndex];
+    const [file, vertical, description, isCrop] = photos[imageIndex];
+    cropped.toggleAttribute("hidden", !isCrop);
+    photo.hidden = !!isCrop;
     photo.src = "images/gateway/gateway-" + String(file).padStart(2,"0") + ".webp";
     photo.style.objectPosition = "50% " + vertical + "%";
     photo.alt = "The Gateway: " + description;
