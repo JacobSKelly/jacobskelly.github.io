@@ -505,6 +505,11 @@ footer a{
   #booksPanel .product-note{flex:0 0 2.6em;}
 }
 
+.print-gallery-link{display:block;}
+.print-gallery-link:focus-visible{
+  outline:2px solid #111;
+  outline-offset:-3px;
+}
 </style>
 </head>
 <body>
@@ -569,11 +574,9 @@ footer a{
       <div class="product" id="nutPrint">
         <div class="product-card">
           <div class="product-image-frame">
-            <div class="product-track" data-full-link="layer8.html">
-              <div class="product-slide">
-                <img src="https://phfinal.s3.eu-west-2.amazonaws.com/smallnut.jpg" alt="Nut, 2025" loading="lazy" style="object-fit:contain;object-position:center">
-              </div>
-            </div>
+            <a class="product-slide print-gallery-link" href="layer8.html" aria-label="View Nut, 2025 full size">
+              <img src="https://phfinal.s3.eu-west-2.amazonaws.com/smallnut.jpg" alt="Nut, 2025" loading="lazy" style="object-fit:contain;object-position:center">
+            </a>
           </div>
 
           <div class="carousel-controls hidden">
@@ -589,18 +592,16 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Double-click to view the artwork.</p>
+          <p class="product-note">View full-size artwork.</p>
         </div>
       </div>
 
       <div class="product" id="nearlySixEggsPrint">
         <div class="product-card">
           <div class="product-image-frame">
-            <div class="product-track" data-full-link="layer4.html">
-              <div class="product-slide">
-                <img src="https://phfinal.s3.eu-west-2.amazonaws.com/eggweb.png" alt="Nearly Six Eggs, 2026" loading="lazy" style="object-fit:contain;object-position:center">
-              </div>
-            </div>
+            <a class="product-slide print-gallery-link" href="layer4.html" aria-label="View Nearly Six Eggs, 2026 full size">
+              <img src="https://phfinal.s3.eu-west-2.amazonaws.com/eggweb.png" alt="Nearly Six Eggs, 2026" loading="lazy" style="object-fit:cover;object-position:left center">
+            </a>
           </div>
 
           <div class="carousel-controls hidden">
@@ -616,7 +617,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Double-click to view the artwork.</p>
+          <p class="product-note">View full-size artwork.</p>
         </div>
       </div>
 
