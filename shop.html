@@ -350,7 +350,7 @@ header p{
 }
 
 .product-card:hover .product-note,
-.product-card:focus .product-note,
+.product-card:focus-within .product-note,
 .product:hover .product-note{
   opacity:1;
 }
@@ -516,6 +516,25 @@ footer a{
   outline:2px solid #111;
   outline-offset:-3px;
 }
+.photo-options button.carousel-dot{
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:24px;
+  border:0;
+  background:none;
+  cursor:pointer;
+}
+.photo-options button.carousel-dot::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border:1px solid #111;
+  border-radius:50%;
+  background:white;
+}
+.photo-options button.carousel-dot.active::before{background:#111;}
+.photo-options button.carousel-dot:focus-visible{outline:2px solid #111;}
 </style>
 </head>
 <body>
@@ -553,10 +572,10 @@ footer a{
       <div class="product">
         <div class="product-card">
           <div class="product-image-frame">
-            <div class="product-track" data-full-link="layer11.html">
-              <div class="product-slide">
+            <div class="product-track">
+              <a class="product-slide print-gallery-link" href="layer11.html">
                 <img src="images/thumbman.jpg" alt="Le Samouraï">
-              </div>
+              </a>
             </div>
           </div>
 
@@ -573,7 +592,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Double-click for full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -598,7 +617,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">View full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -623,7 +642,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">View full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -648,7 +667,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">View full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -673,7 +692,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">View full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -695,7 +714,7 @@ footer a{
               <a href="https://square.link/u/5kTyz3mx" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy No Smoking A1 poster on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">View full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -717,7 +736,7 @@ footer a{
               <a href="https://square.link/u/PbXTEFmW" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Kiss the Ring A5 print on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">View full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -739,7 +758,7 @@ footer a{
               <a href="https://square.link/u/gTRhX3hh" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Mercury A6 print on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">View full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -753,23 +772,23 @@ footer a{
       <div class="product">
         <div class="product-card">
           <div class="product-image-frame">
-            <div class="product-track" data-full-link="layer4.html">
-              <div class="product-slide">
+            <div class="product-track">
+              <a class="product-slide print-gallery-link" href="layer4.html">
                 <img src="images/eggsblack.png" alt="Black T, Nearly Six Eggs">
-              </div>
-              <div class="product-slide">
+              </a>
+              <a class="product-slide print-gallery-link" href="layer4.html" tabindex="-1" aria-hidden="true">
                 <img src="images/thumbnailegg.jpg" alt="Black T, Nearly Six Eggs">
-              </div>
-              <div class="product-slide">
+              </a>
+              <a class="product-slide print-gallery-link" href="layer4.html" tabindex="-1" aria-hidden="true">
                 <img src="images/eggsblack2.png" alt="Black T, Nearly Six Eggs">
-              </div>
+              </a>
             </div>
           </div>
 
-          <div class="carousel-controls">
-            <span class="carousel-dot active"></span>
-            <span class="carousel-dot"></span>
-            <span class="carousel-dot"></span>
+          <div class="carousel-controls photo-options" role="group" aria-label="Product photos">
+            <button type="button" class="carousel-dot active" aria-label="Show photo 1" aria-pressed="true"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 2" aria-pressed="false"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 3" aria-pressed="false"></button>
           </div>
 
           <div class="product-info">
@@ -781,30 +800,30 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Double-click for full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
       <div class="product">
         <div class="product-card">
           <div class="product-image-frame">
-            <div class="product-track" data-full-link="layer5.html">
-              <div class="product-slide">
+            <div class="product-track">
+              <a class="product-slide print-gallery-link" href="layer5.html">
                 <img src="images/mercury1.png" alt="Black T, Mercury">
-              </div>
-              <div class="product-slide">
+              </a>
+              <a class="product-slide print-gallery-link" href="layer5.html" tabindex="-1" aria-hidden="true">
                 <img src="images/mercury2.png" alt="Black T, Mercury">
-              </div>
-              <div class="product-slide">
+              </a>
+              <a class="product-slide print-gallery-link" href="layer5.html" tabindex="-1" aria-hidden="true">
                 <img src="images/mercury3.png" alt="Black T, Mercury">
-              </div>
+              </a>
             </div>
           </div>
 
-          <div class="carousel-controls">
-            <span class="carousel-dot active"></span>
-            <span class="carousel-dot"></span>
-            <span class="carousel-dot"></span>
+          <div class="carousel-controls photo-options" role="group" aria-label="Product photos">
+            <button type="button" class="carousel-dot active" aria-label="Show photo 1" aria-pressed="true"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 2" aria-pressed="false"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 3" aria-pressed="false"></button>
           </div>
 
           <div class="product-info">
@@ -816,30 +835,30 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Double-click for full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
       <div class="product">
         <div class="product-card">
           <div class="product-image-frame">
-            <div class="product-track" data-full-link="layer11.html">
-              <div class="product-slide">
+            <div class="product-track">
+              <a class="product-slide print-gallery-link" href="layer11.html">
                 <img src="images/thumbsamx2.png" alt="Eco White T, Le Samouraï">
-              </div>
-              <div class="product-slide">
+              </a>
+              <a class="product-slide print-gallery-link" href="layer11.html" tabindex="-1" aria-hidden="true">
                 <img src="images/thumbsamx1.png" alt="Eco White T, Le Samouraï">
-              </div>
-              <div class="product-slide">
+              </a>
+              <a class="product-slide print-gallery-link" href="layer11.html" tabindex="-1" aria-hidden="true">
                 <img src="images/thumbsamx.png" alt="Eco White T, Le Samouraï">
-              </div>
+              </a>
             </div>
           </div>
 
-          <div class="carousel-controls">
-            <span class="carousel-dot active"></span>
-            <span class="carousel-dot"></span>
-            <span class="carousel-dot"></span>
+          <div class="carousel-controls photo-options" role="group" aria-label="Product photos">
+            <button type="button" class="carousel-dot active" aria-label="Show photo 1" aria-pressed="true"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 2" aria-pressed="false"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 3" aria-pressed="false"></button>
           </div>
 
           <div class="product-info">
@@ -851,7 +870,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Double-click for full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -865,10 +884,10 @@ footer a{
       <div class="product">
         <div class="product-card">
           <div class="product-image-frame">
-            <div class="product-track" data-full-link="layer12.html">
-              <div class="product-slide">
+            <div class="product-track">
+              <a class="product-slide print-gallery-link" href="layer12.html">
                 <img src="images/ambulancelandthumb.jpg" alt="Ambuland Land 2025">
-              </div>
+              </a>
             </div>
           </div>
 
@@ -885,17 +904,17 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Double-click for full-size artwork.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
       <div class="product">
         <div class="product-card">
           <div class="product-image-frame">
-            <div class="product-track" data-full-link="day-0-999.html">
-              <div class="product-slide">
+            <div class="product-track">
+              <a class="product-slide print-gallery-link" href="day-0-999.html">
                 <img src="images/day-0-999-thumb.webp" alt="Day 0 - 999">
-              </div>
+              </a>
             </div>
           </div>
 
@@ -912,7 +931,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Double-click to read the preview.</p>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -946,6 +965,7 @@ footer a{
               <a href="https://square.link/u/t2W8noiz" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy The Gateway, 2026 on Square">Buy</a>
             </div>
           </div>
+          <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
 
@@ -1019,52 +1039,25 @@ if (location.hash === "#original-works") {
   document.getElementById("gatewayNext").addEventListener("click", () => turnGateway(1));
 }
 
-document.querySelectorAll("#printsPanel .product, #apparelPanel .product, #booksPanel .product").forEach(product => {
+document.querySelectorAll("#apparelPanel .product").forEach(product => {
   const track = product.querySelector(".product-track");
-  if(!track){ return; }
+  if (!track) return;
+  const slides = track.querySelectorAll("a.product-slide");
+  const buttons = product.querySelectorAll("button.carousel-dot");
+  if (slides.length < 2 || slides.length !== buttons.length) return;
 
-  const slides = product.querySelectorAll(".product-slide");
-  const dotsWrap = product.querySelector(".carousel-controls");
-  const dots = product.querySelectorAll(".carousel-dot");
-  const fullLink = track.getAttribute("data-full-link");
-  let current = 0;
-  let clickTimer = null;
-
-  if(slides.length > 1){
-    dotsWrap.classList.remove("hidden");
-  }
-
-  function updateCarousel(index){
-    current = index;
+  buttons.forEach((button, index) => button.addEventListener("click", () => {
     track.style.transform = `translateX(-${index * 100}%)`;
-    dots.forEach((dot, i) => {
+    slides.forEach((slide, i) => {
+      slide.tabIndex = i === index ? 0 : -1;
+      if (i === index) slide.removeAttribute("aria-hidden");
+      else slide.setAttribute("aria-hidden", "true");
+    });
+    buttons.forEach((dot, i) => {
       dot.classList.toggle("active", i === index);
+      dot.setAttribute("aria-pressed", String(i === index));
     });
-  }
-
-  function nextSlide(){
-    if(slides.length < 2) return;
-    const next = (current + 1) % slides.length;
-    updateCarousel(next);
-  }
-
-  track.querySelectorAll("img").forEach(img => {
-    img.addEventListener("click", () => {
-      if(clickTimer) return;
-
-      clickTimer = setTimeout(() => {
-        nextSlide();
-        clickTimer = null;
-      }, 250);
-    });
-
-    img.addEventListener("dblclick", (e) => {
-      e.preventDefault();
-      clearTimeout(clickTimer);
-      clickTimer = null;
-      window.location.href = fullLink;
-    });
-  });
+  }));
 });
 
 /* TITLE OVERFLOW / SCROLL */
