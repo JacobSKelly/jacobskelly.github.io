@@ -287,6 +287,12 @@ font-size:0.68rem;
 
 }
 
+/* Fit the extra archive link without adding a header row on phones. */
+@media (min-width:390px) and (max-width:480px){
+  header .controls-line a{margin-inline:0.5px;}
+  header .controls-line .separator{margin-inline:0;}
+}
+
 /* DESKTOP */
 
 @media(min-width:769px){
@@ -325,6 +331,8 @@ margin-bottom:2px;
 <h1>Jacob Samuel Kelly</h1>
 
 <div class="controls-line">
+  <a href="art-archive/" aria-label="Art archive">archive</a>
+  <span class="separator">/</span>
   <a id="galleryBtn">gallery</a>
   <span class="separator">/</span>
   <a id="booksBtn">books</a>
