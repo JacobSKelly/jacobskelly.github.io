@@ -499,6 +499,14 @@ footer a{
 .gateway-crop{display:block;width:100%;height:100%;overflow:hidden;}
 .gateway-crop[hidden], img[hidden]#gatewayPhoto, img[hidden]#gatewayFull{display:none!important;}
 .square-button.coming-soon{cursor:default;pointer-events:none;}
+/* Keep the side-by-side book buttons on the same baseline as details wrap. */
+@media(min-width:769px){
+  #booksPanel .gallery{align-items:stretch;}
+  #booksPanel .product-info{flex:1 0 auto;}
+  #booksPanel .square-wrap{grid-row:-2;}
+  #booksPanel .product-note{flex:0 0 2.6em;}
+}
+
 </style>
 </head>
 <body>
@@ -813,7 +821,8 @@ footer a{
 
           <div class="product-info">
             <p class="product-title"><span class="product-title-text">Day 0 - 999</span></p>
-            <p class="product-type">Book · £65 including UK postage · printed to order</p>
+            <p class="product-price">£65</p>
+            <p class="product-type">Book · UK postage included · printed to order</p>
             <div class="square-wrap">
               <a href="https://square.link/u/wQf43d70" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Day 0 - 999 on Square">Buy</a>
             </div>
