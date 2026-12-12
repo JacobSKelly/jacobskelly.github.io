@@ -206,111 +206,19 @@
 
     const TOTAL_LOGICAL_PAGES = 16;
 
-    // Working raster for decay logic
     const PAGE_PIXEL_WIDTH = 1746;
     const PAGE_PIXEL_HEIGHT = 2478;
-    const PIXELS_PER_PAGE = PAGE_PIXEL_WIDTH * PAGE_PIXEL_HEIGHT;
-    const TOTAL_PIXELS = TOTAL_LOGICAL_PAGES * PIXELS_PER_PAGE;
-
-    // Reset to now-ish as requested. Change this later if you want a different fixed public start.
-    const START_DATE = new Date("2026-03-20T00:00:00Z");
-    const END_DATE   = new Date("2036-03-20T00:00:00Z");
-
-    const SEED = 2097152;
-
-    // Secret modes
-    const DEMO_DURATION_MS = 60000;
-    let demoMode = false;
-    let cleanMode = false;
-    let demoStartTime = 0;
-    let demoRAF = null;
-    let aKeyDown = false;
-    let cKeyDown = false;
 
     const stage = document.getElementById("bookStage");
     const hint = document.getElementById("hint");
 
     let pdfDoc = null;
-    const pageBaseImageDataCache = new Map();
 
     let mode = "cover";
     let currentLeftPage = 2;
 
     function setHint(text){
       hint.textContent = text || "";
-    }
-
-    function clamp(n, min, max){
-      return Math.max(min, Math.min(max, n));
-    }
-
-    function lerp(a, b, t){
-      return a + (b - a) * t;
-    }
-
-    function smoothstep(t){
-      return t * t * (3 - 2 * t);
-    }
-
-    function easeInCubic(t){
-      return t * t * t;
-    }
-
-    function easeInSeptic(t){
-      return t * t * t * t * t * t * t;
-    }
-
-    function totalHours(){
-      return Math.floor((END_DATE - START_DATE) / 3600000);
-    }
-
-    function elapsedHours(){
-      const now = Date.now();
-      if (now <= START_DATE.getTime()) return 0;
-      if (now >= END_DATE.getTime()) return totalHours();
-      return Math.floor((now - START_DATE.getTime()) / 3600000);
-    }
-
-    function artworkPixelsToBlackNow(){
-      const hours = elapsedHours();
-      const total = totalHours();
-
-      if (hours <= 0) return 0;
-      if (hours >= total) return TOTAL_PIXELS;
-
-      // Slow start so first months stay subtle
-      const progress = hours / total;
-      const eased = easeInCubic(progress);
-
-      return Math.floor(eased * TOTAL_PIXELS);
-    }
-
-    function demoPixelsToBlackNow(){
-      if (!demoMode) return 0;
-
-      const elapsed = performance.now() - demoStartTime;
-      const progress = clamp(elapsed / DEMO_DURATION_MS, 0, 1);
-
-      // Extra slow start for demo mode
-      const eased = easeInSeptic(progress);
-
-      return Math.floor(eased * TOTAL_PIXELS);
-    }
-
-    function activePixelsToBlackNow(){
-      if (cleanMode) {
-        return 0;
-      }
-
-      if (demoMode) {
-        return Math.max(artworkPixelsToBlackNow(), demoPixelsToBlackNow());
-      }
-
-      return artworkPixelsToBlackNow();
-    }
-
-    function activeThresholdNow(){
-      return activePixelsToBlackNow() / TOTAL_PIXELS;
     }
 
     // PDF is backwards, so logical page 1 is final PDF page
@@ -354,172 +262,17 @@
       return { w, h };
     }
 
-    function hash01(n){
-      let x = (n ^ SEED) >>> 0;
-      x ^= x >>> 16;
-      x = Math.imul(x, 0x7feb352d);
-      x ^= x >>> 15;
-      x = Math.imul(x, 0x846ca68b);
-      x ^= x >>> 16;
-      return x / 4294967296;
-    }
-
-    function hash2D(ix, iy, seed){
-      let n = (
-        Math.imul(ix, 374761393) ^
-        Math.imul(iy, 668265263) ^
-        Math.imul(seed, 1446647)
-      ) >>> 0;
-      return hash01(n);
-    }
-
-    function valueNoise2D(x, y, seed){
-      const x0 = Math.floor(x);
-      const y0 = Math.floor(y);
-      const x1 = x0 + 1;
-      const y1 = y0 + 1;
-
-      const tx = smoothstep(x - x0);
-      const ty = smoothstep(y - y0);
-
-      const v00 = hash2D(x0, y0, seed);
-      const v10 = hash2D(x1, y0, seed);
-      const v01 = hash2D(x0, y1, seed);
-      const v11 = hash2D(x1, y1, seed);
-
-      const a = lerp(v00, v10, tx);
-      const b = lerp(v01, v11, tx);
-
-      return lerp(a, b, ty);
-    }
-
-    function organicScore(x, y, logicalPage){
-      const pageSeed = SEED + logicalPage * 977;
-
-      const warpA = valueNoise2D(x / 260, y / 260, pageSeed + 11);
-      const warpB = valueNoise2D(x / 110, y / 110, pageSeed + 23);
-
-      const wx = x + (warpA - 0.5) * 180 + (warpB - 0.5) * 60;
-      const wy = y
-        + (valueNoise2D(x / 240, y / 240, pageSeed + 37) - 0.5) * 180
-        + (valueNoise2D(x / 95,  y / 95,  pageSeed + 41) - 0.5) * 60;
-
-      const large  = valueNoise2D(wx / 320, wy / 320, pageSeed + 101);
-      const medium = valueNoise2D(wx / 120, wy / 120, pageSeed + 211);
-      const small  = valueNoise2D(wx / 42,  wy / 42,  pageSeed + 307);
-
-      const pageOffset = (logicalPage - 1) * PIXELS_PER_PAGE;
-      const pixelIndex = y * PAGE_PIXEL_WIDTH + x;
-      const fine = hash01(pageOffset + pixelIndex + pageSeed * 13);
-
-      // Mixed random + clusters so it feels less gridded
-      return clamp(
-        fine   * 0.45 +
-        small  * 0.20 +
-        medium * 0.22 +
-        large  * 0.13,
-        0,
-        1
-      );
-    }
-
-    async function getBasePageImageData(logicalPage){
-      if (pageBaseImageDataCache.has(logicalPage)) {
-        return pageBaseImageDataCache.get(logicalPage);
-      }
-
-      const pdfPageNumber = logicalToPdfPage(logicalPage);
-      const page = await pdfDoc.getPage(pdfPageNumber);
-
+    async function renderLogicalPageIntoCanvas(logicalPage, canvas){
+      const page = await pdfDoc.getPage(logicalToPdfPage(logicalPage));
       const viewport = page.getViewport({ scale: 1 });
+      const scale = Math.max(PAGE_PIXEL_WIDTH / viewport.width, PAGE_PIXEL_HEIGHT / viewport.height);
 
-      const renderScale = Math.max(
-        PAGE_PIXEL_WIDTH / viewport.width,
-        PAGE_PIXEL_HEIGHT / viewport.height
-      );
-
-      const renderViewport = page.getViewport({ scale: renderScale });
-
-      const tempCanvas = document.createElement("canvas");
-      tempCanvas.width = Math.ceil(renderViewport.width);
-      tempCanvas.height = Math.ceil(renderViewport.height);
-
-      const tempCtx = tempCanvas.getContext("2d", { willReadFrequently: true });
-
+      canvas.width = PAGE_PIXEL_WIDTH;
+      canvas.height = PAGE_PIXEL_HEIGHT;
       await page.render({
-        canvasContext: tempCtx,
-        viewport: renderViewport
+        canvasContext: canvas.getContext("2d"),
+        viewport: page.getViewport({ scale })
       }).promise;
-
-      const baseCanvas = document.createElement("canvas");
-      baseCanvas.width = PAGE_PIXEL_WIDTH;
-      baseCanvas.height = PAGE_PIXEL_HEIGHT;
-
-      const baseCtx = baseCanvas.getContext("2d", { willReadFrequently: true });
-      baseCtx.drawImage(tempCanvas, 0, 0, PAGE_PIXEL_WIDTH, PAGE_PIXEL_HEIGHT);
-
-      const imageData = baseCtx.getImageData(0, 0, PAGE_PIXEL_WIDTH, PAGE_PIXEL_HEIGHT);
-      pageBaseImageDataCache.set(logicalPage, imageData);
-      return imageData;
-    }
-
-    function applyDecayToImageData(sourceImageData, logicalPage, threshold){
-      const output = new ImageData(
-        new Uint8ClampedArray(sourceImageData.data),
-        sourceImageData.width,
-        sourceImageData.height
-      );
-
-      if (threshold <= 0) {
-        return output;
-      }
-
-      if (threshold >= 1) {
-        const d = output.data;
-        for (let i = 0; i < d.length; i += 4) {
-          d[i] = 0;
-          d[i + 1] = 0;
-          d[i + 2] = 0;
-          d[i + 3] = 255;
-        }
-        return output;
-      }
-
-      const data = output.data;
-
-      for (let y = 0; y < PAGE_PIXEL_HEIGHT; y++) {
-        const rowBase = y * PAGE_PIXEL_WIDTH;
-
-        for (let x = 0; x < PAGE_PIXEL_WIDTH; x++) {
-          const pagePixelIndex = rowBase + x;
-          const score = organicScore(x, y, logicalPage);
-
-          if (score < threshold) {
-            const i = pagePixelIndex * 4;
-            data[i] = 0;
-            data[i + 1] = 0;
-            data[i + 2] = 0;
-            data[i + 3] = 255;
-          }
-        }
-      }
-
-      return output;
-    }
-
-    async function renderLogicalPageIntoCanvas(logicalPage, visibleCanvas){
-      const baseImageData = await getBasePageImageData(logicalPage);
-      const finalImageData = applyDecayToImageData(
-        baseImageData,
-        logicalPage,
-        activeThresholdNow()
-      );
-
-      visibleCanvas.width = PAGE_PIXEL_WIDTH;
-      visibleCanvas.height = PAGE_PIXEL_HEIGHT;
-
-      const ctx = visibleCanvas.getContext("2d", { willReadFrequently: true });
-      ctx.putImageData(finalImageData, 0, 0);
     }
 
     async function makePageWrap(logicalPage, className, displayW, displayH){
@@ -535,21 +288,7 @@
       await renderLogicalPageIntoCanvas(logicalPage, canvas);
 
       wrap.dataset.logicalPage = logicalPage;
-      wrap._canvas = canvas;
       return wrap;
-    }
-
-    async function refreshVisibleCanvases(){
-      const wraps = stage.querySelectorAll(".page-wrap");
-      const tasks = [];
-
-      wraps.forEach((wrap) => {
-        if (!wrap._canvas) return;
-        const logicalPage = Number(wrap.dataset.logicalPage);
-        tasks.push(renderLogicalPageIntoCanvas(logicalPage, wrap._canvas));
-      });
-
-      await Promise.all(tasks);
     }
 
     async function renderCover(){
@@ -671,58 +410,12 @@
       }
     }
 
-    function startDemoMode(){
-      if (demoMode) return;
-      demoMode = true;
-      demoStartTime = performance.now();
-      tickDemo();
-    }
-
-    function stopDemoMode(){
-      demoMode = false;
-      if (demoRAF) {
-        cancelAnimationFrame(demoRAF);
-        demoRAF = null;
-      }
-      refreshVisibleCanvases();
-    }
-
-    function tickDemo(){
-      if (!demoMode) return;
-
-      refreshVisibleCanvases().finally(() => {
-        const elapsed = performance.now() - demoStartTime;
-
-        if (!demoMode || elapsed >= DEMO_DURATION_MS) {
-          demoMode = false;
-          demoRAF = null;
-          refreshVisibleCanvases();
-          return;
-        }
-
-        demoRAF = requestAnimationFrame(tickDemo);
-      });
-    }
-
     window.addEventListener("resize", () => {
       if (pdfDoc) renderBook();
     });
 
     window.addEventListener("keydown", (e) => {
       if (!pdfDoc) return;
-
-      if ((e.key === "a" || e.key === "A") && !aKeyDown) {
-        aKeyDown = true;
-        startDemoMode();
-        return;
-      }
-
-      if ((e.key === "c" || e.key === "C") && !cKeyDown) {
-        cKeyDown = true;
-        cleanMode = true;
-        refreshVisibleCanvases();
-        return;
-      }
 
       if (mode === "cover") {
         if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
@@ -758,27 +451,6 @@
         }
         renderBook();
       }
-    });
-
-    window.addEventListener("keyup", (e) => {
-      if (e.key === "a" || e.key === "A") {
-        aKeyDown = false;
-        stopDemoMode();
-      }
-
-      if (e.key === "c" || e.key === "C") {
-        cKeyDown = false;
-        cleanMode = false;
-        refreshVisibleCanvases();
-      }
-    });
-
-    window.addEventListener("blur", () => {
-      aKeyDown = false;
-      cKeyDown = false;
-      cleanMode = false;
-      stopDemoMode();
-      refreshVisibleCanvases();
     });
 
     loadPDF();
