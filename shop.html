@@ -496,13 +496,26 @@ footer a{
 @media (pointer:coarse){.gateway-controls button{min-width:44px;min-height:44px;}}
 .gateway-crop{display:block;width:100%;height:100%;overflow:hidden;}
 .gateway-crop[hidden], img[hidden]#gatewayPhoto, img[hidden]#gatewayFull{display:none!important;}
-.square-button.coming-soon{cursor:default;pointer-events:none;}
-/* Keep the side-by-side book buttons on the same baseline as details wrap. */
+/* Align actions across each desktop row, even when details wrap. */
 @media(min-width:769px){
-  #booksPanel .gallery{align-items:stretch;}
-  #booksPanel .product-info{flex:1 0 auto;}
-  #booksPanel .square-wrap{grid-row:-2;}
-  #booksPanel .product-note{flex:0 0 2.6em;}
+  .shop-panel .gallery{align-items:stretch;}
+  .shop-panel .product-card{position:relative;padding-bottom:36px;}
+  .shop-panel .product-info{flex:1 0 auto;}
+  .shop-panel .square-wrap{grid-row:-2;}
+  .shop-panel .product-note{
+    position:absolute;
+    inset:auto 0 0;
+    height:2.6em;
+    margin:0;
+  }
+}
+.shop-panel a.square-button{min-width:56px;}
+.checkout-pending{
+  display:inline-flex;
+  min-height:24px;
+  align-items:center;
+  color:#666;
+  font-size:11px;
 }
 
 .print-gallery-link{display:block;}
@@ -638,7 +651,7 @@ footer a{
             <p class="product-price">£20 · UK postage included</p>
             <p class="product-type">A3 art print (297 × 420 mm) · 170 gsm silk paper · colour front, greyscale back</p>
             <div class="square-wrap">
-              <span class="square-button coming-soon">Coming soon</span>
+              <span class="checkout-pending">Checkout link pending</span>
             </div>
           </div>
 
@@ -734,17 +747,6 @@ footer a{
             </div>
           </div>
           <p class="product-note">View full-size artwork.</p>
-        </div>
-      </div>
-
-      <div class="product placeholder">
-        <div class="product-card">
-          <div class="product-image-frame"><div class="placeholder-thumb">Coming Soon</div></div>
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Print 09</span></p>
-            <p class="product-type">Coming Soon</p>
-          </div>
-          <p class="product-note">More works will appear here.</p>
         </div>
       </div>
 
@@ -951,94 +953,6 @@ footer a{
               <a href="https://square.link/u/t2W8noiz" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy The Gateway, 2026 on Square">Buy</a>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="product placeholder">
-        <div class="product-card">
-          <div class="product-image-frame"><div class="placeholder-thumb">Coming Soon</div></div>
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Original 02</span></p>
-            <p class="product-type">Coming Soon</p>
-          </div>
-          <p class="product-note">More works will appear here.</p>
-        </div>
-      </div>
-
-      <div class="product placeholder">
-        <div class="product-card">
-          <div class="product-image-frame"><div class="placeholder-thumb">Coming Soon</div></div>
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Original 03</span></p>
-            <p class="product-type">Coming Soon</p>
-          </div>
-          <p class="product-note">More works will appear here.</p>
-        </div>
-      </div>
-
-      <div class="product placeholder">
-        <div class="product-card">
-          <div class="product-image-frame"><div class="placeholder-thumb">Coming Soon</div></div>
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Original 04</span></p>
-            <p class="product-type">Coming Soon</p>
-          </div>
-          <p class="product-note">More works will appear here.</p>
-        </div>
-      </div>
-
-      <div class="product placeholder">
-        <div class="product-card">
-          <div class="product-image-frame"><div class="placeholder-thumb">Coming Soon</div></div>
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Original 05</span></p>
-            <p class="product-type">Coming Soon</p>
-          </div>
-          <p class="product-note">More works will appear here.</p>
-        </div>
-      </div>
-
-      <div class="product placeholder">
-        <div class="product-card">
-          <div class="product-image-frame"><div class="placeholder-thumb">Coming Soon</div></div>
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Original 06</span></p>
-            <p class="product-type">Coming Soon</p>
-          </div>
-          <p class="product-note">More works will appear here.</p>
-        </div>
-      </div>
-
-      <div class="product placeholder">
-        <div class="product-card">
-          <div class="product-image-frame"><div class="placeholder-thumb">Coming Soon</div></div>
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Original 07</span></p>
-            <p class="product-type">Coming Soon</p>
-          </div>
-          <p class="product-note">More works will appear here.</p>
-        </div>
-      </div>
-
-      <div class="product placeholder">
-        <div class="product-card">
-          <div class="product-image-frame"><div class="placeholder-thumb">Coming Soon</div></div>
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Original 08</span></p>
-            <p class="product-type">Coming Soon</p>
-          </div>
-          <p class="product-note">More works will appear here.</p>
-        </div>
-      </div>
-
-      <div class="product placeholder">
-        <div class="product-card">
-          <div class="product-image-frame"><div class="placeholder-thumb">Coming Soon</div></div>
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Original 09</span></p>
-            <p class="product-type">Coming Soon</p>
-          </div>
-          <p class="product-note">More works will appear here.</p>
         </div>
       </div>
 
