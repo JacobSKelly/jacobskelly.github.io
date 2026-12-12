@@ -68,34 +68,32 @@ header p{
 
 /* TOP NAV */
 .shop-nav{
-  margin-top:10px;
-  margin-bottom:22px;
-  line-height:1.5;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  width:min(100%, 600px);
+  margin:16px auto 18px;
 }
-
 .shop-toggle{
   appearance:none;
-  background:none;
-  border:none;
-  font-family:Helvetica,Arial,sans-serif;
-  font-size:0.85rem;
+  background:#fff;
+  border:1px solid #222;
+  min-height:48px;
+  padding:8px 12px;
+  font:500 clamp(1rem, 1.4vw, 1.125rem)/1.2 Helvetica,Arial,sans-serif;
   color:#111;
   cursor:pointer;
-  padding:0;
 }
-
 .shop-toggle:hover{
-  text-decoration:underline;
+  background:#f2f2f2;
 }
-
 .shop-toggle.active{
-  text-decoration:underline;
+  background:#111;
+  color:#fff;
 }
-
-.shop-separator{
-  font-size:0.85rem;
-  color:#111;
-  margin:0 5px;
+.shop-toggle:focus-visible{
+  outline:2px solid #111;
+  outline-offset:3px;
 }
 
 /* HERO */
@@ -428,8 +426,8 @@ footer a{
   }
 
   .shop-nav{
-    padding:0 14px;
-    line-height:1.8;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    max-width:360px;
   }
 
   .hero{
@@ -519,15 +517,12 @@ footer a{
   <h1>Shop</h1>
   <p>The Fruit That Ate Itself</p>
 
-  <div class="shop-nav">
-    <button class="shop-toggle" data-target="printsPanel">Prints</button>
-    <span class="shop-separator">-</span>
-    <button class="shop-toggle" data-target="apparelPanel">Apparel</button>
-    <span class="shop-separator">-</span>
-    <button class="shop-toggle" data-target="booksPanel">Books</button>
-    <span class="shop-separator">-</span>
-    <button class="shop-toggle" data-target="originalPanel">Unique Works</button>
-  </div>
+  <nav class="shop-nav" aria-label="Shop categories">
+    <button class="shop-toggle" type="button" data-target="printsPanel" aria-controls="printsPanel" aria-expanded="false">Prints</button>
+    <button class="shop-toggle" type="button" data-target="apparelPanel" aria-controls="apparelPanel" aria-expanded="false">Apparel</button>
+    <button class="shop-toggle" type="button" data-target="booksPanel" aria-controls="booksPanel" aria-expanded="false">Books</button>
+    <button class="shop-toggle" type="button" data-target="originalPanel" aria-controls="originalPanel" aria-expanded="false">Unique Works</button>
+  </nav>
 </header>
 
 <section class="hero" id="hero">
@@ -1004,7 +999,10 @@ const hero = document.getElementById("hero");
 
 function closeAllPanels(){
   panels.forEach(panel => panel.classList.remove("show"));
-  toggleButtons.forEach(button => button.classList.remove("active"));
+  toggleButtons.forEach(button => {
+    button.classList.remove("active");
+    button.setAttribute("aria-expanded", "false");
+  });
 }
 
 toggleButtons.forEach(button => {
@@ -1018,6 +1016,7 @@ toggleButtons.forEach(button => {
     if(!isOpen){
       targetPanel.classList.add("show");
       button.classList.add("active");
+      button.setAttribute("aria-expanded", "true");
       hero.style.display = "none";
     }else{
       hero.style.display = "flex";
