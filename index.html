@@ -223,6 +223,29 @@ object-fit:cover;
 object-position:bottom center;
 }
 
+/* Let book covers respond without moving the grid. */
+.books a:focus-visible{
+  outline:2px solid currentColor;
+  outline-offset:4px;
+}
+
+@media (hover:hover) and (pointer:fine){
+  .books a{
+    transition:transform 160ms ease,box-shadow 160ms ease;
+  }
+  .books a:hover{
+    position:relative;
+    z-index:1;
+    transform:translateY(-2px) scale(1.02);
+    box-shadow:0 8px 22px rgba(0,0,0,.19);
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .books a{transition:none;}
+  .books a:hover{transform:none;}
+}
+
 /* MOBILE */
 
 @media(max-width:768px){
