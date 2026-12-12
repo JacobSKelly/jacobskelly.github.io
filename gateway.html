@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gateway 2026</title>
+
+<style>
+
+body{
+  display:flex;
+  margin:0;
+  font-family: Helvetica, Arial, sans-serif;
+  height:100vh;
+  overflow:hidden;
+  background:#000;
+  color:#fff;
+}
+
+/* LEFT PANEL */
+
+.info-container{
+  width:30%;
+  padding:40px;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  margin-top:20px;
+}
+
+.info-container h1{
+  margin:0 0 5px 0;
+  font-size:clamp(1.8rem,5vw,2.2em);
+  font-weight:900;
+}
+
+.info-container p{
+  margin:2px 0;
+  font-size:clamp(1rem,2.5vw,1.2em);
+  line-height:1.2;
+  font-weight:600;
+}
+
+/* BACK BUTTON */
+
+.back{
+  display:inline-block;
+  margin-bottom:20px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:bold;
+  letter-spacing:1px;
+  font-size:0.9rem;
+}
+
+/* IMAGE AREA */
+
+.image-area{
+  width:70%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  cursor:pointer;
+  overflow:hidden;
+}
+
+.image-area img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transition:transform 0.3s ease;
+}
+
+.image-area img:hover{
+  transform:scale(1.05);
+}
+
+/* MOBILE */
+
+@media (max-width:768px){
+
+  body{
+    flex-direction:column;
+    height:auto;
+  }
+
+  .info-container,
+  .image-area{
+    width:100%;
+    padding:20px;
+  }
+
+  .image-area{
+    height:50vh;
+  }
+
+}
+
+
+.image-area{flex-direction:column;box-sizing:border-box;padding:24px 24px 14px;cursor:default;gap:12px;}
+.gateway-view{width:100%;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;}
+.gateway-view img{display:block;object-fit:contain;transition:none;}
+.gateway-view img:hover{transform:none;}
+.gateway-controls{display:flex;align-items:center;gap:12px;margin:0;}
+.gateway-controls button{min-width:44px;min-height:44px;border:1px solid #666;border-radius:2px;background:#111;color:#fff;font:inherit;cursor:pointer;}
+.gateway-controls button:hover{background:#333;}
+.gateway-controls span{min-width:3.5em;text-align:center;font-size:.85rem;}
+@media(max-width:768px){body{overflow:auto;}.info-container{margin-top:0;}.image-area{padding:8px 20px 18px;height:70vh;}}
+</style>
+</head>
+<body>
+  <div class="info-container">
+    <a href="shop.html#original-works" class="back">← Back</a>
+    <h1>The Gateway <span style="font-size:0.8em;">2026</span></h1>
+    <p>Original work</p>
+  </div>
+  <main class="image-area">
+    <div class="gateway-view">
+      <img id="gatewayFull" src="images/gateway/gateway-02.webp" alt="The Gateway: framed work on the wall">
+    </div>
+    <nav class="gateway-controls" aria-label="The Gateway photos">
+      <button id="prev" type="button" aria-label="Previous photo">←</button>
+      <span id="count" aria-live="polite">1 / 11</span>
+      <button id="next" type="button" aria-label="Next photo">→</button>
+    </nav>
+  </main>
+<script>
+  const photos = [[2,22,"framed work on the wall"],[1,60,"close view of the black frame"],[3,34,"wider installation view"],[4,53,"close view of the framed work"],[5,61,"surface detail 1"],[6,12,"surface detail 2"],[7,98,"surface detail 3"],[8,32,"surface detail 4"],[9,68,"surface detail 5"],[10,77,"surface detail 6"],[11,65,"surface detail 7"]];
+  let current = 0;
+  const picture = document.getElementById("gatewayFull");
+  const count = document.getElementById("count");
+  function show(index){
+    current = (index + photos.length) % photos.length;
+    const [file,,desc]=photos[current];
+    picture.src = "images/gateway/gateway-" + String(file).padStart(2,"0") + ".webp";
+    picture.alt = "The Gateway: " + desc;
+    count.textContent = (current+1) + " / " + photos.length;
+  }
+  const match = /^#photo-(\d+)$/.exec(location.hash);
+  const start = match ? Number(match[1]) : 1;
+  if (start>1 && start<=photos.length) show(start-1);
+  document.getElementById("prev").addEventListener("click",()=>show(current-1));
+  document.getElementById("next").addEventListener("click",()=>show(current+1));
+  document.addEventListener("keydown",e=>{
+    if(e.key==="ArrowLeft"){e.preventDefault();show(current-1);}
+    if(e.key==="ArrowRight"){e.preventDefault();show(current+1);}
+  });
+</script>
+</body>
+</html>

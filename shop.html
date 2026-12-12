@@ -470,11 +470,17 @@ footer a{
     grid-column:1;
   }
 }
+.gateway-frame a:focus-visible{
+  outline:2px solid #111;
+  outline-offset:-3px;
+}
+.gateway-year{font-size:.82em;}
 .gateway-frame img{
   width:100%;
   height:100%;
   display:block;
-  object-fit:contain;
+  object-fit:cover;
+  object-position:50% 22%;
   background:#f5f5f5;
 }
 .gateway-controls button{
@@ -821,7 +827,9 @@ footer a{
       <div class="product" id="gatewayCard">
         <div class="product-card">
           <div class="product-image-frame gateway-frame">
-            <img id="gatewayPhoto" src="images/gateway/gateway-01.webp" alt="Gateway: framed front view" width="620" height="1100" loading="lazy">
+            <a href="gateway.html" id="gatewayLink" aria-label="View The Gateway, 2026" style="display:block;width:100%;height:100%;">
+              <img id="gatewayPhoto" src="images/gateway/gateway-02.webp" alt="The Gateway: framed work on the wall" loading="lazy">
+            </a>
           </div>
           <div class="carousel-controls gateway-controls" aria-label="Gateway photos">
             <button type="button" id="gatewayPrev" aria-label="Previous Gateway photo">←</button>
@@ -829,7 +837,7 @@ footer a{
             <button type="button" id="gatewayNext" aria-label="Next Gateway photo">→</button>
           </div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Gateway</span></p>
+            <p class="product-title"><span class="product-title-text">The Gateway <span class="gateway-year">2026</span></span></p>
             <p class="product-type">Original work</p>
           </div>
         </div>
@@ -968,16 +976,19 @@ if (location.hash === "#original-works") {
 }
 
 {
-  const names = ["framed front view","framed work on the wall","wider installation view","close view of the framed work","surface detail 1","surface detail 2","surface detail 3","surface detail 4","surface detail 5","surface detail 6","surface detail 7"];
+  const photos = [[2,22,"framed work on the wall"],[1,60,"close view of the black frame"],[3,34,"wider installation view"],[4,53,"close view of the framed work"],[5,61,"surface detail 1"],[6,12,"surface detail 2"],[7,98,"surface detail 3"],[8,32,"surface detail 4"],[9,68,"surface detail 5"],[10,77,"surface detail 6"],[11,65,"surface detail 7"]];
   let imageIndex = 0;
   const photo = document.getElementById("gatewayPhoto");
+  const link = document.getElementById("gatewayLink");
   const count = document.getElementById("gatewayCount");
   function turnGateway(dir){
-    imageIndex = (imageIndex + dir + names.length) % names.length;
-    const number = String(imageIndex + 1).padStart(2,"0");
-    photo.src = "images/gateway/gateway-" + number + ".webp";
-    photo.alt = "Gateway: " + names[imageIndex];
-    count.textContent = (imageIndex + 1) + " / " + names.length;
+    imageIndex = (imageIndex + dir + photos.length) % photos.length;
+    const [file, vertical, description] = photos[imageIndex];
+    photo.src = "images/gateway/gateway-" + String(file).padStart(2,"0") + ".webp";
+    photo.style.objectPosition = "50% " + vertical + "%";
+    photo.alt = "The Gateway: " + description;
+    link.href = "gateway.html#photo-" + (imageIndex + 1);
+    count.textContent = (imageIndex + 1) + " / " + photos.length;
   }
   document.getElementById("gatewayPrev").addEventListener("click", () => turnGateway(-1));
   document.getElementById("gatewayNext").addEventListener("click", () => turnGateway(1));
