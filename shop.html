@@ -69,9 +69,9 @@ header p{
 /* TOP NAV */
 .shop-nav{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(5,minmax(0,1fr));
   gap:8px;
-  width:min(100%, 600px);
+  width:min(100%, 720px);
   margin:16px auto 18px;
 }
 .shop-toggle{
@@ -429,6 +429,7 @@ footer a{
     grid-template-columns:repeat(2,minmax(0,1fr));
     max-width:360px;
   }
+  .shop-nav .shop-toggle:last-child{grid-column:1 / -1;}
 
   .hero{
     margin:44px 0;
@@ -548,6 +549,7 @@ footer a{
 
   <nav class="shop-nav" aria-label="Shop categories">
     <button class="shop-toggle" type="button" data-target="printsPanel" aria-controls="printsPanel" aria-expanded="false">Prints</button>
+    <button class="shop-toggle" type="button" data-target="postcardsPanel" aria-controls="postcardsPanel" aria-expanded="false">Postcards</button>
     <button class="shop-toggle" type="button" data-target="apparelPanel" aria-controls="apparelPanel" aria-expanded="false">Apparel</button>
     <button class="shop-toggle" type="button" data-target="booksPanel" aria-controls="booksPanel" aria-expanded="false">Books</button>
     <button class="shop-toggle" type="button" data-target="originalPanel" aria-controls="originalPanel" aria-expanded="false">Unique Works</button>
@@ -568,32 +570,6 @@ footer a{
   <section class="shop-panel" id="printsPanel">
     <div class="gallery">
 
-      <div class="product">
-        <div class="product-card">
-          <div class="product-image-frame">
-            <div class="product-track">
-              <a class="product-slide print-gallery-link" href="layer11.html">
-                <img src="images/thumbman.jpg" alt="Le Samouraï" loading="lazy" decoding="async">
-              </a>
-            </div>
-          </div>
-
-          <div class="carousel-controls hidden">
-            <span class="carousel-dot active"></span>
-          </div>
-
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Le Samouraï</span></p>
-            <p class="product-price">£15</p>
-            <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated · limited run of 130</p>
-            <div class="square-wrap">
-              <a target="_blank" href="https://square.link/u/a9w7yysf?src=embed" class="square-button">Buy</a>
-            </div>
-          </div>
-
-          <p class="product-note">Click to see full-sized artwork.</p>
-        </div>
-      </div>
 
       <div class="product" id="nutPrint">
         <div class="product-card">
@@ -620,30 +596,6 @@ footer a{
         </div>
       </div>
 
-      <div class="product" id="nearlySixEggsPrint">
-        <div class="product-card">
-          <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer4.html" aria-label="View Nearly Six Eggs full size">
-              <img src="images/shop/eggs.webp" alt="Nearly Six Eggs, 2026" loading="lazy" decoding="async" style="object-fit:cover;object-position:left center">
-            </a>
-          </div>
-
-          <div class="carousel-controls hidden">
-            <span class="carousel-dot active"></span>
-          </div>
-
-          <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Nearly Six Eggs</span></p>
-            <p class="product-price">£15</p>
-            <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated · limited run of 130</p>
-            <div class="square-wrap">
-              <a href="https://square.link/u/U2Hs0QVS" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Nearly Six Eggs A6 print on Square">Buy</a>
-            </div>
-          </div>
-
-          <p class="product-note">Click to see full-sized artwork.</p>
-        </div>
-      </div>
 
       <div class="product" id="sevenBillionTonnePrint">
         <div class="product-card">
@@ -735,6 +687,66 @@ footer a{
               <a href="https://square.link/u/PbXTEFmW" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Kiss the Ring A5 print on Square">Buy</a>
             </div>
           </div>
+          <p class="product-note">Click to see full-sized artwork.</p>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- POSTCARDS -->
+  <section class="shop-panel" id="postcardsPanel">
+    <div class="gallery">
+
+      <div class="product">
+        <div class="product-card">
+          <div class="product-image-frame">
+            <div class="product-track">
+              <a class="product-slide print-gallery-link" href="layer11.html">
+                <img src="images/thumbman.jpg" alt="Le Samouraï" loading="lazy" decoding="async">
+              </a>
+            </div>
+          </div>
+
+          <div class="carousel-controls hidden">
+            <span class="carousel-dot active"></span>
+          </div>
+
+          <div class="product-info">
+            <p class="product-title"><span class="product-title-text">Le Samouraï</span></p>
+            <p class="product-price">£15</p>
+            <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated · limited run of 130</p>
+            <div class="square-wrap">
+              <a target="_blank" href="https://square.link/u/a9w7yysf?src=embed" class="square-button">Buy</a>
+            </div>
+          </div>
+
+          <p class="product-note">Click to see full-sized artwork.</p>
+        </div>
+      </div>
+
+      <div class="product" id="nearlySixEggsPrint">
+        <div class="product-card">
+          <div class="product-image-frame">
+            <a class="product-slide print-gallery-link" href="layer4.html" aria-label="View Nearly Six Eggs full size">
+              <img src="images/shop/eggs.webp" alt="Nearly Six Eggs, 2026" loading="lazy" decoding="async" style="object-fit:cover;object-position:left center">
+            </a>
+          </div>
+
+          <div class="carousel-controls hidden">
+            <span class="carousel-dot active"></span>
+          </div>
+
+          <div class="product-info">
+            <p class="product-title"><span class="product-title-text">Nearly Six Eggs</span></p>
+            <p class="product-price">£15</p>
+            <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated · limited run of 130</p>
+            <div class="square-wrap">
+              <a href="https://square.link/u/U2Hs0QVS" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Nearly Six Eggs A6 print on Square">Buy</a>
+            </div>
+          </div>
+
           <p class="product-note">Click to see full-sized artwork.</p>
         </div>
       </div>
@@ -1015,6 +1027,8 @@ toggleButtons.forEach(button => {
 
 if (location.hash === "#original-works") {
   document.querySelector('.shop-toggle[data-target="originalPanel"]').click();
+} else if (location.hash === "#postcards") {
+  document.querySelector('.shop-toggle[data-target="postcardsPanel"]').click();
 }
 
 {
