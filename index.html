@@ -496,6 +496,10 @@ margin-bottom:2px;
 <img src="images/ambulancelandthumb.jpg" alt="">
 </a>
 
+<a href="day-0-999.html">
+<img src="images/day-0-999-thumb.webp" alt="Day 0 - 999" loading="lazy">
+</a>
+
 </section>
 
 <footer>
@@ -574,6 +578,8 @@ function showBooks(){
   gallery.classList.remove("show");
   books.classList.add("show");
 }
+
+if (location.hash === "#books") showBooks();
 
 /* TOGGLES */
 

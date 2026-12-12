@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 0 - 999 — Jacob Kelly</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root{
+      --bg:#000;
+      --fg:#fff;
+      --line:rgba(255,255,255,0.12);
+      --shadow:0 24px 60px rgba(0,0,0,0.45);
+    }
+
+    html, body {
+      margin:0;
+      min-height:100%;
+      background:var(--bg);
+      color:var(--fg);
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      overflow:hidden;
+    }
+
+    .text-area{
+      width:30%;
+      padding:40px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      margin-top:20px;
+      z-index:2;
+    }
+
+    .text-area h1{
+      margin:0 0 6px 0;
+      font-size:clamp(1.8rem, 5vw, 2.2rem);
+      font-weight:900;
+      line-height:1;
+    }
+
+    .text-area p{
+      margin:2px 0;
+      font-size:clamp(1rem, 2.5vw, 1.15rem);
+      line-height:1.2;
+      font-weight:600;
+    }
+
+    a.back{
+      display:inline-block;
+      margin-bottom:20px;
+      color:#fff;
+      text-decoration:none;
+      font-weight:bold;
+      letter-spacing:1px;
+      font-size:0.9rem;
+    }
+
+    .viewer-shell{
+      width:70%;
+      min-height:100vh;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      overflow:hidden;
+    }
+
+    .book-stage{
+      width:100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .cover-view,
+    .spread-view,
+    .back-view{
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:18px;
+    }
+
+    .page-wrap{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#111;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      user-select:none;
+      flex:0 0 auto;
+    }
+
+    .page-wrap.cover,
+    .page-wrap.backcover,
+    .page-wrap.left,
+    .page-wrap.right{
+      cursor:pointer;
+    }
+
+    .page-wrap::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.04);
+    }
+
+    .page-canvas{
+      display:block;
+      width:100%;
+      height:100%;
+      background:#fff;
+    }
+
+    .loading,
+    .error{
+      color:#fff;
+      text-align:center;
+      line-height:1.5;
+      max-width:520px;
+    }
+
+    .hint{
+      position:absolute;
+      left:50%;
+      bottom:18px;
+      transform:translateX(-50%);
+      color:rgba(255,255,255,0.75);
+      font-size:0.88rem;
+      letter-spacing:0.2px;
+      text-align:center;
+      pointer-events:none;
+      white-space:nowrap;
+    }
+
+    @media (max-width: 900px){
+      body{
+        flex-direction:column;
+        overflow:auto;
+      }
+
+      .text-area,
+      .viewer-shell{
+        width:100%;
+      }
+
+      .text-area{
+        padding:20px;
+        margin-top:0;
+      }
+
+      .viewer-shell{
+        min-height:72vh;
+        padding:18px;
+      }
+
+      .spread-view{
+        gap:10px;
+      }
+
+      .hint{
+        white-space:normal;
+        width:calc(100% - 24px);
+        bottom:10px;
+      }
+    }
+  
+    button.page-wrap { padding:0; }
+    .page-wrap:focus-visible { outline:2px solid #fff; }
+    .book-stage a { color:#fff; }
+  </style>
+</head>
+<body>
+
+  <div class="text-area">
+    <a href="index.html#books" class="back">← Back</a>
+    <h1>Day 0 - 999</h1>
+    <p><strong>Jacob Kelly</strong></p>
+  </div>
+
+  <div class="viewer-shell">
+    <div class="book-stage" id="bookStage">
+      <div class="loading">Loading PDF…</div>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <script type="module">
+    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/build/pdf.min.mjs";
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/build/pdf.worker.min.mjs";
+    const previewUrl = "https://phfinal.s3.eu-west-2.amazonaws.com/day-0-999-preview.pdf";
+    const byteLength = 187891814;
+    const stage = document.getElementById("bookStage");
+    const hint = document.getElementById("hint");
+    const shell = document.querySelector(".viewer-shell");
+    let pdf, current = 1, turn = 0, stopped = false;
+    const forward = () => go(current === 1 ? 2 : current + 2);
+    const backward = () => go(Math.max(1, current - 2));
+    async function go(next) {
+      if (stopped || !pdf || next < 1 || next > pdf.numPages) return;
+      current = next;
+      const run = ++turn;
+      try {
+        const pageNumbers = current === 1 ? [1] : [current, current + 1].filter(n => n <= pdf.numPages);
+        const pages = await Promise.all(pageNumbers.map(n => pdf.getPage(n)));
+        if (run !== turn || stopped) return;
+        const view = document.createElement("div");
+        view.className = pageNumbers.length === 2 ? "spread-view" : "cover-view";
+        const basis = pages.map(p => p.getViewport({scale:1}));
+        const aspect = basis.map(v => v.width/v.height);
+        const smallScreen = window.innerWidth <= 900;
+        const gap = pageNumbers.length === 2 ? (smallScreen ? 10 : 18) : 0;
+        const fitWidth = Math.max(100,shell.clientWidth - (smallScreen ? 36 : 56) - gap);
+        const fitHeight = Math.max(100,shell.clientHeight - 88);
+        const height = Math.min(fitHeight, fitWidth * (current === 1 ? .72 : 1)/aspect.reduce((x,y)=>x+y,0));
+        const tasks = pages.map((p,i) => {
+          const isPrevious = current !== 1 && i === 0;
+          const canTurn = isPrevious || (current === 1 ? pdf.numPages > 1 : current + 2 <= pdf.numPages);
+          const wrap = document.createElement(canTurn ? "button" : "div");
+          wrap.className = "page-wrap " + (current === 1 ? "cover" : i === 0 ? "left" : "right");
+          if (canTurn) {
+            wrap.type="button";
+            wrap.setAttribute("aria-label",current === 1 ? "Open book" : isPrevious ? "Previous spread" : "Next spread");
+            wrap.addEventListener("click",isPrevious ? backward : forward);
+          }
+          wrap.style.width = Math.round(height * aspect[i]) + "px";
+          wrap.style.height = Math.round(height) + "px";
+          const canvas = document.createElement("canvas");
+          canvas.className = "page-canvas";
+          canvas.setAttribute("role","img");
+          canvas.setAttribute("aria-label","Selected page " + pageNumbers[i] + " of " + pdf.numPages);
+          const scale = height / basis[i].height * Math.min(2,window.devicePixelRatio || 1);
+          const viewport = p.getViewport({scale});
+          canvas.width = Math.ceil(viewport.width);
+          canvas.height = Math.ceil(viewport.height);
+          wrap.appendChild(canvas);
+          view.appendChild(wrap);
+          return p.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
+        });
+        await Promise.all(tasks);
+        if (run !== turn || stopped) return;
+        stage.replaceChildren(view);
+        hint.textContent = current === 1 ? "Select the cover to open" : current + 2 > pdf.numPages ? "End of preview. Select left page to go back." : "Select left or right page to turn";
+      } catch(err) {
+        if (run === turn) displayLoadError(err);
+      }
+    }
+    window.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); forward(); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); backward(); }
+    });
+    let resized;
+    window.addEventListener("resize", () => { clearTimeout(resized); resized = setTimeout(() => go(current),120); });
+    // S3 supports byte requests but doesn't expose Accept-Ranges to cross-origin code.
+    // Fetch only requested slices of the selected-page PDF, never the original book.
+    class S3PreviewRange extends pdfjsLib.PDFDataRangeTransport {
+      async requestDataRange(begin, end) {
+        try {
+          const response = await fetch(previewUrl, {
+            headers: {Range: "bytes=" + begin + "-" + (end - 1)}, credentials: "omit"
+          });
+          if (response.status !== 206) throw new Error("Preview host did not honor byte range");
+          const bytes = new Uint8Array(await response.arrayBuffer());
+          if (bytes.length !== end - begin) throw new Error("Incomplete PDF preview range");
+          this.onDataRange(begin, bytes);
+        } catch (error) { displayLoadError(error); }
+      }
+    }
+    try {
+      pdf = await pdfjsLib.getDocument({
+        range:new S3PreviewRange(byteLength, null),length:byteLength,rangeChunkSize:524288,
+        disableAutoFetch:true,disableStream:true
+      }).promise;
+      if (pdf.numPages !== 29) throw new Error("Unexpected preview page count");
+      go(1);
+    } catch(err) { displayLoadError(err); }
+    function displayLoadError(err) {
+      if (stopped) return;
+      stopped=true;
+      console.error(err);
+      const link=document.createElement("a"); link.href=previewUrl;
+      link.textContent="Open the 29-page PDF instead";
+      stage.replaceChildren(link);
+      hint.textContent="";
+    }
+  </script>
+</body>
+</html>
