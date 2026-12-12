@@ -562,7 +562,16 @@ const loadingMessage = document.getElementById("loadingMessage");
 
 /* VIEW HELPERS */
 
+function setGalleryHash(open){
+  if (open && location.hash !== "#gallery"){
+    history.replaceState(history.state, "", "#gallery");
+  } else if (!open && location.hash === "#gallery"){
+    history.replaceState(history.state, "", location.pathname + location.search);
+  }
+}
+
 function showHero(){
+  setGalleryHash(false);
   hero.style.display = "flex";
   bio.classList.remove("show");
   exhibitions.classList.remove("show");
@@ -571,6 +580,7 @@ function showHero(){
 }
 
 function showBio(){
+  setGalleryHash(false);
   hero.style.display = "none";
   bio.classList.add("show");
   exhibitions.classList.remove("show");
@@ -579,6 +589,7 @@ function showBio(){
 }
 
 function showExhibitions(){
+  setGalleryHash(false);
   hero.style.display = "none";
   bio.classList.remove("show");
   exhibitions.classList.add("show");
@@ -587,6 +598,7 @@ function showExhibitions(){
 }
 
 function showGallery(){
+  setGalleryHash(true);
   hero.style.display = "none";
   bio.classList.remove("show");
   exhibitions.classList.remove("show");
@@ -595,6 +607,7 @@ function showGallery(){
 }
 
 function showBooks(){
+  setGalleryHash(false);
   hero.style.display = "none";
   bio.classList.remove("show");
   exhibitions.classList.remove("show");
@@ -603,6 +616,7 @@ function showBooks(){
 }
 
 if (location.hash === "#books") showBooks();
+else if (location.hash === "#gallery") showGallery();
 
 /* TOGGLES */
 
