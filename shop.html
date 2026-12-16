@@ -278,6 +278,13 @@ header p{
   white-space:nowrap;
   vertical-align:top;
   will-change:transform;
+  color:inherit;
+  text-decoration:none;
+}
+
+.product-title-text:hover,
+.product-title-text:focus-visible{
+  text-decoration:underline;
 }
 
 .product-title.is-overflowing .product-title-text{
@@ -517,8 +524,8 @@ footer a{
 }
 .shop-panel a.square-button{min-width:56px;}
 
-.print-gallery-link{display:block;}
-.print-gallery-link:focus-visible{
+.product-detail-link{display:block;}
+.product-detail-link:focus-visible{
   outline:2px solid #111;
   outline-offset:-3px;
 }
@@ -581,7 +588,7 @@ footer a{
       <div class="product" id="nutPrint">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer8.html" aria-label="View Nut full size">
+            <a class="product-slide product-detail-link" href="products/nut-a5-print.html" aria-label="View Nut details">
               <img src="images/shop/nut.webp" alt="Nut, 2025" loading="lazy" decoding="async" style="object-fit:cover;object-position:center top">
             </a>
           </div>
@@ -591,7 +598,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Nut</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/nut-a5-print.html">Nut</a></p>
             <p class="product-price">£5</p>
             <p class="product-type">A5 art print · 250 gsm uncoated paper · colour front, greyscale back</p>
             <div class="square-wrap">
@@ -599,7 +606,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
@@ -607,7 +614,7 @@ footer a{
       <div class="product" id="sevenBillionTonnePrint">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer3.html" aria-label="View Seven Billion Tonne full size">
+            <a class="product-slide product-detail-link" href="products/seven-billion-tonne-a3-print.html" aria-label="View Seven Billion Tonne details">
               <img src="images/shop/seven.webp" alt="Seven Billion Tonne" loading="lazy" decoding="async" style="object-fit:cover;object-position:center">
             </a>
           </div>
@@ -617,7 +624,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Seven Billion Tonne</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/seven-billion-tonne-a3-print.html">Seven Billion Tonne</a></p>
             <p class="product-price">£20</p>
             <p class="product-type">A3 art print (297 × 420 mm) · 170 gsm silk paper · colour front, greyscale back</p>
             <div class="square-wrap">
@@ -625,14 +632,14 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
       <div class="product" id="dreamscapePrint">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer6.html" aria-label="View Dreamscape full size">
+            <a class="product-slide product-detail-link" href="products/dreamscape-giclee-print.html" aria-label="View Dreamscape details">
               <img src="images/shop/dream.webp" alt="Dreamscape" loading="lazy" decoding="async" style="object-fit:cover;object-position:center">
             </a>
           </div>
@@ -642,7 +649,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Dreamscape</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/dreamscape-giclee-print.html">Dreamscape</a></p>
             <p class="product-price">£400</p>
             <p class="product-type">Giclée print · 297 × 297 mm · silk paper</p>
             <div class="square-wrap">
@@ -650,14 +657,14 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
       <div class="product" id="noSmokingPrint">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer1.html" aria-label="View No Smoking full size">
+            <a class="product-slide product-detail-link" href="products/no-smoking-a1-poster.html" aria-label="View No Smoking details">
               <img src="images/shop/smoking.webp" alt="No Smoking, 2025" loading="lazy" decoding="async" style="object-fit:cover;object-position:center bottom">
             </a>
           </div>
@@ -665,21 +672,21 @@ footer a{
             <span class="carousel-dot active"></span>
           </div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">No Smoking</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/no-smoking-a1-poster.html">No Smoking</a></p>
             <p class="product-price">£50</p>
             <p class="product-type">A1 poster (594 × 841 mm) · full-colour front · 150 gsm silk paper<br>Litho printed by Mixam on a Heidelberg SM XL106</p>
             <div class="square-wrap">
               <a href="https://square.link/u/5kTyz3mx" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy No Smoking A1 poster on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
       <div class="product" id="kissTheRingPrint">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer2.html" aria-label="View Kiss the Ring full size">
+            <a class="product-slide product-detail-link" href="products/kiss-the-ring-a5-print.html" aria-label="View Kiss the Ring details">
               <img src="images/shop/ring.webp" alt="Kiss the Ring, 2025" loading="lazy" decoding="async" style="object-fit:cover;object-position:center bottom">
             </a>
           </div>
@@ -687,14 +694,14 @@ footer a{
             <span class="carousel-dot active"></span>
           </div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Kiss the Ring</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/kiss-the-ring-a5-print.html">Kiss the Ring</a></p>
             <p class="product-price">£6</p>
             <p class="product-type">A5 giclée print (148 × 210 mm) · full-colour front · 240 gsm archival matt paper</p>
             <div class="square-wrap">
               <a href="https://square.link/u/PbXTEFmW" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Kiss the Ring A5 print on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
@@ -702,7 +709,7 @@ footer a{
       <div class="product" id="nearlyFourEggsPrint">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer7.html" aria-label="View the Nearly Four Eggs series full size">
+            <a class="product-slide product-detail-link" href="products/nearly-four-eggs-print-set.html" aria-label="View Nearly Four Eggs details">
               <img src="images/midtripthumb.jpg" alt="Artwork from Nearly Four Eggs" loading="lazy" decoding="async" style="object-fit:cover;object-position:center">
             </a>
           </div>
@@ -710,14 +717,14 @@ footer a{
             <span class="carousel-dot active"></span>
           </div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Nearly Four Eggs</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/nearly-four-eggs-print-set.html">Nearly Four Eggs</a></p>
             <p class="product-price">£15</p>
             <p class="product-type">Set of four gloss photographic prints · 6 × 4 in each · digital paintings inspired by the look of film photography</p>
             <div class="square-wrap">
               <a href="https://square.link/u/x8ReCLav" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy the Nearly Four Eggs set of four photographic prints on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
@@ -728,11 +735,11 @@ footer a{
   <section class="shop-panel" id="postcardsPanel">
     <div class="gallery">
 
-      <div class="product">
+      <div class="product" id="le-samourai-a6-print">
         <div class="product-card">
           <div class="product-image-frame">
             <div class="product-track">
-              <a class="product-slide print-gallery-link" href="layer11.html">
+              <a class="product-slide product-detail-link" href="products/le-samourai-a6-print.html" aria-label="View Le Samouraï details">
                 <img src="images/thumbman.jpg" alt="Le Samouraï" loading="lazy" decoding="async">
               </a>
             </div>
@@ -743,7 +750,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Le Samouraï</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/le-samourai-a6-print.html">Le Samouraï</a></p>
             <p class="product-price">£15</p>
             <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated · limited run of 130</p>
             <div class="square-wrap">
@@ -751,14 +758,14 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
       <div class="product" id="nearlySixEggsPrint">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer4.html" aria-label="View Nearly Six Eggs full size">
+            <a class="product-slide product-detail-link" href="products/nearly-six-eggs-a6-print.html" aria-label="View Nearly Six Eggs details">
               <img src="images/shop/eggs.webp" alt="Nearly Six Eggs, 2026" loading="lazy" decoding="async" style="object-fit:cover;object-position:left center">
             </a>
           </div>
@@ -768,7 +775,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Nearly Six Eggs</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/nearly-six-eggs-a6-print.html">Nearly Six Eggs</a></p>
             <p class="product-price">£15</p>
             <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated · limited run of 130</p>
             <div class="square-wrap">
@@ -776,14 +783,14 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
       <div class="product" id="mercuryPrint">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer5.html" aria-label="View Mercury full size">
+            <a class="product-slide product-detail-link" href="products/mercury-a6-print.html" aria-label="View Mercury details">
               <img src="images/mercurythumbnail.png" alt="Mercury, 2026" loading="lazy" decoding="async" style="object-fit:cover;object-position:center">
             </a>
           </div>
@@ -791,114 +798,114 @@ footer a{
             <span class="carousel-dot active"></span>
           </div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Mercury</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/mercury-a6-print.html">Mercury</a></p>
             <p class="product-price">£15</p>
             <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated · print run of 130</p>
             <div class="square-wrap">
               <a href="https://square.link/u/gTRhX3hh" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Mercury A6 print on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
       <div class="product" id="sevenPostcard">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer3.html" aria-label="View Seven Billion Tonne full size">
+            <a class="product-slide product-detail-link" href="products/seven-billion-tonne-postcard.html" aria-label="View Seven Billion Tonne details">
               <img src="images/shop/seven.webp" alt="Seven Billion Tonne" loading="lazy" decoding="async" style="object-fit:cover;object-position:center">
             </a>
           </div>
           <div class="carousel-controls hidden"><span class="carousel-dot active"></span></div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Seven Billion Tonne</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/seven-billion-tonne-postcard.html">Seven Billion Tonne</a></p>
             <p class="product-price">£15</p>
             <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated</p>
             <div class="square-wrap">
               <a href="https://square.link/u/UVK8ksIm" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Seven Billion Tonne postcard on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
       <div class="product" id="dreamPostcard">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer6.html" aria-label="View Dreamscape full size">
+            <a class="product-slide product-detail-link" href="products/dreamscape-square-art-card.html" aria-label="View Dreamscape details">
               <img src="images/shop/dream.webp" alt="Dreamscape" loading="lazy" decoding="async" style="object-fit:cover;object-position:center">
             </a>
           </div>
           <div class="carousel-controls hidden"><span class="carousel-dot active"></span></div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Dreamscape</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/dreamscape-square-art-card.html">Dreamscape</a></p>
             <p class="product-price">£15</p>
             <p class="product-type">Square giclée art card (148 × 148 mm) · full-colour front</p>
             <div class="square-wrap">
               <a href="https://square.link/u/8L3lYAfX" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Dreamscape square art card on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
       <div class="product" id="noSmokingPostcard">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer1.html" aria-label="View No Smoking full size">
+            <a class="product-slide product-detail-link" href="products/no-smoking-postcard.html" aria-label="View No Smoking details">
               <img src="images/shop/smoking.webp" alt="No Smoking" loading="lazy" decoding="async" style="object-fit:cover;object-position:center bottom">
             </a>
           </div>
           <div class="carousel-controls hidden"><span class="carousel-dot active"></span></div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">No Smoking</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/no-smoking-postcard.html">No Smoking</a></p>
             <p class="product-price">£15</p>
             <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated</p>
             <div class="square-wrap">
               <a href="https://square.link/u/kZe0A5gy" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy No Smoking postcard on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
       <div class="product" id="nutPostcard">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer8.html" aria-label="View Nut full size">
+            <a class="product-slide product-detail-link" href="products/nut-postcard.html" aria-label="View Nut details">
               <img src="images/shop/nut.webp" alt="Nut" loading="lazy" decoding="async" style="object-fit:cover;object-position:center top">
             </a>
           </div>
           <div class="carousel-controls hidden"><span class="carousel-dot active"></span></div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Nut</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/nut-postcard.html">Nut</a></p>
             <p class="product-price">£15</p>
             <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated</p>
             <div class="square-wrap">
               <a href="https://square.link/u/WGAq713x" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Nut postcard on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
       <div class="product" id="kissPostcard">
         <div class="product-card">
           <div class="product-image-frame">
-            <a class="product-slide print-gallery-link" href="layer2.html" aria-label="View Kiss the Ring full size">
+            <a class="product-slide product-detail-link" href="products/kiss-the-ring-postcard.html" aria-label="View Kiss the Ring details">
               <img src="images/shop/ring.webp" alt="Kiss the Ring" loading="lazy" decoding="async" style="object-fit:cover;object-position:center bottom">
             </a>
           </div>
           <div class="carousel-controls hidden"><span class="carousel-dot active"></span></div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Kiss the Ring</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/kiss-the-ring-postcard.html">Kiss the Ring</a></p>
             <p class="product-price">£15</p>
             <p class="product-type">Postcard-sized A6 giclée print (105 × 148 mm) · full-colour front · 300 gsm archival uncoated</p>
             <div class="square-wrap">
               <a href="https://square.link/u/1YSnkc9y" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Kiss the Ring postcard on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
@@ -909,17 +916,17 @@ footer a{
   <section class="shop-panel" id="apparelPanel">
     <div class="gallery">
 
-      <div class="product">
+      <div class="product" id="nearly-six-eggs-shirt">
         <div class="product-card">
           <div class="product-image-frame">
             <div class="product-track">
-              <a class="product-slide print-gallery-link" href="layer4.html">
+              <a class="product-slide product-detail-link" href="products/nearly-six-eggs-shirt.html" aria-label="View Nearly Six Eggs T-shirt details">
                 <img src="images/eggsblack.png" alt="Black T, Nearly Six Eggs" loading="lazy" decoding="async">
               </a>
-              <a class="product-slide print-gallery-link" href="layer4.html" tabindex="-1" aria-hidden="true">
+              <a class="product-slide product-detail-link" href="products/nearly-six-eggs-shirt.html#artwork-detail" tabindex="-1" aria-hidden="true" aria-label="View Nearly Six Eggs T-shirt details">
                 <img src="images/thumbnailegg.jpg" alt="Black T, Nearly Six Eggs" loading="lazy" decoding="async">
               </a>
-              <a class="product-slide print-gallery-link" href="layer4.html" tabindex="-1" aria-hidden="true">
+              <a class="product-slide product-detail-link" href="products/nearly-six-eggs-shirt.html#front" tabindex="-1" aria-hidden="true" aria-label="View Nearly Six Eggs T-shirt details">
                 <img src="images/eggsblack2.png" alt="Black T, Nearly Six Eggs" loading="lazy" decoding="async">
               </a>
             </div>
@@ -932,7 +939,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Black T, ‘Nearly Six Eggs’</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/nearly-six-eggs-shirt.html">Black T, ‘Nearly Six Eggs’</a></p>
             <p class="product-price">£26.04–£28.44</p>
             <p class="product-type">T-shirt</p>
             <div class="square-wrap">
@@ -940,21 +947,21 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
-      <div class="product">
+      <div class="product" id="mercury-shirt">
         <div class="product-card">
           <div class="product-image-frame">
             <div class="product-track">
-              <a class="product-slide print-gallery-link" href="layer5.html">
+              <a class="product-slide product-detail-link" href="products/mercury-shirt.html" aria-label="View Mercury T-shirt details">
                 <img src="images/mercury1.png?v=mercury-55" alt="Printful mockup of the folded black Mercury T-shirt" loading="lazy" decoding="async">
               </a>
-              <a class="product-slide print-gallery-link" href="layer5.html" tabindex="-1" aria-hidden="true">
+              <a class="product-slide product-detail-link" href="products/mercury-shirt.html#front" tabindex="-1" aria-hidden="true" aria-label="View Mercury T-shirt details">
                 <img src="images/mercury2.png?v=mercury-55" alt="Printful mockup of the Mercury T-shirt laid flat" loading="lazy" decoding="async">
               </a>
-              <a class="product-slide print-gallery-link" href="layer5.html" tabindex="-1" aria-hidden="true">
+              <a class="product-slide product-detail-link" href="products/mercury-shirt.html#print-detail" tabindex="-1" aria-hidden="true" aria-label="View Mercury T-shirt details">
                 <img src="images/mercury3.png?v=mercury-55" alt="Close-up of the Mercury chest print in the Printful mockup" loading="lazy" decoding="async">
               </a>
             </div>
@@ -967,7 +974,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Black T, ‘Mercury’</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/mercury-shirt.html">Black T, ‘Mercury’</a></p>
             <p class="product-price">£25.75–£28.05</p>
             <p class="product-type">T-shirt</p>
             <div class="square-wrap">
@@ -975,21 +982,21 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
-      <div class="product">
+      <div class="product" id="le-samourai-shirt">
         <div class="product-card">
           <div class="product-image-frame">
             <div class="product-track">
-              <a class="product-slide print-gallery-link" href="layer11.html">
+              <a class="product-slide product-detail-link" href="products/le-samourai-shirt.html" aria-label="View Le Samouraï T-shirt details">
                 <img src="images/thumbsamx2.png" alt="Eco White T, Le Samouraï" loading="lazy" decoding="async">
               </a>
-              <a class="product-slide print-gallery-link" href="layer11.html" tabindex="-1" aria-hidden="true">
+              <a class="product-slide product-detail-link" href="products/le-samourai-shirt.html#folded" tabindex="-1" aria-hidden="true" aria-label="View Le Samouraï T-shirt details">
                 <img src="images/thumbsamx1.png" alt="Eco White T, Le Samouraï" loading="lazy" decoding="async">
               </a>
-              <a class="product-slide print-gallery-link" href="layer11.html" tabindex="-1" aria-hidden="true">
+              <a class="product-slide product-detail-link" href="products/le-samourai-shirt.html#artwork-detail" tabindex="-1" aria-hidden="true" aria-label="View Le Samouraï T-shirt details">
                 <img src="images/thumbsamx.png" alt="Eco White T, Le Samouraï" loading="lazy" decoding="async">
               </a>
             </div>
@@ -1002,7 +1009,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Eco White T, ‘Le Samouraï’</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/le-samourai-shirt.html">Eco White T, ‘Le Samouraï’</a></p>
             <p class="product-price">£25.50–£30.10</p>
             <p class="product-type">T-shirt</p>
             <div class="square-wrap">
@@ -1010,7 +1017,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
@@ -1018,19 +1025,19 @@ footer a{
         <div class="product-card">
           <div class="product-image-frame">
             <div class="product-track">
-              <a class="product-slide" href="starshine-2026-shirt.html#folded">
+              <a class="product-slide product-detail-link" href="starshine-2026-shirt.html" aria-label="View Starshine details">
                 <img src="images/shop/starshine-2026/thumbnail.webp" alt="Printful mockup of the folded black Starshine T-shirt" loading="lazy" decoding="async" style="object-position:center">
               </a>
-              <a class="product-slide" href="starshine-2026-shirt.html#front" tabindex="-1" aria-hidden="true">
+              <a class="product-slide product-detail-link" href="starshine-2026-shirt.html#front" tabindex="-1" aria-hidden="true" aria-label="View Starshine details">
                 <img src="images/shop/starshine-2026/front.webp" alt="Printful full-front mockup of the Starshine T-shirt" loading="lazy" decoding="async" style="object-position:center">
               </a>
-              <a class="product-slide" href="starshine-2026-shirt.html#print-detail" tabindex="-1" aria-hidden="true">
+              <a class="product-slide product-detail-link" href="starshine-2026-shirt.html#print-detail" tabindex="-1" aria-hidden="true" aria-label="View Starshine details">
                 <img src="images/shop/starshine-2026/print-detail.webp" alt="Close-up of the chest print in the T-shirt mockup" loading="lazy" decoding="async" style="object-position:center">
               </a>
-              <a class="product-slide" href="starshine-2026-shirt.html#artwork" tabindex="-1" aria-hidden="true">
+              <a class="product-slide product-detail-link" href="starshine-2026-shirt.html#artwork" tabindex="-1" aria-hidden="true" aria-label="View Starshine details">
                 <img src="images/shop/starshine-2026/artwork.webp" alt="Starshine 2026, original painting" loading="lazy" decoding="async" style="object-position:center">
               </a>
-              <a class="product-slide" href="starshine-2026-shirt.html#stars" tabindex="-1" aria-hidden="true">
+              <a class="product-slide product-detail-link" href="starshine-2026-shirt.html#stars" tabindex="-1" aria-hidden="true" aria-label="View Starshine details">
                 <img src="images/shop/starshine-2026/stars.webp" alt="Starshine 2026, detail of the original painting" loading="lazy" decoding="async" style="object-position:center">
               </a>
             </div>
@@ -1045,7 +1052,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Starshine</span></p>
+            <p class="product-title"><a class="product-title-text" href="starshine-2026-shirt.html">Starshine</a></p>
             <p class="product-price">£25.75–£28.05</p>
             <p class="product-type">T-shirt · XS–3XL</p>
             <div class="square-wrap">
@@ -1053,7 +1060,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">View T-shirt mockups and original artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
@@ -1064,11 +1071,11 @@ footer a{
   <section class="shop-panel" id="booksPanel">
     <div class="gallery">
 
-      <div class="product">
+      <div class="product" id="ambulance-land-book">
         <div class="product-card">
           <div class="product-image-frame">
             <div class="product-track">
-              <a class="product-slide print-gallery-link" href="layer12.html">
+              <a class="product-slide product-detail-link" href="products/ambulance-land-book.html" aria-label="View Ambulance Land details">
                 <img src="images/ambulancelandthumb.jpg" alt="Ambuland Land 2025" loading="lazy" decoding="async">
               </a>
             </div>
@@ -1079,7 +1086,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Ambulance Land</span></p>
+            <p class="product-title"><a class="product-title-text" href="products/ambulance-land-book.html">Ambulance Land</a></p>
             <p class="product-price">£10</p>
             <p class="product-type">Book</p>
             <div class="square-wrap">
@@ -1087,15 +1094,15 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
-      <div class="product">
+      <div class="product" id="day-0-999-book">
         <div class="product-card">
           <div class="product-image-frame">
             <div class="product-track">
-              <a class="product-slide print-gallery-link" href="day-0-999.html">
+              <a class="product-slide product-detail-link" href="day-0-999.html" aria-label="View Day 0 - 999 details">
                 <img src="images/day-0-999-thumb.webp" alt="Day 0 - 999" loading="lazy" decoding="async">
               </a>
             </div>
@@ -1106,7 +1113,7 @@ footer a{
           </div>
 
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">Day 0 - 999</span></p>
+            <p class="product-title"><a class="product-title-text" href="day-0-999.html">Day 0 - 999</a></p>
             <p class="product-price">£65</p>
             <p class="product-type">Book</p>
             <div class="square-wrap">
@@ -1114,7 +1121,7 @@ footer a{
             </div>
           </div>
 
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
@@ -1128,7 +1135,7 @@ footer a{
       <div class="product" id="gatewayCard">
         <div class="product-card">
           <div class="product-image-frame gateway-frame">
-            <a href="gateway.html" id="gatewayLink" aria-label="View The Gateway" style="display:block;width:100%;height:100%;">
+            <a href="gateway.html" id="gatewayLink" style="display:block;width:100%;height:100%;" aria-label="View The Gateway details">
               <img id="gatewayPhoto" src="images/gateway/gateway-02.webp" alt="The Gateway: framed work on the wall" loading="lazy" hidden>
             <svg id="gatewayShopCrop" class="gateway-crop" viewBox="66 228 485 660" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Gateway: artwork-only crop of the white paper and holographic hearts">
         <defs><clipPath id="gatewayShopCropClip"><rect x="66" y="228" width="485" height="660"/></clipPath></defs>
@@ -1142,14 +1149,14 @@ footer a{
             <button type="button" id="gatewayNext" aria-label="Next Gateway photo">→</button>
           </div>
           <div class="product-info">
-            <p class="product-title"><span class="product-title-text">The Gateway</span></p>
+            <p class="product-title"><a class="product-title-text" href="gateway.html">The Gateway</a></p>
             <p class="product-price">£100</p>
             <p class="product-type">Original work</p>
             <div class="square-wrap">
               <a href="https://square.link/u/t2W8noiz" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy The Gateway on Square">Buy</a>
             </div>
           </div>
-          <p class="product-note">Click to see full-sized artwork.</p>
+          <p class="product-note">View product details.</p>
         </div>
       </div>
 
@@ -1207,16 +1214,24 @@ toggleButtons.forEach(button => {
   });
 });
 
-const linkedProduct = document.getElementById(location.hash.slice(1));
-const linkedPanel = linkedProduct?.closest(".shop-panel");
-const initialToggle = Array.from(toggleButtons).find(button =>
-  panelHashes[button.dataset.target] === location.hash || button.dataset.target === linkedPanel?.id
-);
+function showLinkedShopPanel(){
+  const linkedProduct = document.getElementById(location.hash.slice(1));
+  const linkedPanel = linkedProduct?.closest(".shop-panel");
+  const toggle = Array.from(toggleButtons).find(button =>
+    panelHashes[button.dataset.target] === location.hash || button.dataset.target === linkedPanel?.id
+  );
 
-if (initialToggle) {
-  openPanel(initialToggle);
-  if (linkedProduct) requestAnimationFrame(() => linkedProduct.scrollIntoView());
+  closeAllPanels();
+  if (toggle) {
+    openPanel(toggle);
+    if (linkedProduct) requestAnimationFrame(() => linkedProduct.scrollIntoView());
+  } else {
+    hero.style.display = "flex";
+  }
 }
+
+showLinkedShopPanel();
+window.addEventListener("hashchange", showLinkedShopPanel);
 
 {
   const photos = [[4,50,"paper surface without the frame",true],[4,53,"close view of the framed work"],[1,60,"close view of the black frame"],[2,22,"framed work on the wall"],[3,34,"wider installation view"],[5,61,"surface detail 1"],[6,12,"surface detail 2"],[7,98,"surface detail 3"],[8,32,"surface detail 4"],[9,68,"surface detail 5"],[10,77,"surface detail 6"],[11,65,"surface detail 7"]];
