@@ -542,12 +542,13 @@ footer a{
 .photo-options button.carousel-dot.active::before{background:#111;}
 .photo-options button.carousel-dot:focus-visible{outline:2px solid #111;}
 </style>
+<script src="back-navigation.js" defer></script>
 </head>
 <body>
 
 <header>
   <div class="controls-line">
-    <a href="index.html">Back</a>
+    <a href="index.html" data-back>Back</a>
   </div>
 
   <h1>Shop</h1>
@@ -832,9 +833,9 @@ footer a{
           <div class="product-info">
             <p class="product-title"><span class="product-title-text">Dreamscape</span></p>
             <p class="product-price">£15</p>
-            <p class="product-type">Square giclée postcard (100 × 100 mm) · full-colour front</p>
+            <p class="product-type">Square giclée art card (148 × 148 mm) · full-colour front</p>
             <div class="square-wrap">
-              <a href="https://square.link/u/8L3lYAfX" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Dreamscape postcard on Square">Buy</a>
+              <a href="https://square.link/u/8L3lYAfX" target="_blank" rel="noopener noreferrer" class="square-button" aria-label="Buy Dreamscape square art card on Square">Buy</a>
             </div>
           </div>
           <p class="product-note">Click to see full-sized artwork.</p>
@@ -1168,6 +1169,13 @@ footer a{
 const toggleButtons = document.querySelectorAll(".shop-toggle");
 const panels = document.querySelectorAll(".shop-panel");
 const hero = document.getElementById("hero");
+const panelHashes = {
+  printsPanel: "#prints",
+  postcardsPanel: "#postcards",
+  apparelPanel: "#apparel",
+  booksPanel: "#books",
+  originalPanel: "#original-works",
+};
 
 function closeAllPanels(){
   panels.forEach(panel => panel.classList.remove("show"));
@@ -1177,31 +1185,37 @@ function closeAllPanels(){
   });
 }
 
+function openPanel(button){
+  document.getElementById(button.dataset.target).classList.add("show");
+  button.classList.add("active");
+  button.setAttribute("aria-expanded", "true");
+  hero.style.display = "none";
+}
+
 toggleButtons.forEach(button => {
   button.addEventListener("click", () => {
-    const targetId = button.getAttribute("data-target");
-    const targetPanel = document.getElementById(targetId);
-    const isOpen = targetPanel.classList.contains("show");
-
+    const isOpen = button.getAttribute("aria-expanded") === "true";
     closeAllPanels();
 
-    if(!isOpen){
-      targetPanel.classList.add("show");
-      button.classList.add("active");
-      button.setAttribute("aria-expanded", "true");
-      hero.style.display = "none";
-    }else{
+    if (isOpen) {
       hero.style.display = "flex";
+      history.replaceState(history.state, "", location.pathname + location.search);
+    } else {
+      openPanel(button);
+      history.replaceState(history.state, "", panelHashes[button.dataset.target]);
     }
   });
 });
 
-if (location.hash === "#original-works") {
-  document.querySelector('.shop-toggle[data-target="originalPanel"]').click();
-} else if (location.hash === "#postcards") {
-  document.querySelector('.shop-toggle[data-target="postcardsPanel"]').click();
-} else if (location.hash === "#apparel") {
-  document.querySelector('.shop-toggle[data-target="apparelPanel"]').click();
+const linkedProduct = document.getElementById(location.hash.slice(1));
+const linkedPanel = linkedProduct?.closest(".shop-panel");
+const initialToggle = Array.from(toggleButtons).find(button =>
+  panelHashes[button.dataset.target] === location.hash || button.dataset.target === linkedPanel?.id
+);
+
+if (initialToggle) {
+  openPanel(initialToggle);
+  if (linkedProduct) requestAnimationFrame(() => linkedProduct.scrollIntoView());
 }
 
 {
