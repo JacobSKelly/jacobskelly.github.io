@@ -345,6 +345,30 @@ display:inline-block;
 margin-bottom:2px;
 }
   
+
+@media(max-width:520px){
+  header .controls-line{font-size:0;text-wrap:balance;}
+  header .controls-line a{font-size:clamp(.59rem,2.8vw,.81rem);margin-inline:1px;}
+  header .controls-line .separator{font-size:.62rem;margin-inline:1px;}
+}
+
+body.profile-open{height:100vh;height:100dvh;min-height:0}
+body.profile-open>header,body.profile-open>footer{flex:none}
+.profile-view[hidden]{display:none}
+.profile-view{display:grid;grid-template-columns:minmax(250px,31%) minmax(0,1fr);width:min(96%,1360px);flex:1 1 0;min-height:0;gap:clamp(1rem,3vw,3rem);margin:0 auto;padding:clamp(.5rem,2vh,1.25rem) clamp(.4rem,2vw,1.5rem)}
+.profile-view .bio,.profile-view .exhibitions{display:block;min-height:0;max-width:none;margin:0;padding:0 .5rem 0 0;overflow:auto;scrollbar-width:thin}
+.profile-view h2{text-align:left;margin-bottom:.8rem}
+.profile-view .bio p{font-size:clamp(.79rem,min(1.02vw,1.68vh),.93rem);line-height:1.3;margin-bottom:.47rem}
+.profile-view .exhibitions{border-right:1px solid #ddd;padding-right:clamp(.65rem,2vw,1.65rem)}
+.profile-view .bio-year{margin-bottom:.55rem}
+.profile-view .bio-year li{font-size:.75rem}
+#bioBtn[aria-current="page"]{text-decoration:underline}
+@media(max-width:700px){
+ .profile-view{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,42%) minmax(0,1fr);gap:.75rem;padding:.65rem .55rem}
+ .profile-view .exhibitions{border-right:0;border-bottom:1px solid #ddd;padding:0 .45rem .55rem 0}
+ .profile-view .bio h2,.profile-view .exhibitions h2{margin-bottom:.52rem}
+ .profile-view .bio p{font-size:.875rem;line-height:1.4}
+}
 </style>
 </head>
 
@@ -355,19 +379,19 @@ margin-bottom:2px;
 <h1>Jacob Samuel Kelly</h1>
 
 <div class="controls-line">
+  <a id="bioBtn" href="#bio">Bio</a>
+  <span class="separator">/</span>
   <a id="galleryBtn">gallery</a>
   <span class="separator">/</span>
   <a id="booksBtn">books</a>
   <span class="separator">/</span>
   <a href="radio.html">radio</a>
   <span class="separator">/</span>
-  <a id="bioBtn">bio</a>
-  <span class="separator">/</span>
-  <a id="exhibitionsBtn">exhibitions</a>
-  <span class="separator">/</span>
   <a href="art-archive/" aria-label="Art Tarantula">art&nbsp;tarantula</a>
   <span class="separator">/</span>
   <a href="shop.html">shop</a>
+  <span class="separator">/</span>
+  <a href="charity.html">Fundraising</a>
 </div>
 
 </header>
@@ -380,31 +404,10 @@ margin-bottom:2px;
 </div>
 </section>
 
-<section class="bio" id="bio">
+<main class="profile-view" id="profile-view" hidden aria-label="Bio and exhibitions">
+<section class="exhibitions" id="exhibitions" aria-labelledby="exhibitionsHeading" tabindex="0">
 
-<h2>Jacob Kelly — Artist Bio</h2>
-
-<p>Jacob Kelly is a Manchester-based artist working across digital print, text, and sound. Jacob’s practice explores irrepressible trauma through dreamlike imagery, drawing from memory, the unconscious, and lived experience. Writing and poetry sit at the centre of the work, often forming the structure images emerge from—texts that fragment, loop, or break down as a way of reaching something beyond straightforward language.</p>
-
-<p>The work is driven by a need to communicate something that resists clear explanation—something felt in the body before it can be named. Jacob works with the idea that art is an extension of the body, and the body an extension of the land. Influenced by dark ecology, folklore, childhood imagery, and literature, the work moves between states—human and animal, conscious and unconscious, surface and depth. Transformation is a recurring structure: amphibious, nocturnal, shifting between worlds, resisting fixed or binary ways of thinking. Blurring the lines and boundaries that restrain our lives.</p>
-
-<p>Much of Jacob’s practice is shaped by mental health, including experiences of depression, ADHD, autism, and PTSD, which have at times made it difficult to sustain a physical studio practice or engage with traditional production methods. In response, Jacob has developed a way of working that is largely self-contained and resourceful—building and maintaining computers from low-cost or salvaged parts, and working independently to produce large-scale digital images.</p>
-
-<p>Jacob is more driven by exploration than by finished projects: the urge to discover a new technique or a new approach, using mixed media to emphasise the feeling of the work rather than any particular message. The work is inspired by peripheral or overlooked developments in the history of art and filmmaking, including matte paintings, analogue animation, and photographic effects.</p>
-
-<p>These images are often made at extreme resolutions—sometimes several metres in scale—in order to recreate effects associated with analogue photography and animation, such as grain, blur, halation, glow, lens aberration, refraction, and chemical degradation. This process allows Jacob to move between high and low definition, and between high and low cultural references, using digital tools in ways that feel unstable, physical, and imperfect.</p>
-
-<p>The images often appear fragmented or collapsing. Narratives break apart, forms dissolve, and meaning slips. These works attempt to reconstruct images from dreams, holding onto something fleeting before it disappears. The instability within the work reflects both personal experience and a wider sense of social and ecological breakdown, where inherited trauma sits alongside cycles of decay and return.</p>
-
-<p>Jacob works entirely by hand within digital systems, rejecting AI-driven production. The process is slow, repetitive, and often involves pushing unreliable or limited hardware to its limits. This tension—between control and failure, clarity and distortion—is central to the work.</p>
-
-<p>Alongside the visual practice, Jacob produces ambient and experimental sound. The sound work treats landscape as something you move through rather than observe—layered environments where moments of melody or clarity emerge from dense, uneasy atmospheres. Across all mediums, the work returns to the same problem: how to form an image from a dream, and how to communicate it before it disappears. Trauma often acts as the impetus for forgetting, but perhaps by building from the unknown we can relieve ourselves of the nightmares that re-emerge.</p>
-
-</section>
-
-<section class="exhibitions" id="exhibitions">
-
-<h2>Exhibitions &amp; Projects (Selected)</h2>
+<h2 id="exhibitionsHeading">Exhibitions &amp; Projects (Selected)</h2>
 
 <div class="bio-year">
 <strong>2025</strong>
@@ -464,6 +467,28 @@ margin-bottom:2px;
 </div>
 
 </section>
+<section class="bio" id="bio" aria-labelledby="bioHeading" tabindex="0">
+
+<h2 id="bioHeading">Jacob Kelly — Artist Bio</h2>
+
+<p>Jacob Kelly is a Manchester-based artist working across digital print, text, and sound. Jacob’s practice explores irrepressible trauma through dreamlike imagery, drawing from memory, the unconscious, and lived experience. Writing and poetry sit at the centre of the work, often forming the structure images emerge from—texts that fragment, loop, or break down as a way of reaching something beyond straightforward language.</p>
+
+<p>The work is driven by a need to communicate something that resists clear explanation—something felt in the body before it can be named. Jacob works with the idea that art is an extension of the body, and the body an extension of the land. Influenced by dark ecology, folklore, childhood imagery, and literature, the work moves between states—human and animal, conscious and unconscious, surface and depth. Transformation is a recurring structure: amphibious, nocturnal, shifting between worlds, resisting fixed or binary ways of thinking. Blurring the lines and boundaries that restrain our lives.</p>
+
+<p>Much of Jacob’s practice is shaped by mental health, including experiences of depression, ADHD, autism, and PTSD, which have at times made it difficult to sustain a physical studio practice or engage with traditional production methods. In response, Jacob has developed a way of working that is largely self-contained and resourceful—building and maintaining computers from low-cost or salvaged parts, and working independently to produce large-scale digital images.</p>
+
+<p>Jacob is more driven by exploration than by finished projects: the urge to discover a new technique or a new approach, using mixed media to emphasise the feeling of the work rather than any particular message. The work is inspired by peripheral or overlooked developments in the history of art and filmmaking, including matte paintings, analogue animation, and photographic effects.</p>
+
+<p>These images are often made at extreme resolutions—sometimes several metres in scale—in order to recreate effects associated with analogue photography and animation, such as grain, blur, halation, glow, lens aberration, refraction, and chemical degradation. This process allows Jacob to move between high and low definition, and between high and low cultural references, using digital tools in ways that feel unstable, physical, and imperfect.</p>
+
+<p>The images often appear fragmented or collapsing. Narratives break apart, forms dissolve, and meaning slips. These works attempt to reconstruct images from dreams, holding onto something fleeting before it disappears. The instability within the work reflects both personal experience and a wider sense of social and ecological breakdown, where inherited trauma sits alongside cycles of decay and return.</p>
+
+<p>Jacob works entirely by hand within digital systems, rejecting AI-driven production. The process is slow, repetitive, and often involves pushing unreliable or limited hardware to its limits. This tension—between control and failure, clarity and distortion—is central to the work.</p>
+
+<p>Alongside the visual practice, Jacob produces ambient and experimental sound. The sound work treats landscape as something you move through rather than observe—layered environments where moments of melody or clarity emerge from dense, uneasy atmospheres. Across all mediums, the work returns to the same problem: how to form an image from a dream, and how to communicate it before it disappears. Trauma often acts as the impetus for forgetting, but perhaps by building from the unknown we can relieve ourselves of the nightmares that re-emerge.</p>
+
+</section>
+</main>
 
 <section class="gallery" id="gallery">
 
@@ -527,9 +552,9 @@ margin-bottom:2px;
 
 <footer>
 
-<a href="https://gofund.me/5230ddea1" target="_blank" rel="noopener noreferrer">support me</a>
+<a href="https://gofund.me/5230ddea1" target="_blank" rel="noopener noreferrer">Support Me</a>
 <span> / </span>
-<a href="https://jacobskelly.github.io/charity.html">UK waterways</a>
+<a href="charity.html">Fundraising</a>
 
 <br>
 53.4808° N, -2.2426° W
@@ -548,10 +573,7 @@ margin-bottom:2px;
 const bioBtn = document.getElementById("bioBtn");
 const galleryBtn = document.getElementById("galleryBtn");
 const booksBtn = document.getElementById("booksBtn");
-const exhibitionsBtn = document.getElementById("exhibitionsBtn");
-
-const bio = document.getElementById("bio");
-const exhibitions = document.getElementById("exhibitions");
+const profileView = document.getElementById("profile-view");
 const gallery = document.getElementById("gallery");
 const books = document.getElementById("books");
 const hero = document.getElementById("hero");
@@ -560,80 +582,33 @@ const imgA = document.getElementById("imgA");
 const imgB = document.getElementById("imgB");
 const loadingMessage = document.getElementById("loadingMessage");
 
-/* VIEW HELPERS */
-
-function setHomeSection(hash){
-  if (location.hash !== hash){
-    history.replaceState(history.state, "", hash || location.pathname + location.search);
-  }
+function updateView(hash, fromHash=false){
+  const isProfile=hash==="#bio"||hash==="#exhibitions";
+  if (location.hash!==hash) history.replaceState(history.state,"",hash||location.pathname+location.search);
+  hero.style.display=hash?"none":"flex";
+  profileView.hidden=!isProfile;
+  document.body.classList.toggle("profile-open",isProfile);
+  if(isProfile)bioBtn.setAttribute("aria-current","page");
+  else bioBtn.removeAttribute("aria-current");
+  gallery.classList.toggle("show",hash==="#gallery");
+  books.classList.toggle("show",hash==="#books");
+  if (!fromHash) window.scrollTo(0,0);
 }
-
-function showHero(){
-  setHomeSection("");
-  hero.style.display = "flex";
-  bio.classList.remove("show");
-  exhibitions.classList.remove("show");
-  gallery.classList.remove("show");
-  books.classList.remove("show");
+function showHero(){updateView("");}
+function showGallery(){updateView("#gallery");}
+function showBooks(){updateView("#books");}
+function applyHash(){
+  const hash=location.hash;
+  if (["#bio","#exhibitions","#gallery","#books",""].includes(hash)) updateView(hash,true);
 }
+applyHash();
+window.addEventListener("hashchange",applyHash);
 
-function showBio(){
-  setHomeSection("#bio");
-  hero.style.display = "none";
-  bio.classList.add("show");
-  exhibitions.classList.remove("show");
-  gallery.classList.remove("show");
-  books.classList.remove("show");
-}
-
-function showExhibitions(){
-  setHomeSection("#exhibitions");
-  hero.style.display = "none";
-  bio.classList.remove("show");
-  exhibitions.classList.add("show");
-  gallery.classList.remove("show");
-  books.classList.remove("show");
-}
-
-function showGallery(){
-  setHomeSection("#gallery");
-  hero.style.display = "none";
-  bio.classList.remove("show");
-  exhibitions.classList.remove("show");
-  gallery.classList.add("show");
-  books.classList.remove("show");
-}
-
-function showBooks(){
-  setHomeSection("#books");
-  hero.style.display = "none";
-  bio.classList.remove("show");
-  exhibitions.classList.remove("show");
-  gallery.classList.remove("show");
-  books.classList.add("show");
-}
-
-if (location.hash === "#books") showBooks();
-else if (location.hash === "#gallery") showGallery();
-else if (location.hash === "#exhibitions") showExhibitions();
-else if (location.hash === "#bio") showBio();
-
-/* TOGGLES */
-
-bioBtn.addEventListener("click", () => {
-  if(bio.classList.contains("show")){
-    showHero();
-  }else{
-    showBio();
-  }
-});
-
-exhibitionsBtn.addEventListener("click", () => {
-  if(exhibitions.classList.contains("show")){
-    showHero();
-  }else{
-    showExhibitions();
-  }
+bioBtn.addEventListener("click", (event) => {
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  if(profileView.hidden) updateView("#bio");
+  else showHero();
 });
 
 galleryBtn.addEventListener("click", () => {
