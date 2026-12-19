@@ -197,8 +197,7 @@ footer a{
   header p{margin-bottom:.35rem}
   main{max-width:1160px;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
     column-gap:clamp(1.4rem,4vw,3.6rem);row-gap:clamp(.65rem,1.6vh,1rem);align-content:start;padding:clamp(.7rem,1.75vh,1.3rem) clamp(1.15rem,3.7vw,2.7rem) .8rem}
-  main>.back,main>.summary,main>section:has(.ledger-scroll){grid-column:1/-1}
-  main>.back{margin:0;justify-self:start}
+  main>.summary,main>section:has(.ledger-scroll){grid-column:1/-1}
   main>section{min-width:0;margin:0}
   .summary{padding:.6rem 0}
   .summary-grid{margin-top:.35rem}
@@ -211,6 +210,9 @@ footer a{
   main li:last-child{grid-column:1/-1}
   footer{padding:.4rem 0 clamp(.55rem,1.4vh,.9rem)}
 }
+header{position:relative}
+header .back{position:absolute;inset-inline-start:clamp(.65rem,2vw,1.6rem);inset-block-start:clamp(.6rem,1.6vh,1.05rem);margin:0;padding:.35rem .25rem}
+@media(max-width:275px){header{padding-top:2.55rem}}
 </style>
 <script src="back-navigation.js" defer></script>
 <link rel="stylesheet" href="./portfolio-footer.css">
@@ -218,14 +220,13 @@ footer a{
 <body>
 
 <header>
+  <a href="index.html" class="back" data-back>← Back</a>
   <h1>Fundraising</h1>
   <p><a class="portfolio-home" href="./" aria-label="Jacob Samuel Kelly, portfolio home">Jacob Samuel Kelly</a></p>
   <p class="personal-support"><a href="https://gofund.me/5230ddea1" target="_blank" rel="noopener noreferrer" aria-label="Support Me on GoFundMe">Support me at my GoFundMe page</a></p>
 </header>
 
 <main>
-
-  <a href="index.html" class="back" data-back>← Back</a>
 
   <section>
     <h2>goal</h2>
