@@ -87,6 +87,11 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(260px,40fr) m
 .return-link{display:inline-block;font-size:.9rem;font-weight:600;padding:.25rem .5rem}
 @media(min-width:741px){.return-link{position:absolute;left:1rem;top:.55rem}}
 @media(max-width:740px){.return-link{padding:0 .45rem .2rem;font-size:.82rem}}
+
+/* One route row, with horizontal overflow only on narrow screens. */
+#trails{display:flex;flex:0 0 100%;flex-wrap:nowrap;align-items:center;justify-content:safe center;min-width:0;width:100%;max-width:100%;gap:clamp(3px,.4vw,6px);padding:4px 3px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+#trails button{flex:0 0 auto;white-space:nowrap;font-size:clamp(.72rem,1.02vw,.8rem);padding:.28rem clamp(.28rem,.43vw,.45rem)}
+#trails button:focus-visible{outline-offset:-2px}
 </style>
 <body><header><a class="return-link" href="./">← Art Tarantula</a><div><h1>The Web</h1><small>How artists, galleries and funding connect across North West England, with a focus on Manchester.</small></div><div class="top-controls"><nav id="trails" class="trails" aria-label="Optional routes"></nav><div class="controls" aria-label="Chart zoom" hidden><button id="minus" aria-label="Zoom out">−</button><output id="zoom" aria-live="polite">100%</output><button id="plus" aria-label="Zoom in">+</button><button id="overview">Fit map</button><button id="home">Reading size</button></div></div><div id="finder" hidden><input type="search" id="query" autocomplete="off"><select id="matches" aria-label="Jump to a record"></select><select id="call-period" aria-label="Filter open calls by status" hidden><option value="">All call records</option><option value="upcoming">Upcoming</option><option value="past">Past</option></select></div></header>
 <main><aside id="notes" aria-label="Notes and sources"></aside><section id="simple-map" aria-label="Explore the map by group or institution"></section><section id="viewport" hidden tabindex="0" aria-label="Continuous art network chart. Scroll or drag to move. Plus and minus zoom."><div id="surface"><div id="stage"><svg id="wire" aria-hidden="true"></svg><div id="groups"></div></div></div></section></main>
