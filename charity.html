@@ -187,6 +187,30 @@ footer a{
     padding:8px 6px;
   }
 }
+
+/* Let real content and browser zoom determine when the page scrolls. */
+.ledger-scroll{max-width:100%;overflow-x:auto}
+.ledger-scroll:focus-visible{outline:2px solid #555;outline-offset:2px}
+@media(min-width:801px){
+  header{padding:clamp(12px,2vh,20px) 20px .3rem}
+  header h1{font-size:clamp(1.7rem,4vh,2.35rem);margin-bottom:.35rem}
+  header p{margin-bottom:.35rem}
+  main{max-width:1160px;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+    column-gap:clamp(1.4rem,4vw,3.6rem);row-gap:clamp(.65rem,1.6vh,1rem);align-content:start;padding:clamp(.7rem,1.75vh,1.3rem) clamp(1.15rem,3.7vw,2.7rem) .8rem}
+  main>.back,main>.summary,main>section:has(.ledger-scroll){grid-column:1/-1}
+  main>.back{margin:0;justify-self:start}
+  main>section{min-width:0;margin:0}
+  .summary{padding:.6rem 0}
+  .summary-grid{margin-top:.35rem}
+  h2{margin-bottom:.38rem}
+  main p{margin-bottom:.38rem}
+  table{margin-top:.2rem}
+  th,td{padding:.44rem .5rem}
+  main ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.1rem}
+  main li{margin-bottom:.18rem}
+  main li:last-child{grid-column:1/-1}
+  footer{padding:.4rem 0 clamp(.55rem,1.4vh,.9rem)}
+}
 </style>
 <script src="back-navigation.js" defer></script>
 <link rel="stylesheet" href="./portfolio-footer.css">
@@ -237,7 +261,8 @@ footer a{
   </section>
 
   <section>
-    <h2>sales and donations log</h2>
+    <h2 id="ledger-heading">sales and donations log</h2>
+    <div class="ledger-scroll" role="region" aria-labelledby="ledger-heading" tabindex="0">
     <table>
       <thead>
         <tr>
@@ -262,6 +287,7 @@ footer a{
         </tr>
       </tbody>
     </table>
+    </div>
   </section>
 
   <section>
