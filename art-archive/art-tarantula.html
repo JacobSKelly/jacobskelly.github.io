@@ -116,6 +116,16 @@ for(const n of d.nodes){
  if(extension.metadata[n.id])Object.assign(n,extension.metadata[n.id]);
 }
 
+// Repair confirmed moved or unavailable references while preserving the graph records.
+const movedSources=new Map([["https://factoryinternational.org/about/aviva-studios/about-aviva-studios/","https://factoryinternational.org/aviva-studios/about-aviva-studios/"],["https://michaelayearwood-dan.com/a-woman-of-will","https://marianneboeskygallery.com/exhibitions/349-michaela-yearwood-dan-a-woman-of-will/press_release_text"],["https://octopusgroup.com/newsroom/latest-news/octopus-real-estate-provides-8-5m-refinance-facility-for-enterprise-city-manchester/","https://octopusgroup.com/newsroom/latest-news/octopus-real-estate-provides-8-5m-refinance-facility-for-commercial-development-at-enterprise-city-manchester/"],["https://doi.org/10.1162/0162287042379810","https://www.jstor.org/stable/3397557"]]);
+for(const item of [...d.nodes,...d.edges]){
+ for(const source of item.sources||[]){
+  if(source.url==="https://rekindlingnellojames.org/archive/rediscovering-a-legacy-by-ellie-rose/"){
+   source.url="https://rekindlingnellojames.org/about/the-nello-james-centre/";
+   source.label='Nello James project background (original essay link unavailable)';
+  }else if(movedSources.has(source.url))source.url=movedSources.get(source.url);
+ }
+}
 const by=new Map(d.nodes.map(n=>[n.id,n])), venue=new Map(d.archive.venues.map(v=>[v.nodeId,v])), events=new Map(d.archive.venues.flatMap(v=>v.events.map(e=>[e.nodeId,{...e,venue:v.nodeId}]))), adj=new Map(d.nodes.map(n=>[n.id,[]]));
 for(const e of d.edges){if(adj.has(e.from)&&adj.has(e.to)){adj.get(e.from).push(e);adj.get(e.to).push(e)}}
 const conn=(e,id)=>e.from===id?e.to:e.from, basic=e=>e.label==='Venue listed on event'||e.label==='Lists venue', kind={institution:'Institution',venue:'Venue',person:'Person',artist:'Artist',event:'Event',record:'Record'};
