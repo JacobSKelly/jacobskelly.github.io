@@ -316,14 +316,14 @@ a:hover{text-decoration:underline}
 @media(orientation:portrait) and (max-width:850px){#viewer #archive-intro:not([hidden]){position:static;transform:none;margin:0 auto}#viewer:has(#archive-intro:not([hidden])){justify-content:flex-start;padding-top:8vh}}
 #viewer #archive-intro:not([hidden]){position:static;transform:none;margin:0 auto}
 #viewer:has(#archive-intro:not([hidden])){justify-content:flex-start;padding-top:clamp(12px,6vh,65px)}
-#archive-preview{align-self:center;width:min(76%,560px)!important;margin:1.1rem auto 0}
-#preview-frame{width:100%;aspect-ratio:16/9;background:#080808;position:relative}
+#archive-preview{align-self:center;width:100%!important;margin:1.1rem auto 0}
+#preview-frame{width:100%;aspect-ratio:16/9;max-height:62vh;max-height:62dvh;background:#080808;position:relative}
 #preview-frame iframe,#preview-frame button{width:100%;height:100%;border:0;display:block}
 #preview-frame button{background:#080808;color:white;font:inherit;cursor:pointer}
 #preview-controls{display:flex;justify-content:center;gap:1rem;margin:.45rem 0;font-size:.78rem}
 #preview-controls button{font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
-@media(max-height:650px){#archive-preview{width:min(65%,420px)!important;margin:.5rem auto 0}#viewer:has(#archive-intro:not([hidden])){padding-top:0}}
-@media(orientation:portrait){#archive-preview{width:90%!important}}
+@media(max-height:650px){#archive-preview{width:100%!important;margin:.5rem auto 0}#viewer:has(#archive-intro:not([hidden])){padding-top:0}}
+@media(orientation:portrait){#archive-preview{width:100%!important}}
 </style>
 </head>
 <body class="profile-open">
@@ -804,7 +804,7 @@ function startPreview(){
  byId('preview-controls').hidden=false;
  function ready(){
  if(!previewActive||generation!==previewGeneration)return;
- previewPlayer=new YT.Player('preview-player',{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,controls:0,rel:0,origin:location.origin},events:{
+ previewPlayer=new YT.Player('preview-player',{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,controls:1,rel:0,origin:location.origin},events:{
  onReady:()=>{if(previewActive&&generation===previewGeneration)previewNext();},
  onStateChange:e=>{if(!previewActive||generation!==previewGeneration)return;if(e.data===YT.PlayerState.ENDED){previewNext();}else if(e.data===YT.PlayerState.PLAYING){clearTimeout(previewWatch);previewWatch=setTimeout(previewNext,12000);}},
  onError:()=>{if(previewActive&&generation===previewGeneration){previewClear();previewTimer=setTimeout(previewNext,500);}}
