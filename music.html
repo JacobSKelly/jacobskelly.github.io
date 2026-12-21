@@ -319,7 +319,8 @@ a:hover{text-decoration:underline}
 #list{display:block}
 #list .film{padding:.36em 0}
 .profile-view .exhibitions h2{display:block}
-@media(orientation:portrait) and (max-width:850px){body.profile-open{height:auto;min-height:100dvh}.profile-view{min-height:70vh}.profile-view .exhibitions{overflow:visible}}
+.profile-view .exhibitions{overflow:auto}
+@media(orientation:portrait) and (max-width:850px){body.profile-open{height:auto;min-height:100dvh}.profile-view{min-height:70vh}.profile-view .exhibitions{max-height:40dvh}}
 #list .year{cursor:default;text-align:left;text-decoration:none} #list ul{padding-left:.65rem}
 </style>
 </head>
@@ -379,7 +380,50 @@ a:hover{text-decoration:underline}
 
 </footer>
 <script>
-const tracks=[{"title":"When the trees fall over, there is nothing underneath.","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/_When%20the%20trees%20fall%20over%2C%20there%20is%20nothing%20underneath._.m4a","id":2,"year":"2026","note":"A mix of Ambulance Land (2019) and Big Black Pearl (2022)."},{"title":"VHS fragment","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/VHS%20fragment%20-%20Rare%20Bear.m4a","id":6,"year":"2026","note":"An excerpt from The Agalma (2020), used for VHS fragment."},{"title":"the apple","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/the%20apple.m4a","id":4,"year":"2026","note":"An excerpt of rusholme (2020), used for the film The Apple."},{"title":"December Song","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/_Sold_%20Painting%20%26%20Music%20by%20Jacob%20Kelly.m4a","id":1,"year":"2025","note":"An excerpt of December Song (2025), used in the film Sold (2026)."},{"title":"The Saola - Pseudoryx nghetinhensis Loop","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/The%20Saola%20-%20Pseudoryx%20nghetinhensis%20Loop.m4a","id":5,"year":"2020","note":"A loop from pseudoryx nghetinhensis (2020)."},{"title":"Dee Dee","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/DEEDEE.m4a","id":3,"year":"2015","note":"Early demo produced on a Korg Delta synthesiser. An early test demonstration for what would become the music video the afterimage technique, accompanied by music of the same name.","date":"24 January 2015"}];
+const tracks=[
+ {"title":"When the trees fall over, there is nothing underneath.","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/_When%20the%20trees%20fall%20over%2C%20there%20is%20nothing%20underneath._.m4a","id":2,"year":"2026","note":"A mix of Ambulance Land (2019) and Big Black Pearl (2022)."},
+ {"title":"VHS fragment","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/VHS%20fragment%20-%20Rare%20Bear.m4a","id":6,"year":"2026","note":"An excerpt from The Agalma (2020), used for VHS fragment."},
+ {"title":"magic park (digital painting)","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/magic%20park%20%28digital%20painting%29.m4a","id":19,"year":"2026","note":"","date":"1 October 2026"},
+ {"title":"the apple","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/the%20apple.m4a","id":4,"year":"2026","note":"An excerpt of rusholme (2020), used for the film The Apple."},
+ {"title":"December Song","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/_Sold_%20Painting%20%26%20Music%20by%20Jacob%20Kelly.m4a","id":1,"year":"2025","note":"An excerpt of December Song (2025), used in the film Sold (2026)."},
+ {"title":"Slime Demo. @the_fruit_that_ate_itself. Peaches Geldof.","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Slime%20Demo.%20%40the_fruit_that_ate_itself.%20Peaches%20Geldof..m4a","id":32,"year":"2025","note":"soundscape","date":"10 September 2025"},
+ {"title":"wall another","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/wall%20another.m4a","id":40,"year":"2025","note":"","date":"30 July 2025"},
+ {"title":"Clouds - Short Animation","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Clouds%20-%20Short%20Animation.m4a","id":11,"year":"2024","note":"Often marking the boundary of where the sound stage ends and the fantasy proivded by cinema begins, matte paintings in films have always entranced me. Inspired by the columbia pictures logo, this short animated film was created in an attempt to recapture some of those feelings. Painted, animated and scored by myself.","date":"25 December 2024"},
+ {"title":"bānhūs - Peaches Geldof","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/ba%CC%84nhu%CC%84s%20-%20Peaches%20Geldof.m4a","id":7,"year":"2023","note":"","date":"31 May 2023"},
+ {"title":"bānhūs","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/ba%CC%84nhu%CC%84s.m4a","id":8,"year":"2023","note":"","date":"31 May 2023"},
+ {"title":"Rainhouse - Untitled Loop","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Rainhouse%20-%20Untitled%20Loop.m4a","id":26,"year":"2022","note":"","date":"13 December 2022"},
+ {"title":"Peaches Geldof - Afterimage Technique Loop","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Peaches%20Geldof%20-%20Afterimage%20Technique%20Loop.m4a","id":21,"year":"2022","note":"","date":"12 December 2022"},
+ {"title":"sleepwalking","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/sleepwalking.m4a","id":31,"year":"2022","note":"","date":"22 November 2022"},
+ {"title":"TA TARA","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/TA%20TARA.m4a","id":33,"year":"2021","note":"","date":"23 August 2021"},
+ {"title":"THE RED HOUSE","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/THE%20RED%20HOUSE.m4a","id":36,"year":"2021","note":"","date":"6 July 2021"},
+ {"title":"rénhūs","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/re%CC%81nhu%CC%84s.m4a","id":27,"year":"2021","note":"","date":"5 June 2021"},
+ {"title":"FALLOW BROOK","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/FALLOW%20BROOK.m4a","id":12,"year":"2021","note":"","date":"13 May 2021"},
+ {"title":"GORE BROOK","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/GORE%20BROOK.m4a","id":16,"year":"2021","note":"","date":"Uploaded 12 May 2021"},
+ {"title":"the afterimage technique","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/the%20afterimage%20technique.m4a","id":35,"year":"2021","note":"","date":"3 April 2021"},
+ {"title":"nihtsċada","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/nihtsc%CC%87ada.m4a","id":20,"year":"2021","note":"","date":"29 January 2021"},
+ {"title":"Blind Alley","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Blind%20Alley.m4a","id":9,"year":"2021","note":"","date":"24 January 2021"},
+ {"title":"The Saola - Pseudoryx nghetinhensis Loop","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/The%20Saola%20-%20Pseudoryx%20nghetinhensis%20Loop.m4a","id":5,"year":"2020","note":"A loop from pseudoryx nghetinhensis (2020)."},
+ {"title":"blue bears","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/blue%20bears.m4a","id":10,"year":"2020","note":"A song to listen to with your windows wide open","date":"Uploaded 4 December 2020"},
+ {"title":"kilimanjaro","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/kilimanjaro.m4a","id":18,"year":"2020","note":"","date":"4 December 2020"},
+ {"title":"PEACHES","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/PEACHES.m4a","id":24,"year":"2020","note":"","date":"4 December 2020"},
+ {"title":"Peaches Geldof - brigitte","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Peaches%20Geldof%20-%20brigitte.m4a","id":22,"year":"2020","note":"","date":"Uploaded 1 December 2020"},
+ {"title":"Shira","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Shira.m4a","id":29,"year":"2020","note":"","date":"Uploaded 4 November 2020"},
+ {"title":"untitled","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/untitled.m4a","id":38,"year":"2020","note":"happy halloween","date":"31 October 2020"},
+ {"title":"Peaches Geldof - Samantha","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Peaches%20Geldof%20-%20Samantha.m4a","id":23,"year":"2020","note":"","date":"25 October 2020"},
+ {"title":"Siphonophore","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Siphonophore.m4a","id":30,"year":"2020","note":"","date":"Uploaded 21 October 2020"},
+ {"title":"Xenopus","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Xenopus.m4a","id":42,"year":"2020","note":"","date":"Uploaded 8 October 2020"},
+ {"title":"pseudoryx nghetinhensis","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/pseudoryx%20nghetinhensis.m4a","id":25,"year":"2020","note":"","date":"4 October 2020"},
+ {"title":"Tabret Tabret","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Tabret%20Tabret.m4a","id":34,"year":"2020","note":"","date":"3 October 2020"},
+ {"title":"window","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/window.m4a","id":41,"year":"2020","note":"","date":"9 July 2020"},
+ {"title":"Hypnagogia","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Hypnagogia.m4a","id":17,"year":"2020","note":"Ambient","date":"6 June 2020"},
+ {"title":"funeral march","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/funeral%20march.m4a","id":15,"year":"2020","note":"","date":"20 February 2020"},
+ {"title":"walk","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/walk.m4a","id":39,"year":"2020","note":"","date":"25 January 2020"},
+ {"title":"rf","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/rf.m4a","id":28,"year":"2019","note":"","date":"Uploaded 5 November 2019"},
+ {"title":"fuckoffalypse","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/fuckoffalypse.m4a","id":14,"year":"2018","note":"","date":"15 February 2018"},
+ {"title":"Fuckoffalypse","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/Fuckoffalypse.m4a","id":13,"year":"2016","note":"","date":"15 January 2016"},
+ {"title":"The Sun","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/The%20Sun.m4a","id":37,"year":"2015","note":"Short track/video demo.","date":"14 May 2015"},
+ {"title":"Dee Dee","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/DEEDEE.m4a","id":3,"year":"2015","note":"Early demo produced on a Korg Delta synthesiser. An early test demonstration for what would become the music video the afterimage technique, accompanied by music of the same name.","date":"24 January 2015"}
+];
 const byId=id=>document.getElementById(id);
 const audio=byId('audio');
 let selected=-1;
@@ -404,7 +448,7 @@ function show(){
  byId('error').hidden=true;
  byId('work').textContent=i<0?'':tracks[i].title;
  byId('meta').textContent=i<0||tracks[i].year==='Undated'?'':(tracks[i].date||tracks[i].year);
- byId('caption').hidden=i<0;byId('caption').textContent=i<0?'':tracks[i].note;
+ byId('caption').hidden=i<0||!tracks[i].note;byId('caption').textContent=i<0?'':tracks[i].note;
  document.title=(i<0?'':tracks[i].title+' — ')+'Music — Jacob Samuel Kelly';
  [...byId('list').querySelectorAll('a')].forEach(a=>{if(i>=0&&a.hash==='#track-'+tracks[i].id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
 }
