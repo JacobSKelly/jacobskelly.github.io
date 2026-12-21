@@ -351,6 +351,10 @@ body.cinema-preview #preview-sound.glint:not(:hover){animation:coin-glint 6s eas
 body.cinema-preview #preview-sound{display:flex;align-items:center;justify-content:center;position:fixed;left:50%;top:min(calc(50% + 24.1875vw + 8px),calc(100dvh - 38px));width:40px;height:32px;padding:0;border:0;background:none;color:#fff;text-decoration:none!important;transition:opacity .45s;overflow:visible}
 body.cinema-preview #preview-sound svg{display:block}
 body.cinema-preview #preview-sound.glint:not(:hover){animation:coin-glint 6s ease-in-out .8s both}
+#preview-title{display:none}
+body.cinema-preview #preview-title{display:block;position:absolute;left:10%;right:10%;bottom:min(calc(50% + 24.1875vw + 10px),calc(100dvh - 28px));text-align:center;color:#fff;font-size:clamp(.8rem,1.25vw,1.1rem);font-weight:normal;pointer-events:none;opacity:0}
+body.cinema-preview #preview-title.visible-title{animation:preview-title-fade 11s linear both}
+@keyframes preview-title-fade{0%,65%{opacity:1}100%{opacity:0}}
 </style>
 </head>
 <body class="profile-open">
@@ -384,7 +388,7 @@ body.cinema-preview #preview-sound.glint:not(:hover){animation:coin-glint 6s eas
 </section>
 <section class="bio" id="viewer" aria-label="Selected film">
 <p id="archive-intro">An archive of moving-image works produced between 2017 and 2026. Photography, animation, experimental filmmaking and sound explore the boundaries between the body and the landscape, drawing on analogue photographic techniques, matte painting, photogrammetry and the history of cinema.</p>
-<div id="archive-preview"><div id="preview-frame"><button id="preview-start" aria-label="Play random film excerpts">Play a preview in full screen</button></div><div id="preview-controls" hidden><button id="preview-stop" aria-label="Return to films">←</button><button id="preview-sound">enable sound</button></div></div>
+<div id="archive-preview"><div id="preview-title" aria-live="polite"></div><div id="preview-frame"><button id="preview-start" aria-label="Play random film excerpts">Play a preview in full screen</button></div><div id="preview-controls" hidden><button id="preview-stop" aria-label="Return to films">←</button><button id="preview-sound">enable sound</button></div></div>
 <div id="screen" hidden></div>
 <div aria-live="polite" aria-atomic="true">
 <div class="details"><h2 id="work"></h2><div class="meta" id="meta"></div></div>
@@ -811,7 +815,7 @@ function previewNext(){
  if(!previewActive||!previewPlayer)return;
  previewClear();
  if(!previewBag.length)previewBag=films.slice().sort(()=>Math.random()-.5);
- const film=previewBag.pop(),duration=film.duration.split(':').reduce((a,b)=>a*60+Number(b),0);
+ const film=previewBag.pop();const title=byId('preview-title');title.textContent=film.title;title.classList.remove('visible-title');void title.offsetWidth;title.classList.add('visible-title');const duration=film.duration.split(':').reduce((a,b)=>a*60+Number(b),0);
  const length=20+Math.random()*30;
  const start=Math.max(0,Math.min(Math.floor(duration*(.42+Math.random()*.16)),Math.floor(duration-length)));
  previewPlayer.loadVideoById({videoId:film.id,startSeconds:start,endSeconds:Math.min(duration,start+length)});
