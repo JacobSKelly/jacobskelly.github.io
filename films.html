@@ -309,7 +309,11 @@ a:hover{text-decoration:underline}
 #notes p:last-child:not(:only-child){font-style:italic}
 
 #viewer [hidden]{display:none!important}
-#viewer #archive-intro{align-self:center;width:min(100%,48ch);max-width:48ch;margin:0 auto;text-align:center;font-size:clamp(1.05rem,1.5vw,1.35rem);line-height:1.55;color:#111;padding:0 1rem}
+#viewer #archive-intro{align-self:center;width:min(100%,60ch);max-width:60ch;margin:0 auto;text-align:center;font-size:clamp(.9rem,1.12vw,1.05rem);line-height:1.45;color:#111;padding:0 1rem}
+#viewer:has(#archive-intro:not([hidden])){position:relative}
+#viewer #archive-intro:not([hidden]){position:absolute;top:40%;left:50%;transform:translate(-50%,-50%)}
+@media(orientation:landscape) and (min-height:651px){.profile-view .exhibitions{display:flex;flex-direction:column;justify-content:flex-start}.profile-view .exhibitions:before{content:'';flex:0 1 12.5%;min-height:0}.profile-view .exhibitions h2,#list{flex:none}}
+@media(orientation:portrait) and (max-width:850px){#viewer #archive-intro:not([hidden]){position:static;transform:none;margin:0 auto}#viewer:has(#archive-intro:not([hidden])){justify-content:flex-start;padding-top:8vh}}
 </style>
 </head>
 <body class="profile-open">
@@ -338,7 +342,7 @@ a:hover{text-decoration:underline}
 </header>
 <main class="profile-view">
 <section class="exhibitions" aria-label="Film index">
-<h2>Films</h2>
+<h2><a href="#films">Films</a></h2>
 <div id="list"></div>
 </section>
 <section class="bio" id="viewer" aria-label="Selected film">
