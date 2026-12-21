@@ -911,11 +911,11 @@ show();
 (function(){const intro=document.getElementById('archive-intro'),preview=document.getElementById('archive-preview');function align(){if(!intro.hidden){preview.style.top=(intro.offsetTop+intro.offsetHeight/2+12)+'px';}else{preview.style.top='';}}new ResizeObserver(align).observe(intro);new MutationObserver(align).observe(intro,{attributes:true,attributeFilter:['hidden']});window.addEventListener('resize',align);align();})();
 </script><script>document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('cinema-preview'))stopPreview();});</script><script>
 (function(){const b=document.getElementById('preview-sound');let clicked=false,last=0;
-function icon(){b.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/>'+(previewMuted?'<path d="m16 9 6 6m0-6-6 6"/>':'<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>')+'</svg>';b.setAttribute('aria-label',previewMuted?'Unmute':'Mute');}
+function icon(){const label=previewMuted?'unmute':'mute';if(b.textContent!==label)b.textContent=label;b.setAttribute('aria-label',label);}
 b.addEventListener('click',()=>{clicked=true;icon();b.blur();});
 document.addEventListener('pointermove',e=>{if(!document.body.classList.contains('cinema-preview')||!clicked)return;const r=b.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);b.style.opacity=String(Math.max(0,1-Math.max(0,d-22)/150));if(d>172&&Date.now()-last>1800){last=Date.now();b.classList.remove('glint');void b.offsetWidth;b.classList.add('glint');}});
 new MutationObserver(()=>{if(document.body.classList.contains('cinema-preview')){clicked=false;b.style.opacity='1';b.classList.remove('quiet','glint');icon();}}).observe(document.body,{attributes:true,attributeFilter:['class']});
-new MutationObserver(()=>{if(!b.querySelector('svg'))icon();}).observe(b,{childList:true});icon();
+new MutationObserver(()=>{if(b.textContent!==(previewMuted?'unmute':'mute'))icon();}).observe(b,{childList:true});icon();
 })();
 </script></body>
 </html>
