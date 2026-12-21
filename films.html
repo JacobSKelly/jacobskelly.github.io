@@ -355,6 +355,10 @@ body.cinema-preview #preview-sound.glint:not(:hover){animation:coin-glint 6s eas
 body.cinema-preview #preview-title{display:block;position:absolute;left:10%;right:10%;bottom:min(calc(50% + 24.1875vw + 10px),calc(100dvh - 28px));text-align:center;color:#fff;font-size:clamp(.8rem,1.25vw,1.1rem);font-weight:normal;pointer-events:none;opacity:0}
 body.cinema-preview #preview-title.visible-title{animation:preview-title-fade 11s linear both}
 @keyframes preview-title-fade{0%,65%{opacity:1}100%{opacity:0}}
+/* The fullscreen random-excerpt preview is desktop-only. */
+@media (max-width:700px), (hover:none) and (pointer:coarse){
+  #viewer:not(.preview-playing) #archive-preview{display:none!important}
+}
 </style>
 </head>
 <body class="profile-open">
@@ -833,7 +837,7 @@ function stopPreview(){
  byId('preview-start').onclick=startPreview;byId('preview-controls').hidden=true;
 }
 function startPreview(){
- if(previewActive)return;
+ if(previewActive||matchMedia("(max-width:700px), (hover:none) and (pointer:coarse)").matches)return;
  previewMuted=true;previewActive=true;const generation=++previewGeneration;
  document.body.classList.add('cinema-preview');
  if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
