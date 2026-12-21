@@ -360,6 +360,7 @@ body.cinema-preview #preview-title.visible-title{animation:preview-title-fade 11
   #viewer:not(.preview-playing) #archive-preview{display:none!important}
 }
 </style>
+<link rel="stylesheet" href="archive-index.css">
 </head>
 <body class="profile-open">
 <header>
@@ -372,6 +373,8 @@ body.cinema-preview #preview-title.visible-title{animation:preview-title-fade 11
   <a href="https://jacobskelly.github.io/#gallery">gallery</a>
   <span class="separator">/</span>
   <a aria-current="page" href="#films">films</a>
+  <span class="separator">/</span>
+  <a href="music.html">music</a>
   <span class="separator">/</span>
   <a href="https://jacobskelly.github.io/#books">books</a>
   <span class="separator">/</span>
@@ -388,7 +391,10 @@ body.cinema-preview #preview-title.visible-title{animation:preview-title-fade 11
 <main class="profile-view">
 <section class="exhibitions" aria-label="Film index">
 <h2><a href="#films">Films</a></h2>
-<div id="list"></div>
+<div id="list">
+ <div id="year-list"></div>
+ <div id="year-entries"></div>
+</div>
 </section>
 <section class="bio" id="viewer" aria-label="Selected film">
 <p id="archive-intro">An archive of moving-image works produced between 2017 and 2026. Photography, animation, experimental filmmaking and sound explore the boundaries between the body and the landscape, drawing on analogue photographic techniques, matte painting, photogrammetry and the history of cinema.</p>
@@ -754,15 +760,18 @@ const make=(tag,txt,cls)=>{
  return el;
 };
 const screenBox=byId('screen');
+const years=byId('year-list');
+const entries=byId('year-entries');
 function openYear(year){
- for(const button of byId('list').querySelectorAll('.year')){
+ const activeYear=years.querySelector('[aria-expanded="true"]')?.textContent??null;
+ for(const button of years.querySelectorAll('.year')){
    const open=button.textContent===year;
    button.setAttribute('aria-expanded',String(open));
    byId(button.getAttribute('aria-controls')).hidden=!open;
  }
+ if(year!==activeYear)entries.scrollTop=0;
 }
 function buildIndex(){
- const list=byId('list');
  for(const year of new Set(films.map(f=>f.year))){
    const button=make('button',year,'year');
    const ul=make('ul','');
@@ -779,7 +788,8 @@ function buildIndex(){
      li.append(link);
      ul.append(li);
    }
-   list.append(button,ul);
+    years.append(button);
+    entries.append(ul);
  }
 }
 function play(f){
@@ -884,8 +894,7 @@ function show(start=false){
  if(current)current.removeAttribute('aria-current');
  const link=document.querySelector('.film[href="#'+f.id+'"]');
  link.setAttribute('aria-current','true');
- const smallPhone=matchMedia("(orientation:portrait) and (max-height:740px)").matches;
- openYear(key===f.id&&!smallPhone?f.year:null);
+ openYear(f.year);
  byId('work').textContent=f.title;
  document.title=f.title+' — Films — Jacob Samuel Kelly';
  byId('meta').textContent=f.duration;
@@ -912,6 +921,9 @@ byId('list').addEventListener('click',e=>{
  show(true);
 });
 window.addEventListener('hashchange',()=>show());
+for(const link of document.querySelectorAll('a[href="#films"]')){
+ link.addEventListener('click',()=>{if(location.hash==='#films')show();});
+}
 buildIndex();
 show();
 </script>

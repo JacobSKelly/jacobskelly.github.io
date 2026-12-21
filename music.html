@@ -312,17 +312,13 @@ a:hover{text-decoration:underline}
 #viewer #archive-intro{align-self:center;width:min(100%,60ch);max-width:60ch;margin:0 auto;text-align:center;font-size:clamp(.9rem,1.12vw,1.05rem);line-height:1.45;color:#111;padding:0 1rem}
 #viewer:has(#archive-intro:not([hidden])){position:relative}
 #viewer #archive-intro:not([hidden]){position:absolute;top:40%;left:50%;transform:translate(-50%,-50%)}
-@media(orientation:landscape) and (min-height:651px){.profile-view .exhibitions{display:flex;flex-direction:column;justify-content:flex-start}.profile-view .exhibitions:before{content:'';flex:0 1 12.5%;min-height:0}.profile-view .exhibitions h2,#list{flex:none}}
 @media(orientation:portrait) and (max-width:850px){#viewer #archive-intro:not([hidden]){position:static;transform:none;margin:0 auto}#viewer:has(#archive-intro:not([hidden])){justify-content:flex-start;padding-top:8vh}}
 #screen{background:transparent;aspect-ratio:auto;max-height:none;overflow:visible}
 #screen audio{width:100%;height:54px}
-#list{display:block}
-#list .film{padding:.36em 0}
-.profile-view .exhibitions h2{display:block}
-.profile-view .exhibitions{overflow:auto}
-@media(orientation:portrait) and (max-width:850px){body.profile-open{height:auto;min-height:100dvh}.profile-view{min-height:70vh}.profile-view .exhibitions{max-height:40dvh}}
-#list .year{cursor:default;text-align:left;text-decoration:none} #list ul{padding-left:.65rem}
+@media(orientation:landscape) and (min-height:651px){#viewer #archive-intro:not([hidden]){top:46%}}
+@media(orientation:portrait) and (max-width:850px){body.profile-open{height:auto;min-height:100dvh}.profile-view{min-height:70vh}}
 </style>
+<link rel="stylesheet" href="archive-index.css">
 </head>
 <body class="profile-open">
 <header>
@@ -353,7 +349,10 @@ a:hover{text-decoration:underline}
 <main class="profile-view">
 <section class="exhibitions" aria-label="Music index">
 <h2><a href="#music">Music</a></h2>
-<div id="list"></div>
+<div id="list">
+ <div id="year-list"></div>
+ <div id="year-entries"></div>
+</div>
 </section>
 <section class="bio" id="viewer" aria-label="Selected track">
 <p id="archive-intro">A collection of music, sound recordings, loops and fragments.</p>
@@ -426,14 +425,39 @@ const tracks=[
 ];
 const byId=id=>document.getElementById(id);
 const audio=byId('audio');
+const list=byId('list');
+const years=byId('year-list');
+const entries=byId('year-entries');
 let selected=-1;
+
+function openYear(year){
+ const activeYear=years.querySelector('[aria-expanded="true"]')?.textContent??null;
+ for(const button of years.querySelectorAll('.year')){
+  const open=button.textContent===year;
+  button.setAttribute('aria-expanded',String(open));
+  byId(button.getAttribute('aria-controls')).hidden=!open;
+ }
+ if(year!==activeYear)entries.scrollTop=0;
+}
+
 for(const year of new Set(tracks.map(t=>t.year))){
- const heading=document.createElement('div');heading.className='year';heading.textContent=year;byId('list').append(heading);
- const ul=document.createElement('ul');byId('list').append(ul);
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='year';
+ button.textContent=year;
+ const ul=document.createElement('ul');
+ ul.id='music-'+year;
+ ul.hidden=true;
+ ul.setAttribute('aria-label',year);
+ button.setAttribute('aria-expanded','false');
+ button.setAttribute('aria-controls',ul.id);
+ button.addEventListener('click',()=>openYear(ul.hidden?year:null));
  for(const track of tracks.filter(t=>t.year===year)){
  const li=document.createElement('li'),a=document.createElement('a');a.className='film';a.href='#track-'+track.id;
  const span=document.createElement('span');span.className='name';span.textContent=track.title;a.append(span);li.append(a);ul.append(li);
  }
+ years.append(button);
+ entries.append(ul);
 }
 function show(){
  const i=tracks.findIndex(t=>location.hash==='#track-'+t.id);
@@ -442,6 +466,7 @@ function show(){
  selected=i;
  if(i>=0){audio.src=tracks[i].url;audio.preload='metadata';}
  }
+ openYear(i<0?null:tracks[i].year);
  byId('archive-intro').hidden=i>=0;
  byId('screen').hidden=i<0;
  byId('details').hidden=i<0;
@@ -450,9 +475,16 @@ function show(){
  byId('meta').textContent=i<0||tracks[i].year==='Undated'?'':(tracks[i].date||tracks[i].year);
  byId('caption').hidden=i<0||!tracks[i].note;byId('caption').textContent=i<0?'':tracks[i].note;
  document.title=(i<0?'':tracks[i].title+' — ')+'Music — Jacob Samuel Kelly';
- [...byId('list').querySelectorAll('a')].forEach(a=>{if(i>=0&&a.hash==='#track-'+tracks[i].id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+ for(const link of list.querySelectorAll('a')){
+  if(i>=0&&link.hash==='#track-'+tracks[i].id)link.setAttribute('aria-current','true');
+  else link.removeAttribute('aria-current');
+ }
 }
 audio.addEventListener('error',()=>{if(selected>=0)byId('error').hidden=false;});
-window.addEventListener('hashchange',show);show();
+for(const link of document.querySelectorAll('a[href="#music"]')){
+ link.addEventListener('click',()=>{if(location.hash==='#music')show();});
+}
+window.addEventListener('hashchange',show);
+show();
 </script>
 </body></html>
