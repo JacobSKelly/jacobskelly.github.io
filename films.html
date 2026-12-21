@@ -342,6 +342,12 @@ body.cinema-preview #preview-sound{display:inline;color:#fff;font-size:12px;opac
 .profile-view .exhibitions:before{display:none}
 #viewer #archive-intro:not([hidden]){top:46%}
 }
+body.cinema-preview #preview-sound{position:fixed;top:calc(50% + min(24.1875vw,50dvh) + 8px);top:min(calc(50% + 24.1875vw + 8px),calc(100dvh - 32px));left:50%;transform:translateX(-50%);color:white;background:none;border:0;text-decoration:none;padding:5px 18px;opacity:1;transition:opacity .65s;overflow:hidden}
+body.cinema-preview #preview-sound.quiet{opacity:0}
+body.cinema-preview #preview-sound:hover,body.cinema-preview #preview-sound:focus-visible{opacity:1}
+body.cinema-preview #preview-sound.glint:not(:hover){animation:coin-glint .85s ease-out}
+@keyframes coin-glint{0%,100%{opacity:0;clip-path:inset(0 100% 0 0)}20%{opacity:.65;clip-path:inset(0 78% 0 0)}65%{opacity:.45;clip-path:inset(0 0 0 65%)}}
+@media(prefers-reduced-motion:reduce){body.cinema-preview #preview-sound.glint{animation:none}}
 </style>
 </head>
 <body class="profile-open">
@@ -839,7 +845,7 @@ function startPreview(){
 }
 byId('preview-start').onclick=startPreview;
 byId('preview-stop').onclick=stopPreview;
-byId('preview-sound').onclick=()=>{previewMuted=!previewMuted;byId('preview-sound').textContent=previewMuted?'enable sound':'mute';if(previewPlayer&&previewPlayer.mute){if(previewMuted)previewPlayer.mute();else previewPlayer.unMute();}};
+byId('preview-sound').onclick=()=>{if(!previewPlayer||!previewPlayer.isMuted)return;previewMuted=!previewPlayer.isMuted();if(previewMuted)previewPlayer.mute();else{previewPlayer.unMute();previewPlayer.setVolume(100);}byId('preview-sound').textContent=previewMuted?'unmute':'mute';};
 
 function show(start=false){
  if(byId('notes').open)byId('notes').close();
@@ -900,5 +906,7 @@ show();
 </script>
 <script>
 (function(){const intro=document.getElementById('archive-intro'),preview=document.getElementById('archive-preview');function align(){if(!intro.hidden){preview.style.top=(intro.offsetTop+intro.offsetHeight/2+12)+'px';}else{preview.style.top='';}}new ResizeObserver(align).observe(intro);new MutationObserver(align).observe(intro,{attributes:true,attributeFilter:['hidden']});window.addEventListener('resize',align);align();})();
-</script><script>document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('cinema-preview'))stopPreview();});</script></body>
+</script><script>document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('cinema-preview'))stopPreview();});</script><script>
+(function(){const b=document.getElementById('preview-sound');let last=0;const sync=()=>{if(previewPlayer&&previewPlayer.isMuted){b.textContent=previewPlayer.isMuted()?'unmute':'mute';}};b.addEventListener('click',()=>{sync();b.classList.add('quiet');b.blur();});b.addEventListener('pointerleave',()=>b.classList.add('quiet'));document.addEventListener('pointermove',()=>{if(!document.body.classList.contains('cinema-preview')||!b.classList.contains('quiet')||Date.now()-last<1800)return;last=Date.now();b.classList.remove('glint');void b.offsetWidth;b.classList.add('glint');});new MutationObserver(()=>{if(document.body.classList.contains('cinema-preview')){b.classList.remove('quiet','glint');b.textContent='unmute / mute';}}).observe(document.body,{attributes:true,attributeFilter:['class']});})();
+</script></body>
 </html>
