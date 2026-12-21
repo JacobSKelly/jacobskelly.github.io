@@ -331,6 +331,12 @@ a:hover{text-decoration:underline}
 #viewer:has(#archive-intro:not([hidden])){position:relative;padding-top:0}
 #viewer #archive-intro:not([hidden]){position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);margin:0}
 #viewer:not(.preview-playing) #archive-preview:not([hidden]){position:absolute;top:40%;left:50%;transform:translateX(-50%);margin:0;padding-top:0}
+body.cinema-preview{background:#000!important}
+body.cinema-preview #archive-preview{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;transform:none!important;background:#000;z-index:99999;display:flex;align-items:center;justify-content:center}
+body.cinema-preview #preview-frame{width:min(86vw,177.78dvh)!important;height:auto!important;max-height:none!important;aspect-ratio:16/9;background:#000}
+body.cinema-preview #preview-controls{position:absolute;top:18px;left:20px;margin:0;color:#fff;z-index:2}
+body.cinema-preview #preview-stop{color:#fff;font-size:24px;text-decoration:none;padding:8px}
+body.cinema-preview #preview-sound{display:none}
 </style>
 </head>
 <body class="profile-open">
@@ -364,7 +370,7 @@ a:hover{text-decoration:underline}
 </section>
 <section class="bio" id="viewer" aria-label="Selected film">
 <p id="archive-intro">An archive of moving-image works produced between 2017 and 2026. Photography, animation, experimental filmmaking and sound explore the boundaries between the body and the landscape, drawing on analogue photographic techniques, matte painting, photogrammetry and the history of cinema.</p>
-<div id="archive-preview"><div id="preview-frame"><button id="preview-start" aria-label="Play random film excerpts">Play a preview</button></div><div id="preview-controls" hidden><button id="preview-stop">stop</button><button id="preview-sound">enable sound</button></div></div>
+<div id="archive-preview"><div id="preview-frame"><button id="preview-start" aria-label="Play random film excerpts">Play a preview in full screen</button></div><div id="preview-controls" hidden><button id="preview-stop" aria-label="Return to films">←</button><button id="preview-sound">enable sound</button></div></div>
 <div id="screen" hidden></div>
 <div aria-live="polite" aria-atomic="true">
 <div class="details"><h2 id="work"></h2><div class="meta" id="meta"></div></div>
@@ -800,15 +806,19 @@ function previewNext(){
 }
 function stopPreview(){
  previewActive=false;previewGeneration++;previewClear();
+ document.body.classList.remove('cinema-preview');
+ if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
  byId('viewer').classList.remove('preview-playing');
  byId('archive-intro').hidden=films.some(f=>location.hash==='#'+f.id);
  if(previewPlayer){previewPlayer.destroy();previewPlayer=null;}
- byId('preview-frame').innerHTML='<button id="preview-start" aria-label="Play random film excerpts">Play a preview</button>';
+ byId('preview-frame').innerHTML='<button id="preview-start" aria-label="Play random film excerpts">Play a preview in full screen</button>';
  byId('preview-start').onclick=startPreview;byId('preview-controls').hidden=true;
 }
 function startPreview(){
  if(previewActive)return;
  previewActive=true;const generation=++previewGeneration;
+ document.body.classList.add('cinema-preview');
+ if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
  byId('viewer').classList.add('preview-playing');byId('archive-intro').hidden=true;
  byId('preview-frame').innerHTML='<div id="preview-player"></div>';
  byId('preview-controls').hidden=false;
@@ -885,5 +895,5 @@ show();
 </script>
 <script>
 (function(){const intro=document.getElementById('archive-intro'),preview=document.getElementById('archive-preview');function align(){if(!intro.hidden){preview.style.top=(intro.offsetTop+intro.offsetHeight/2+12)+'px';}else{preview.style.top='';}}new ResizeObserver(align).observe(intro);new MutationObserver(align).observe(intro,{attributes:true,attributeFilter:['hidden']});window.addEventListener('resize',align);align();})();
-</script></body>
+</script><script>document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('cinema-preview'))stopPreview();});</script></body>
 </html>
