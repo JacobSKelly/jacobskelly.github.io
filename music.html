@@ -310,6 +310,8 @@ a:hover{text-decoration:underline}
 
 #viewer [hidden]{display:none!important}
 #viewer #archive-intro{align-self:center;width:min(100%,60ch);max-width:60ch;margin:0 auto;text-align:center;font-size:clamp(.9rem,1.12vw,1.05rem);line-height:1.45;color:#111;padding:0 1rem}
+#viewer #archive-intro p{font:inherit;color:inherit;margin:0}
+#radio-preview{display:inline-block;margin-top:.8rem;padding:.35rem 0;text-decoration:underline;text-underline-offset:3px}
 #viewer:has(#archive-intro:not([hidden])){position:relative}
 #viewer #archive-intro:not([hidden]){position:absolute;top:40%;left:50%;transform:translate(-50%,-50%)}
 @media(orientation:portrait) and (max-width:850px){#viewer #archive-intro:not([hidden]){position:static;transform:none;margin:0 auto}#viewer:has(#archive-intro:not([hidden])){justify-content:flex-start;padding-top:8vh}}
@@ -334,8 +336,6 @@ a:hover{text-decoration:underline}
   <span class="separator">/</span>
   <a aria-current="page" href="#music">music</a>
   <span class="separator">/</span>
-  <a href="https://jacobskelly.github.io/radio.html">radio</a>
-  <span class="separator">/</span>
   <a href="https://jacobskelly.github.io/#books">books</a>
   <span class="separator">/</span>
   <a href="https://jacobskelly.github.io/art-archive/" aria-label="Art Tarantula">art&nbsp;tarantula</a>
@@ -350,12 +350,12 @@ a:hover{text-decoration:underline}
 <section class="exhibitions" aria-label="Music index">
 <h2><a href="#music">Music</a></h2>
 <div id="list">
- <div id="year-list"></div>
+ <div id="year-list"><a class="year" href="radio.html">Radio</a></div>
  <div id="year-entries"></div>
 </div>
 </section>
 <section class="bio" id="viewer" aria-label="Selected track">
-<p id="archive-intro">A collection of music, sound recordings, loops and fragments.</p>
+<div id="archive-intro"><p>A collection of music, sound recordings, loops and fragments.</p><a id="radio-preview" href="radio.html">click here for interactive preview</a></div>
 <div id="screen" hidden><audio id="audio" controls preload="none" aria-label="Audio player"></audio></div>
 <div class="details" id="details" hidden><h2 id="work"></h2><span id="meta"></span></div>
 <p id="caption" hidden></p>
@@ -432,7 +432,7 @@ let selected=-1;
 
 function openYear(year){
  const activeYear=years.querySelector('[aria-expanded="true"]')?.textContent??null;
- for(const button of years.querySelectorAll('.year')){
+ for(const button of years.querySelectorAll('button.year')){
   const open=button.textContent===year;
   button.setAttribute('aria-expanded',String(open));
   byId(button.getAttribute('aria-controls')).hidden=!open;
