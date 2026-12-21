@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Music — Jacob Samuel Kelly</title>
+<style>
+
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+/* BASE */
+
+html,body{
+width:100%;
+font-family:Helvetica,Arial,sans-serif;
+background:#fff;
+color:#111;
+text-align:center;
+}
+
+body{
+display:flex;
+flex-direction:column;
+min-height:100vh;
+}
+
+/* HEADER */
+
+header{
+padding:2vh 20px 1vh 20px;
+line-height:1.2;
+}
+
+header h1{
+font-size:4vh;
+margin-bottom:1vh;
+}
+
+header p{
+font-size:1.8vh;
+color:#555;
+}
+
+/* BUTTONS */
+
+.controls{
+margin-top:6px;
+}
+
+.controls-line{
+margin-top:2px;
+}
+
+.controls a,
+.controls-line a{
+font-size:0.85rem;
+color:#111;
+text-decoration:none;
+margin:0 4px;
+cursor:pointer;
+}
+
+.controls a:hover,
+.controls-line a:hover{
+text-decoration:underline;
+}
+
+.controls .separator,
+.controls-line .separator{
+font-size:0.85rem;
+color:#111;
+margin:0 2px;
+}
+
+/* BIO / EXHIBITIONS */
+
+.bio,
+.exhibitions{
+display:none;
+max-width:780px;
+margin:28px auto;
+padding:0 18px;
+text-align:left;
+line-height:1.35;
+}
+
+.bio.show,
+.exhibitions.show{
+display:block;
+}
+
+.bio h2,
+.exhibitions h2{
+font-size:1.05rem;
+margin-bottom:14px;
+text-align:center;
+font-weight:normal;
+}
+
+.bio p,
+.exhibitions p{
+margin-bottom:12px;
+font-size:0.88rem;
+color:#111;
+}
+
+.bio h3,
+.exhibitions h3{
+font-size:0.82rem;
+margin:20px 0 10px 0;
+text-align:center;
+font-weight:normal;
+}
+
+.bio-year{
+margin-bottom:10px;
+}
+
+.bio-year strong{
+display:block;
+margin-bottom:4px;
+font-size:0.78rem;
+font-weight:bold;
+}
+
+.bio-year ul{
+list-style:none;
+padding-left:0;
+}
+
+.bio-year li{
+margin-bottom:2px;
+font-size:0.72rem;
+line-height:1.2;
+}
+
+footer{
+font-size:0.8rem;
+color:#777;
+padding:1vh 0;
+margin-top:auto;
+line-height:1.4;
+}
+
+footer a{
+color:#777;
+text-decoration:none;
+display:inline-block;
+margin-bottom:2px;
+}
+  
+
+@media(max-width:520px){
+  header .controls-line{font-size:0;text-wrap:balance;}
+  header .controls-line a{font-size:clamp(.59rem,2.8vw,.81rem);margin-inline:1px;}
+  header .controls-line .separator{font-size:.62rem;margin-inline:1px;}
+}
+
+body.profile-open{height:100vh;height:100dvh;min-height:0}
+body.profile-open>header,body.profile-open>footer{flex:none}
+.profile-view[hidden]{display:none}
+.profile-view{display:grid;grid-template-columns:minmax(250px,31%) minmax(0,1fr);width:min(96%,1360px);flex:1 1 0;min-height:0;gap:clamp(1rem,3vw,3rem);margin:0 auto;padding:clamp(.5rem,2vh,1.25rem) clamp(.4rem,2vw,1.5rem)}
+.profile-view .bio,.profile-view .exhibitions{display:block;min-height:0;max-width:none;margin:0;padding:0 .5rem 0 0;overflow:auto;scrollbar-width:thin}
+.profile-view h2{text-align:left;margin-bottom:.8rem}
+.profile-view .bio p{font-size:clamp(.79rem,min(1.02vw,1.68vh),.93rem);line-height:1.3;margin-bottom:.47rem}
+.profile-view .exhibitions{border-right:1px solid #ddd;padding-right:clamp(.65rem,2vw,1.65rem)}
+.profile-view .bio-year{margin-bottom:.55rem}
+.profile-view .bio-year li{font-size:.75rem}
+#bioBtn[aria-current="page"]{text-decoration:underline}
+@media(max-width:700px){
+ .profile-view{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,42%) minmax(0,1fr);gap:.75rem;padding:.65rem .55rem}
+ .profile-view .exhibitions{border-right:0;border-bottom:1px solid #ddd;padding:0 .45rem .55rem 0}
+ .profile-view .bio h2,.profile-view .exhibitions h2{margin-bottom:.52rem}
+ .profile-view .bio p{font-size:.875rem;line-height:1.4}
+}
+
+.portfolio-home{color:inherit;text-decoration:none}
+.controls-line [aria-current],.film[aria-current] .name{text-decoration:underline;text-underline-offset:3px}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+.film{display:block;line-height:1.18;overflow-wrap:anywhere}
+.meta,.direct{font-variant-numeric:tabular-nums;color:#666;font-size:.75rem}
+.film:hover .name{text-decoration:underline}
+.film:hover{text-decoration:none}
+.film[aria-current]{text-shadow:0.3px 0 currentColor}
+
+.profile-view .bio-year{margin-bottom:1.1rem}
+.profile-view .bio-year strong{margin-bottom:.18rem}
+#screen{background:#080808;position:relative;width:100%;aspect-ratio:16/9;max-height:62vh;max-height:62dvh}
+#screen>*{border:0;display:block;width:100%;height:100%}
+#screen button{position:relative;background:#080808;color:white;cursor:pointer}
+#screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#screen span{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);padding:.45rem .8rem;background:#000c;width:max-content;max-width:92%;font-size:.8rem}
+.details{margin:1rem 0 .65rem;display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.details h2{margin:0!important;font-weight:bold}
+.meta{line-height:1.5}
+.profile-view .bio #caption{max-width:65ch;line-height:1.45}
+.direct{text-decoration:underline;text-underline-offset:2px}
+#viewer{min-width:0}
+@media(max-width:700px){
+ header{padding:12px 6px 6px}header h1{font-size:1.55rem}
+ .profile-view{grid-template-rows:minmax(0,34%) minmax(0,1fr)}
+ .film{padding:.46rem 0;font-size:.82rem}
+ .profile-view .bio{padding:0}
+ .details{margin:.65rem 0 .4rem;gap:.18rem .75rem}
+ footer{font-size:.7rem}
+}
+
+.profile-view{grid-template-columns:minmax(0,28%) minmax(0,1fr);padding-block:1dvh;gap:2vw}
+.profile-view .exhibitions,.profile-view .bio{overflow:visible}
+.profile-view .exhibitions{padding-right:1.3vw}
+.profile-view .bio-year{margin:0 0 .38em;break-inside:avoid}
+.profile-view .bio-year:last-child{margin-bottom:0}
+.profile-view .bio-year strong{font-size:1em;margin:0 0 .13em}
+.profile-view .bio-year li{font-size:1em;margin:0}
+.film{padding:.03em 0}
+#list{font-size:clamp(11px,1.43dvh,14px);display:grid;grid-template-columns:1fr 1fr;gap:1.2vw}
+#viewer{display:flex;flex-direction:column;align-items:flex-start}
+#screen{flex:0 1 auto;min-height:0;overflow:hidden}
+#viewer>div:not(#screen),#viewer>a{flex:none;width:100%}
+
+#viewer{justify-content:center;padding-bottom:0}
+#list{display:block;font-size:clamp(.8rem,1.6dvh,.95rem)}
+.year{font:inherit;font-weight:bold;background:none;color:inherit;border:0;cursor:pointer;padding:.36em 0;width:100%;text-align:left}
+.year:hover,.year[aria-expanded=true]{text-decoration:underline;text-underline-offset:3px}
+#list ul{list-style:none;margin:0;padding:.2em 0 .45em 1rem}
+#list li{break-inside:avoid}
+#list .film{padding:.24em 0;line-height:1.22}
+@media(max-height:820px){
+ #list .film{padding:.13em 0}
+ .year{padding:.25em 0}
+}
+@media(max-height:650px),(max-width:850px) and (orientation:portrait){
+ #list{display:grid;grid-template-columns:repeat(5,1fr);gap:0;font-size:.8rem}
+ #list ul{grid-column:1/-1;padding:.28em .12em}
+ #list .year{text-align:center;min-height:30px}
+ #list .film{padding:.28em 0}
+ .profile-view .exhibitions h2{display:none}
+}
+@media(max-height:650px) and (orientation:landscape){
+ .profile-view{grid-template-columns:minmax(0,33%) minmax(0,1fr)}
+}
+@media(max-height:590px){
+ #list{font-size:.74rem}
+ #list .film{padding:.14em 0}
+ #list .year{min-height:24px}
+}
+@media(max-width:850px) and (orientation:portrait){
+ .profile-view{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:10px}
+ .profile-view .exhibitions{padding:0 0 8px;border-right:0;border-bottom:1px solid #ddd}
+ .profile-view .bio{padding:0}
+}
+@media(orientation:landscape){
+ .profile-view{grid-template-rows:minmax(0,1fr)}
+ .profile-view .exhibitions{border-bottom:0;border-right:1px solid #ddd}
+}
+@media(max-height:720px){
+ header{padding:5px 6px}
+ header h1{font-size:1.22rem;margin-bottom:.22rem}
+ footer{display:none}
+ .details{margin:.42rem 0;gap:.24rem}
+ .details h2{font-size:.9rem}
+ .profile-view .bio #caption{font-size:.78rem;line-height:1.25}
+
+}
+@media(max-height:480px){
+ .controls-line{display:none}
+ .profile-view{padding:3px 0}
+ .profile-view .bio #caption{font-size:.73rem}
+ .details{margin:.25rem 0}
+}
+@media(max-height:820px) and (min-height:651px) and (orientation:landscape){
+ #list .film{padding:.1em 0}
+}
+@media(max-width:850px) and (orientation:portrait), (max-height:650px){
+ #list ul{order:1}
+ #list .year:nth-of-type(n+6){order:2}
+ #list ul:nth-of-type(n+6){order:3}
+}
+@media(max-width:850px) and (orientation:portrait){
+ #list .film{padding:.14em 0}
+ #list ul{padding-left:.65rem}
+}
+@media(max-height:740px) and (orientation:portrait){
+ #list .film{padding:.07em 0}
+ #list .year{min-height:23px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #list{font-size:.72rem}
+ #list .film{padding:.07em 0}
+ #list .year{min-height:20px}
+}
+#caption{white-space:pre-line}
+#more,.close-note{cursor:pointer;background:none;font:inherit;color:inherit;border:0;text-decoration:underline;text-underline-offset:3px}
+#more{font-size:.8rem;margin-bottom:.6rem}
+#notes{margin:auto;padding:1.25rem;width:min(92vw,65ch);max-height:88dvh;border:1px solid #ccc;color:#111;text-align:left;line-height:1.45;font-size:.92rem}
+#notes::backdrop{background:rgba(0,0,0,.42)}
+#notes h2{font-size:1rem}
+#notes p{margin-top:.9rem}
+#notes form{display:flex;justify-content:space-between;position:sticky;top:-1.25rem;background:white;padding:1rem 0;margin:-1rem 0 -.5rem}
+#notes p:last-child:not(:only-child){font-style:italic}
+
+#viewer [hidden]{display:none!important}
+#viewer #archive-intro{align-self:center;width:min(100%,60ch);max-width:60ch;margin:0 auto;text-align:center;font-size:clamp(.9rem,1.12vw,1.05rem);line-height:1.45;color:#111;padding:0 1rem}
+#viewer:has(#archive-intro:not([hidden])){position:relative}
+#viewer #archive-intro:not([hidden]){position:absolute;top:40%;left:50%;transform:translate(-50%,-50%)}
+@media(orientation:landscape) and (min-height:651px){.profile-view .exhibitions{display:flex;flex-direction:column;justify-content:flex-start}.profile-view .exhibitions:before{content:'';flex:0 1 12.5%;min-height:0}.profile-view .exhibitions h2,#list{flex:none}}
+@media(orientation:portrait) and (max-width:850px){#viewer #archive-intro:not([hidden]){position:static;transform:none;margin:0 auto}#viewer:has(#archive-intro:not([hidden])){justify-content:flex-start;padding-top:8vh}}
+#screen{background:transparent;aspect-ratio:auto;max-height:none;overflow:visible}
+#screen audio{width:100%;height:54px}
+#list{display:block}
+#list .film{padding:.36em 0}
+.profile-view .exhibitions h2{display:block}
+@media(orientation:portrait) and (max-width:850px){body.profile-open{height:auto;min-height:100dvh}.profile-view{min-height:70vh}.profile-view .exhibitions{overflow:visible}}
+</style>
+</head>
+<body class="profile-open">
+<header>
+
+<h1><a class="portfolio-home" href="https://jacobskelly.github.io/" aria-label="Jacob Samuel Kelly, portfolio home">Jacob Samuel Kelly</a></h1>
+
+<div class="controls-line">
+  <a id="bioBtn" href="https://jacobskelly.github.io/#bio">bio</a>
+  <span class="separator">/</span>
+  <a href="https://jacobskelly.github.io/#gallery">gallery</a>
+  <span class="separator">/</span>
+  <a href="films.html">films</a>
+  <span class="separator">/</span>
+  <a aria-current="page" href="#music">music</a>
+  <span class="separator">/</span>
+  <a href="https://jacobskelly.github.io/#books">books</a>
+  <span class="separator">/</span>
+  <a href="https://jacobskelly.github.io/radio.html">radio</a>
+  <span class="separator">/</span>
+  <a href="https://jacobskelly.github.io/art-archive/" aria-label="Art Tarantula">art&nbsp;tarantula</a>
+  <span class="separator">/</span>
+  <a href="https://jacobskelly.github.io/shop.html">shop</a>
+  <span class="separator">/</span>
+  <a href="https://jacobskelly.github.io/charity.html">fundraising</a>
+</div>
+
+</header>
+<main class="profile-view">
+<section class="exhibitions" aria-label="Music index">
+<h2><a href="#music">Music</a></h2>
+<div id="list"></div>
+</section>
+<section class="bio" id="viewer" aria-label="Selected track">
+<p id="archive-intro">A collection of music, sound recordings, loops and fragments by Jacob Kelly.</p>
+<div id="screen" hidden><audio id="audio" controls preload="none" aria-label="Audio player"></audio></div>
+<div class="details" id="details" hidden><h2 id="work"></h2></div>
+<p id="error" role="status" hidden>Audio could not be loaded.</p>
+</section>
+</main>
+
+<footer>
+
+<a href="https://gofund.me/5230ddea1" target="_blank" rel="noopener noreferrer">support me</a>
+<span> / </span>
+<a href="https://jacobskelly.github.io/charity.html">fundraising</a>
+
+<br>
+53.4808° N, -2.2426° W
+<br>
+
+<a href="https://www.instagram.com/the_fruit_that_ate_itself" target="_blank" rel="noopener noreferrer">
+@the_fruit_that_ate_itself
+</a>
+
+</footer>
+<script>
+const tracks=[{"title":"Sold — Painting & Music by Jacob Kelly","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/_Sold_%20Painting%20%26%20Music%20by%20Jacob%20Kelly.m4a"},{"title":"When the trees fall over, there is nothing underneath.","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/_When%20the%20trees%20fall%20over%2C%20there%20is%20nothing%20underneath._.m4a"},{"title":"DEEDEE","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/DEEDEE.m4a"},{"title":"the apple","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/the%20apple.m4a"},{"title":"The Saola - Pseudoryx nghetinhensis Loop","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/The%20Saola%20-%20Pseudoryx%20nghetinhensis%20Loop.m4a"},{"title":"VHS fragment - Rare Bear","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/VHS%20fragment%20-%20Rare%20Bear.m4a"}];
+const byId=id=>document.getElementById(id);
+const audio=byId('audio');
+let selected=-1;
+tracks.forEach((track,i)=>{
+ const a=document.createElement('a');a.className='film';a.href='#track-'+(i+1);
+ const span=document.createElement('span');span.className='name';span.textContent=track.title;a.append(span);byId('list').append(a);
+});
+function show(){
+ const i=tracks.findIndex((_,n)=>location.hash==='#track-'+(n+1));
+ if(i!==selected){
+ audio.pause();audio.removeAttribute('src');audio.load();
+ selected=i;
+ if(i>=0){audio.src=tracks[i].url;audio.preload='metadata';}
+ }
+ byId('archive-intro').hidden=i>=0;
+ byId('screen').hidden=i<0;
+ byId('details').hidden=i<0;
+ byId('error').hidden=true;
+ byId('work').textContent=i<0?'':tracks[i].title;
+ document.title=(i<0?'':tracks[i].title+' — ')+'Music — Jacob Samuel Kelly';
+ [...byId('list').children].forEach((a,n)=>{if(n===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+}
+audio.addEventListener('error',()=>{if(selected>=0)byId('error').hidden=false;});
+window.addEventListener('hashchange',show);show();
+</script>
+</body></html>
