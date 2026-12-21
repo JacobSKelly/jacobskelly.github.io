@@ -320,6 +320,7 @@ a:hover{text-decoration:underline}
 #list .film{padding:.36em 0}
 .profile-view .exhibitions h2{display:block}
 @media(orientation:portrait) and (max-width:850px){body.profile-open{height:auto;min-height:100dvh}.profile-view{min-height:70vh}.profile-view .exhibitions{overflow:visible}}
+#list .year{cursor:default;text-align:left;text-decoration:none} #list ul{padding-left:.65rem}
 </style>
 </head>
 <body class="profile-open">
@@ -356,7 +357,8 @@ a:hover{text-decoration:underline}
 <section class="bio" id="viewer" aria-label="Selected track">
 <p id="archive-intro">A collection of music, sound recordings, loops and fragments by Jacob Kelly.</p>
 <div id="screen" hidden><audio id="audio" controls preload="none" aria-label="Audio player"></audio></div>
-<div class="details" id="details" hidden><h2 id="work"></h2></div>
+<div class="details" id="details" hidden><h2 id="work"></h2><span id="meta"></span></div>
+<p id="caption" hidden></p>
 <p id="error" role="status" hidden>Audio could not be loaded.</p>
 </section>
 </main>
@@ -377,16 +379,20 @@ a:hover{text-decoration:underline}
 
 </footer>
 <script>
-const tracks=[{"title":"Sold — Painting & Music by Jacob Kelly","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/_Sold_%20Painting%20%26%20Music%20by%20Jacob%20Kelly.m4a"},{"title":"When the trees fall over, there is nothing underneath.","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/_When%20the%20trees%20fall%20over%2C%20there%20is%20nothing%20underneath._.m4a"},{"title":"DEEDEE","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/DEEDEE.m4a"},{"title":"the apple","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/the%20apple.m4a"},{"title":"The Saola - Pseudoryx nghetinhensis Loop","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/The%20Saola%20-%20Pseudoryx%20nghetinhensis%20Loop.m4a"},{"title":"VHS fragment - Rare Bear","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/VHS%20fragment%20-%20Rare%20Bear.m4a"}];
+const tracks=[{"title":"When the trees fall over, there is nothing underneath.","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/_When%20the%20trees%20fall%20over%2C%20there%20is%20nothing%20underneath._.m4a","id":2,"year":"2026","note":"A mix of Ambulance Land (2019) and Big Black Pearl (2022)."},{"title":"VHS fragment","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/VHS%20fragment%20-%20Rare%20Bear.m4a","id":6,"year":"2026","note":"An excerpt from The Agalma (2020), used for VHS fragment."},{"title":"December Song","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/_Sold_%20Painting%20%26%20Music%20by%20Jacob%20Kelly.m4a","id":1,"year":"2026","note":"An excerpt of December Song, used in the film Sold."},{"title":"the apple","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/the%20apple.m4a","id":4,"year":"2026","note":"An excerpt of rusholme (2020), used for the film The Apple."},{"title":"The Saola - Pseudoryx nghetinhensis Loop","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/The%20Saola%20-%20Pseudoryx%20nghetinhensis%20Loop.m4a","id":5,"year":"2020","note":"A loop from pseudoryx nghetinhensis (2020)."},{"title":"Dee Dee","url":"https://ambienttracks.s3.eu-west-2.amazonaws.com/DEEDEE.m4a","id":3,"year":"Undated","note":"Early demo produced on a Korg Delta synthesiser."}];
 const byId=id=>document.getElementById(id);
 const audio=byId('audio');
 let selected=-1;
-tracks.forEach((track,i)=>{
- const a=document.createElement('a');a.className='film';a.href='#track-'+(i+1);
- const span=document.createElement('span');span.className='name';span.textContent=track.title;a.append(span);byId('list').append(a);
-});
+for(const year of new Set(tracks.map(t=>t.year))){
+ const heading=document.createElement('div');heading.className='year';heading.textContent=year;byId('list').append(heading);
+ const ul=document.createElement('ul');byId('list').append(ul);
+ for(const track of tracks.filter(t=>t.year===year)){
+ const li=document.createElement('li'),a=document.createElement('a');a.className='film';a.href='#track-'+track.id;
+ const span=document.createElement('span');span.className='name';span.textContent=track.title;a.append(span);li.append(a);ul.append(li);
+ }
+}
 function show(){
- const i=tracks.findIndex((_,n)=>location.hash==='#track-'+(n+1));
+ const i=tracks.findIndex(t=>location.hash==='#track-'+t.id);
  if(i!==selected){
  audio.pause();audio.removeAttribute('src');audio.load();
  selected=i;
@@ -397,8 +403,10 @@ function show(){
  byId('details').hidden=i<0;
  byId('error').hidden=true;
  byId('work').textContent=i<0?'':tracks[i].title;
+ byId('meta').textContent=i<0||tracks[i].year==='Undated'?'':tracks[i].year;
+ byId('caption').hidden=i<0;byId('caption').textContent=i<0?'':tracks[i].note;
  document.title=(i<0?'':tracks[i].title+' — ')+'Music — Jacob Samuel Kelly';
- [...byId('list').children].forEach((a,n)=>{if(n===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+ [...byId('list').querySelectorAll('a')].forEach(a=>{if(i>=0&&a.hash==='#track-'+tracks[i].id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
 }
 audio.addEventListener('error',()=>{if(selected>=0)byId('error').hidden=false;});
 window.addEventListener('hashchange',show);show();
