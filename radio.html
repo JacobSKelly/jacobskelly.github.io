@@ -31,7 +31,7 @@
       position:fixed;
       top:18px;
       left:18px;
-      z-index:10;
+      z-index:8;
       color:rgba(255,255,255,.68);
       text-decoration:none;
       font-size:13px;
@@ -50,7 +50,7 @@
       top:16px;
       left:50%;
       transform:translateX(-50%);
-      z-index:9;
+      z-index:7;
       color:#fff;
       font-size:clamp(24px,4vw,42px);
       letter-spacing:.08em;
@@ -58,15 +58,47 @@
       font-weight:700;
       user-select:none;
       pointer-events:none;
-      line-height:1;
-      white-space:nowrap;
-      writing-mode:horizontal-tb;
-      text-orientation:mixed;
-      width:auto;
-      max-width:calc(100vw - 140px);
-      overflow:hidden;
-      text-overflow:ellipsis;
-      text-align:center;
+    }
+
+    .gold-egg{
+      position:fixed;
+      top:64px;
+      left:50%;
+      transform:translateX(-50%) scale(.92);
+      width:18px;
+      height:24px;
+      border-radius:50% 50% 46% 46% / 56% 56% 42% 42%;
+      background:
+        radial-gradient(circle at 35% 28%, rgba(255,255,255,.9), rgba(255,255,255,0) 35%),
+        radial-gradient(circle at 50% 40%, rgba(255,228,140,.9), rgba(232,182,52,.94) 58%, rgba(140,92,10,.92) 100%);
+      box-shadow:
+        0 0 10px rgba(244,211,94,.12),
+        0 0 24px rgba(244,211,94,.08);
+      opacity:0;
+      pointer-events:none;
+      z-index:7;
+      transition:opacity 1.25s ease, transform 1.25s ease, box-shadow 1.25s ease;
+    }
+
+    .gold-egg.on{
+      opacity:1;
+      transform:translateX(-50%) scale(1);
+      animation:eggBreath 2.8s ease-in-out infinite;
+      box-shadow:
+        0 0 12px rgba(244,211,94,.36),
+        0 0 28px rgba(244,211,94,.18),
+        0 0 44px rgba(244,211,94,.08);
+    }
+
+    @keyframes eggBreath{
+      0%,100%{
+        transform:translateX(-50%) scale(1);
+        filter:brightness(1);
+      }
+      50%{
+        transform:translateX(-50%) scale(1.08);
+        filter:brightness(1.16);
+      }
     }
 
     .weather-pop{
@@ -75,8 +107,8 @@
       display:none;
       align-items:center;
       justify-content:center;
-      background:rgba(0,0,0,.62);
-      z-index:30;
+      background:rgba(0,0,0,.6);
+      z-index:20;
       padding:20px;
     }
 
@@ -85,7 +117,7 @@
     }
 
     .weather-card{
-      width:min(430px, calc(100vw - 40px));
+      width:min(420px, calc(100vw - 40px));
       border:1px solid var(--line);
       background:#000;
       padding:18px;
@@ -271,8 +303,8 @@
       border:1px solid var(--line);
       padding:16px;
       display:grid;
-      gap:12px;
-      min-height:0;
+      gap:14px;
+      min-height:185px;
       align-content:start;
       flex:0 0 auto;
     }
@@ -328,34 +360,16 @@
         0 0 14px rgba(134,255,138,.06);
     }
 
-    .recBtn.recording{
-      border-color:var(--red);
-      color:#fff;
-      box-shadow:
-        inset 0 0 0 1px rgba(255,42,42,.12),
-        0 0 14px rgba(255,42,42,.12);
-    }
+    
 
-    .recBadge{
-      display:inline-block;
-      width:9px;
-      height:9px;
-      border-radius:50%;
-      background:#2f0202;
-      margin-right:8px;
-      vertical-align:middle;
-      transition:background .15s ease, box-shadow .15s ease;
-    }
+    
 
-    .recBtn.recording .recBadge{
-      background:var(--red);
-      box-shadow:0 0 10px rgba(255,42,42,.65);
-    }
+    
 
     .telemetry{
       display:grid;
       grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:10px 16px;
+      gap:12px 20px;
       font-family:monospace;
       font-size:12px;
       color:var(--muted);
@@ -366,42 +380,7 @@
     .telemetry div{
       white-space:pre-wrap;
       word-break:break-word;
-      min-height:7.25em;
-      line-height:1.32;
-    }
-
-    .gold-egg{
-      display:inline-block;
-      width:10px;
-      height:13px;
-      margin-left:6px;
-      vertical-align:middle;
-      border-radius:50% 50% 46% 46% / 56% 56% 42% 42%;
-      background:
-        radial-gradient(circle at 35% 28%, rgba(255,255,255,.9), rgba(255,255,255,0) 35%),
-        radial-gradient(circle at 50% 40%, rgba(255,228,140,.9), rgba(232,182,52,.94) 58%, rgba(140,92,10,.92) 100%);
-      box-shadow:
-        0 0 8px rgba(244,211,94,.1),
-        0 0 18px rgba(244,211,94,.06);
-      opacity:0;
-      transform:scale(.92);
-      pointer-events:none;
-      transition:opacity 1.25s ease, transform 1.25s ease, box-shadow 1.25s ease;
-    }
-
-    .gold-egg.on{
-      opacity:1;
-      transform:scale(1);
-      animation:eggBreath 2.8s ease-in-out infinite;
-      box-shadow:
-        0 0 10px rgba(244,211,94,.34),
-        0 0 20px rgba(244,211,94,.16),
-        0 0 34px rgba(244,211,94,.07);
-    }
-
-    @keyframes eggBreath{
-      0%,100%{ transform:scale(1); filter:brightness(1); }
-      50%{ transform:scale(1.08); filter:brightness(1.15); }
+      min-height:8.5em;
     }
 
     .actions{
@@ -430,8 +409,8 @@
       padding-top:12px;
       font-size:12px;
       color:var(--muted);
-      line-height:1.42;
-      height:8.9em;
+      line-height:1.38;
+      height:7.4em;
       overflow:hidden;
       white-space:pre-wrap;
       flex:0 0 auto;
@@ -449,18 +428,6 @@
         top:16px;
         left:14px;
         font-size:12px;
-      }
-
-      .page-title{
-        top:16px;
-        left:50%;
-        transform:translateX(-50%);
-        font-size:28px;
-        max-width:calc(100vw - 120px);
-        white-space:nowrap;
-        writing-mode:horizontal-tb;
-        text-orientation:mixed;
-        line-height:1;
       }
 
       .wrap{
@@ -526,8 +493,10 @@
         height:14px;
       }
 
-      .seg.f,.seg.b{ top:3px; }
-      .seg.e,.seg.c{ bottom:3px; }
+      .seg.f{ top:3px; }
+      .seg.b{ top:3px; }
+      .seg.e{ bottom:3px; }
+      .seg.c{ bottom:3px; }
 
       .channels{
         grid-template-columns:repeat(3,minmax(0,1fr));
@@ -539,7 +508,6 @@
 
       .telemetry{
         grid-template-columns:1fr;
-        gap:8px;
       }
 
       .telemetry div{
@@ -557,14 +525,17 @@
         min-width:0;
       }
 
+      .screen{
+        min-height:0;
+      }
+
       .log{
-        height:10.5em;
+        height:8.8em;
       }
 
       .stateRow{
         gap:10px;
         align-items:flex-start;
-        flex-direction:column;
       }
 
       .controlsRow{
@@ -577,13 +548,29 @@
         padding:10px 12px;
         font-size:13px;
       }
+
+      .gold-egg{
+        top:58px;
+      }
     }
+   
+html,body{height:100%;overflow:hidden}
+.wrap{position:fixed;inset:0;min-height:0;overflow:hidden;align-items:center}
+.radio{max-height:calc(100dvh - 96px);min-height:0;overflow:hidden}
+.log-overlay[hidden]{display:none}
+.log-overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.75);display:grid;place-items:center;padding:16px}
+.log-card{width:min(850px,100%);height:min(65dvh,520px);background:#000;border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:10px}
+.log-card button{align-self:flex-end}
+.log-card .log{flex:1;min-height:0;height:auto;overflow:auto}
+@media(max-width:820px){.radio{gap:8px;padding:10px}.screen{padding:8px;gap:6px}.telemetry{gap:4px;line-height:1.15;font-size:10px;padding-top:6px}.telemetry div{min-height:0}.channels{gap:4px}.channels button,.actions button{padding:6px;font-size:12px}.wrap{padding:55px 10px 10px}.radio{max-height:calc(100dvh - 65px)}.stateRow{gap:4px}.clock{min-height:42px}}
+@media(max-height:650px){.radio{gap:6px;padding:8px}.screen{padding:6px;gap:4px}.telemetry{font-size:10px;gap:4px;grid-template-columns:repeat(2,minmax(0,1fr))}.telemetry div{min-height:0}.clock{min-height:42px}.controlsRow button,.channels button,.actions button{padding:5px 8px}}
 </style>
 <script src="back-navigation.js" defer></script>
 </head>
 <body>
 <a href="index.html" class="back-link" data-back>back</a>
 <div class="page-title">radio</div>
+<div id="goldEgg" class="gold-egg" aria-hidden="true"></div>
 
 <div id="weatherPop" class="weather-pop" aria-hidden="true">
   <div class="weather-card">
@@ -592,7 +579,6 @@
 It will ask for location permission and refresh every 15 minutes.</div>
     <div class="weather-actions">
       <button id="weatherEnableBtn" type="button">Use my location</button>
-      <button id="weatherRetryBtn" type="button">Try again</button>
       <button id="weatherCloseBtn" type="button">Close</button>
     </div>
   </div>
@@ -625,7 +611,6 @@ It will ask for location permission and refresh every 15 minutes.</div>
         </div>
 
         <div class="controlsRow">
-          <button id="recPlayBtn" class="radioCtl recBtn" type="button"><span class="recBadge"></span>rec/play</button>
           <button id="weatherBtn" class="radioCtl" type="button">weather</button>
           <button id="fineTuneBtn" class="radioCtl" type="button">Fine Tune</button>
         </div>
@@ -637,28 +622,24 @@ CH: 1
 MODE: idle
 AUDIO: standby
 ELAPSED: 0:00
-WEATHER: emenating
-SIG: 1.00
-PEACE: 0.00
-REWARD: 0.00</div>
+CHAN ELAPSED: 0:00
+WEATHER: off</div>
         <div id="telemetryRight">MAIN: —
+TEX: —
 INST: 0.00
 AMB: 0.00
 FX: —
-MIC: off
-PITCH: —
-CLR/STRM: 0.00 / 0.00
-EGG: <span id="eggSlot"></span></div>
+PITCH: —</div>
       </div>
     </div>
 
     <div class="actions">
       <button id="startBtn" type="button">Start</button>
       <button id="stopBtn" type="button">Stop</button>
-      <button id="clearBtn" type="button">Clear Log</button>
+      <button id="clearBtn" type="button" aria-expanded="false">See log</button>
     </div>
 
-    <div class="log" id="log"></div>
+    <div class="log-overlay" id="logPanel" hidden><div class="log-card"><button id="closeLog" type="button">Close log</button><div class="log" id="log"></div></div></div>
   </div>
 </div>
 
@@ -782,9 +763,6 @@ const PERCEIVED_FINE_BOOST = 0.34;
 const FX_PEACE_WINDOW_SEC = 60;
 const WEATHER_REFRESH_MS = 15 * 60 * 1000;
 const MAX_EXTRA_NOISE_REWARD_SEC = 3 * 60 * 60;
-const HEARTBEAT_INTERVAL_MS = 400;
-const TICK_LOG_EVERY = 15;
-const POETIC_LOG_EVERY = 120;
 
 const DIGIT_MAP = {
   '0': ['a','b','c','d','e','f'],
@@ -814,13 +792,12 @@ const els = {
   clearBtn: document.getElementById('clearBtn'),
   fineTuneBtn: document.getElementById('fineTuneBtn'),
   weatherBtn: document.getElementById('weatherBtn'),
-  recPlayBtn: document.getElementById('recPlayBtn'),
   channelButtons: [1,2,3,4,5].map(i => document.getElementById(`ch${i}Btn`)),
   weatherPop: document.getElementById('weatherPop'),
   weatherCopy: document.getElementById('weatherCopy'),
   weatherEnableBtn: document.getElementById('weatherEnableBtn'),
-  weatherRetryBtn: document.getElementById('weatherRetryBtn'),
-  weatherCloseBtn: document.getElementById('weatherCloseBtn')
+  weatherCloseBtn: document.getElementById('weatherCloseBtn'),
+  goldEgg: document.getElementById('goldEgg')
 };
 
 let audioCtx = null;
@@ -835,8 +812,6 @@ let textureGain = null;
 let noiseGain = null;
 let humGain = null;
 let ambientGain = null;
-let micLiveGain = null;
-let micLoopGain = null;
 
 let mainDrive = null;
 let mainFilter = null;
@@ -856,20 +831,7 @@ let masterComp = null;
 let safetyLimiter = null;
 let outputAnalyser = null;
 let pitchAnalyser = null;
-let micAnalyser = null;
-let micPitchAnalyser = null;
 
-let micSource = null;
-let micGate = null;
-let micBand = null;
-let micRecorderDest = null;
-let micRecorder = null;
-let micChunks = [];
-let micLoopBuffer = null;
-let micLoopSource = null;
-let micLoopFilter = null;
-let micLoopDelay = null;
-let micLoopFeedback = null;
 
 let running = false;
 let muted = false;
@@ -905,28 +867,20 @@ let eggHoldUntil = 0;
 
 let weatherState = {
   enabled: false,
-  status: 'emenating',
-  label: 'emenating',
+  status: 'off',
+  label: 'off',
   tempC: null,
   windKmh: null,
   cloud: null,
   weatherCode: null,
   isDay: null,
-  intensity: 0.24,
-  clarityBias: 0.18,
-  stormBias: 0.06,
+  intensity: 0,
+  clarityBias: 0,
+  stormBias: 0,
   lastUpdated: 0
 };
 
-let micState = {
-  permission: 'unknown',
-  active: false,
-  recording: false,
-  loopPlaying: false,
-  stream: null
-};
 
-let POETRY_LINES = [];
 const stationStates = {};
 
 function log(message){
@@ -939,7 +893,7 @@ function log(message){
 }
 
 function renderVisibleLog(){
-  const visible = fullLog.slice(-6);
+  const visible = fullLog;
   els.log.textContent = visible.join('\n');
   els.log.scrollTop = els.log.scrollHeight;
 }
@@ -1025,6 +979,7 @@ function getCleanBoost(){
 
 function getTargetOutputLevel(){
   if(muted) return 0.0001;
+
   const fineBoost = getFineTuneBoost();
   const cleanBoost = getCleanBoost();
   const dynamicCompensation = Math.max(0, 1 - levelPeakSuppression * 0.8);
@@ -1037,6 +992,7 @@ function updateOutputLevel(immediate = false){
   if(!audioCtx || !outputGain) return;
   const now = audioCtx.currentTime;
   const target = getTargetOutputLevel();
+
   outputGain.gain.cancelScheduledValues(now);
   if(immediate){
     outputGain.gain.setValueAtTime(target, now);
@@ -1052,10 +1008,12 @@ function beginFineTune(){
   fineTuneUntil = fineTuneStartAt + fineTuneDecayMs;
   fineTunePeak = rand(0.76, 0.94);
   els.fineTuneBtn.classList.add('active');
+
   if(audioCtx){
     synthesizeTuningSound(rand(0.45, 0.9), 0.28);
     updateOutputLevel(false);
   }
+
   log(`Fine tune engaged (${Math.round(fineTuneDecayMs / 1000)}s settle)`);
   updateProcessing(false);
   updateTelemetry();
@@ -1065,21 +1023,23 @@ function syncFineTuneButton(){
   els.fineTuneBtn.classList.toggle('active', getFineTuneAmount() > 0.02);
 }
 
-function syncMicButton(){
-  els.recPlayBtn.classList.toggle('recording', micState.recording);
-  els.recPlayBtn.innerHTML = '<span class="recBadge"></span>rec/play';
-}
 
 function syncWeatherButton(){
-  els.weatherBtn.classList.toggle('active', weatherState.enabled || weatherState.status === 'emenating');
+  els.weatherBtn.classList.toggle('active', weatherState.enabled);
 }
 
 function syncLiveState(){
   els.dot.classList.toggle('on', running && !muted && !pausedByKey);
-  if(!running) els.liveText.textContent = 'standby';
-  else if(pausedByKey) els.liveText.textContent = 'paused';
-  else if(muted) els.liveText.textContent = 'muted';
-  else els.liveText.textContent = 'live';
+
+  if(!running){
+    els.liveText.textContent = 'standby';
+  } else if(pausedByKey){
+    els.liveText.textContent = 'paused';
+  } else if(muted){
+    els.liveText.textContent = 'muted';
+  } else {
+    els.liveText.textContent = 'live';
+  }
 }
 
 function setMuted(nextMuted, immediate = false){
@@ -1145,37 +1105,61 @@ function stationPhaseLabel(station){
 
 function describeWeatherCode(code){
   const map = {
-    0:'clear', 1:'mostly clear', 2:'partly cloudy', 3:'overcast',
-    45:'fog', 48:'rime fog', 51:'light drizzle', 53:'drizzle',
-    55:'dense drizzle', 56:'freezing drizzle', 57:'freezing drizzle',
-    61:'light rain', 63:'rain', 65:'heavy rain', 66:'freezing rain',
-    67:'freezing rain', 71:'light snow', 73:'snow', 75:'heavy snow',
-    77:'snow grains', 80:'showers', 81:'rain showers', 82:'violent showers',
-    85:'snow showers', 86:'heavy snow showers', 95:'thunderstorm',
-    96:'storm hail', 99:'heavy storm hail'
+    0:'clear',
+    1:'mostly clear',
+    2:'partly cloudy',
+    3:'overcast',
+    45:'fog',
+    48:'rime fog',
+    51:'light drizzle',
+    53:'drizzle',
+    55:'dense drizzle',
+    56:'freezing drizzle',
+    57:'freezing drizzle',
+    61:'light rain',
+    63:'rain',
+    65:'heavy rain',
+    66:'freezing rain',
+    67:'freezing rain',
+    71:'light snow',
+    73:'snow',
+    75:'heavy snow',
+    77:'snow grains',
+    80:'showers',
+    81:'rain showers',
+    82:'violent showers',
+    85:'snow showers',
+    86:'heavy snow showers',
+    95:'thunderstorm',
+    96:'storm hail',
+    99:'heavy storm hail'
   };
   return map[code] || 'unknown';
 }
 
 function computeWeatherMood(data){
-  const tempC = data.tempC ?? 14;
-  const windKmh = data.windKmh ?? 10;
-  const cloud = data.cloud ?? 45;
-  const isDay = !!data.isDay;
-  const code = data.weatherCode ?? 1;
+  const tempC = data.tempC;
+  const windKmh = data.windKmh;
+  const cloud = data.cloud;
+  const isDay = data.isDay;
+  const code = data.weatherCode;
   const storm = [95,96,99].includes(code) ? 1 : [61,63,65,80,81,82].includes(code) ? 0.55 : 0;
   const rain = [51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code) ? 0.35 : 0;
+  const snow = [71,73,75,77,85,86].includes(code) ? 0.18 : 0;
+
   let clarityBias = 0;
   if(isDay) clarityBias += 0.22;
   if(cloud <= 20) clarityBias += 0.28;
   if(tempC >= 17 && tempC <= 28) clarityBias += 0.16;
   if(windKmh < 18) clarityBias += 0.08;
+
   let intensity = 0;
   intensity += clamp(windKmh / 75, 0, 0.35);
   intensity += clamp(cloud / 100, 0, 0.22);
-  intensity += storm * 0.6 + rain * 0.18;
+  intensity += storm * 0.6 + rain * 0.18 + snow * 0.08;
   if(!isDay) intensity += 0.12;
   if(!isDay && storm > 0) intensity += 0.22;
+
   return {
     intensity: clamp(intensity, 0, 1),
     clarityBias: clamp(clarityBias - storm * 0.2 - rain * 0.08, 0, 0.7),
@@ -1184,32 +1168,14 @@ function computeWeatherMood(data){
 }
 
 function updateWeatherPanelText(extra = ''){
-  const base = (weatherState.enabled || weatherState.status === 'emenating')
+  const base = weatherState.enabled
     ? `Weather linked.
 ${weatherState.label}
 Temp ${weatherState.tempC != null ? weatherState.tempC.toFixed(1) + '°C' : '—'} | Wind ${weatherState.windKmh != null ? Math.round(weatherState.windKmh) + ' km/h' : '—'} | Cloud ${weatherState.cloud != null ? Math.round(weatherState.cloud) + '%' : '—'}
 Mood: clarity ${weatherState.clarityBias.toFixed(2)} / intensity ${weatherState.intensity.toFixed(2)}`
     : 'Use local weather to steer the radio atmosphere.\nIt will ask for location permission and refresh every 15 minutes.';
+
   els.weatherCopy.textContent = extra ? `${base}\n\n${extra}` : base;
-}
-
-function getPoeticFragment(){
-  if(!POETRY_LINES.length) return '';
-  const base = POETRY_LINES[Math.floor(Math.random() * POETRY_LINES.length)];
-  const chaos = clamp(instability() * 0.45 + weatherState.intensity * 0.35, 0, 1);
-  return base.split('').map(c => {
-    if(Math.random() < chaos * 0.12) return ['#','~','/','\\','…'][Math.floor(Math.random() * 5)];
-    if(Math.random() < chaos * 0.06) return '';
-    return c;
-  }).join('').slice(0, 105);
-}
-
-function maybeLogPoetry(){
-  if(!running || !POETRY_LINES.length) return;
-  if(chance(0.18)){
-    const fragment = getPoeticFragment();
-    if(fragment) log(`tx > ${fragment}`);
-  }
 }
 
 function updateTelemetry(){
@@ -1217,10 +1183,10 @@ function updateTelemetry(){
   const station = currentStationState();
   const stationTrack = station && station.phase === 'track' && station.currentTrack ? station.currentTrack.title : '—';
   const fine = getFineTuneAmount();
-  const weatherTag = weatherState.enabled ? weatherState.label : 'emenating';
+  const weatherTag = weatherState.enabled ? weatherState.label : 'off';
 
   const fxText = audioCtx
-    ? `m ${mainGain ? mainGain.gain.value.toFixed(2) : '0.00'} / n ${noiseGain ? noiseGain.gain.value.toFixed(2) : '0.00'} / out ${outputGain ? outputGain.gain.value.toFixed(2) : '0.00'}${cleanOverride ? ' / clean' : fine > 0.02 ? ` / ft ${fine.toFixed(2)}` : ''}`
+    ? `m ${mainGain ? mainGain.gain.value.toFixed(2) : '0.00'} / t ${textureGain ? textureGain.gain.value.toFixed(2) : '0.00'} / n ${noiseGain ? noiseGain.gain.value.toFixed(2) : '0.00'} / a ${ambientGain ? ambientGain.gain.value.toFixed(2) : '0.00'} / out ${outputGain ? outputGain.gain.value.toFixed(2) : '0.00'} / ag ${autoLevelGain ? autoLevelGain.gain.value.toFixed(2) : '0.00'}${cleanOverride ? ' / clean' : fine > 0.02 ? ` / ft ${fine.toFixed(2)}` : ''}`
     : '—';
 
   els.telemetryLeft.textContent =
@@ -1229,37 +1195,19 @@ CH: ${currentChannel}
 MODE: ${currentMode}
 AUDIO: ${running ? (pausedByKey ? 'paused' : (muted ? 'muted' : 'live')) : 'standby'}
 ELAPSED: ${formatTime(elapsedSec())}
-WEATHER: ${weatherTag}
-SIG: ${(1 - levelPeakSuppression).toFixed(2)}
-PEACE: ${getPeaceCurve().toFixed(2)}
-REWARD: ${getLongListenReward().toFixed(2)}`;
+CHAN ELAPSED: ${formatTime(channelElapsedSec())}
+WEATHER: ${weatherTag}`;
 
   els.telemetryRight.textContent =
 `MAIN: ${currentTrack ? currentTrack.title : stationTrack}
+TEX: ${currentTexture ? currentTexture.title : '—'}
 INST: ${instability().toFixed(2)}
 AMB: ${station ? station.ambience.toFixed(2) : '0.00'}
 FX: ${fxText}
-MIC: ${micState.recording ? 'recording' : micState.loopPlaying ? 'looping' : micState.permission === 'granted' ? 'ready' : 'off'}
-PITCH: ${detectedPitchHz ? detectedPitchHz.toFixed(1) + 'Hz' : '—'}
-CLR/STRM: ${weatherState.clarityBias.toFixed(2)} / ${weatherState.stormBias.toFixed(2)}
-EGG: `;
-  mountEggInTelemetry();
-  syncFineTuneButton();
-  syncMicButton();
-  syncWeatherButton();
-}
+PITCH: ${detectedPitchHz ? detectedPitchHz.toFixed(1) + 'Hz' : '—'}`;
 
-function mountEggInTelemetry(){
-  const slot = document.getElementById('eggSlot');
-  if(!slot) return;
-  let egg = document.getElementById('goldEgg');
-  if(!egg){
-    egg = document.createElement('span');
-    egg.id = 'goldEgg';
-    egg.className = 'gold-egg';
-    egg.setAttribute('aria-hidden', 'true');
-  }
-  if(!slot.contains(egg)) slot.appendChild(egg);
+  syncFineTuneButton();
+  syncWeatherButton();
 }
 
 function shuffle(array){
@@ -1275,24 +1223,13 @@ function makeDistortionCurve(amount = 0){
   const samples = 44100;
   const curve = new Float32Array(samples);
   const k = Math.max(0, amount);
+
   for(let i = 0; i < samples; i++){
     const x = i * 2 / samples - 1;
     curve[i] = ((3 + k) * x * 20 * Math.PI / 180) / (Math.PI + k * Math.abs(x));
   }
-  return curve;
-}
 
-async function loadPoetry(){
-  try{
-    const res = await fetch('images/poetry.rtf');
-    const text = await res.text();
-    const cleaned = text
-      .replace(/\\par[d]?/g, '\n')
-      .replace(/\\'[0-9a-f]{2}/gi, '')
-      .replace(/\\[a-z]+\d* ?/gi, '')
-      .replace(/[{}]/g, '');
-    POETRY_LINES = cleaned.split('\n').map(l => l.trim()).filter(l => l.length > 6);
-  } catch(err){}
+  return curve;
 }
 
 async function ensureAudio(){
@@ -1310,8 +1247,6 @@ async function ensureAudio(){
     noiseGain = audioCtx.createGain();
     humGain = audioCtx.createGain();
     ambientGain = audioCtx.createGain();
-    micLiveGain = audioCtx.createGain();
-    micLoopGain = audioCtx.createGain();
 
     mainDrive = audioCtx.createWaveShaper();
     mainDrive.curve = makeDistortionCurve(0);
@@ -1370,8 +1305,6 @@ async function ensureAudio(){
     noiseGain.gain.value = 0;
     humGain.gain.value = 0;
     ambientGain.gain.value = 1;
-    micLiveGain.gain.value = 0;
-    micLoopGain.gain.value = 0;
 
     mainSend.gain.value = 0.08;
     mainDelay.delayTime.value = 0.20;
@@ -1409,8 +1342,6 @@ async function ensureAudio(){
 
     noiseGain.connect(masterGain);
     humGain.connect(masterGain);
-    micLiveGain.connect(masterGain);
-    micLoopGain.connect(masterGain);
 
     masterGain.connect(masterComp);
     masterComp.connect(autoLevelGain);
@@ -1441,34 +1372,37 @@ function fadeGain(gainNode, target, seconds){
 }
 
 function clearSelectedTimers(){
-  if(selectedStationTimer){ clearTimeout(selectedStationTimer); selectedStationTimer = null; }
-  if(selectedFadeTimer){ clearTimeout(selectedFadeTimer); selectedFadeTimer = null; }
+  if(selectedStationTimer){
+    clearTimeout(selectedStationTimer);
+    selectedStationTimer = null;
+  }
+  if(selectedFadeTimer){
+    clearTimeout(selectedFadeTimer);
+    selectedFadeTimer = null;
+  }
 }
 
 function stopOneShotNodes(){
-  activeNodeStops.forEach(fn => { try{ fn(); }catch(e){} });
+  activeNodeStops.forEach(fn => {
+    try{ fn(); }catch(e){}
+  });
   activeNodeStops = [];
 }
 
-function stopMicLoopPlayback(){
-  if(micLoopSource){ try{ micLoopSource.stop(); }catch(e){} try{ micLoopSource.disconnect(); }catch(e){} micLoopSource = null; }
-  if(micLoopFilter){ try{ micLoopFilter.disconnect(); }catch(e){} micLoopFilter = null; }
-  if(micLoopDelay){ try{ micLoopDelay.disconnect(); }catch(e){} micLoopDelay = null; }
-  if(micLoopFeedback){ try{ micLoopFeedback.disconnect(); }catch(e){} micLoopFeedback = null; }
-  if(audioCtx && micLoopGain) fadeGain(micLoopGain, 0.0001, 0.4);
-  micState.loopPlaying = false;
-}
 
 function stopAllFX(){
   stopOneShotNodes();
+
   try{ els.texture.pause(); }catch(e){}
   els.texture.removeAttribute('src');
   els.texture.load();
+
   if(audioCtx){
     fadeGain(textureGain, 0, 0.15);
     fadeGain(noiseGain, 0, 0.15);
     fadeGain(humGain, 0, 0.15);
   }
+
   currentTexture = null;
   updateTelemetry();
 }
@@ -1476,6 +1410,7 @@ function stopAllFX(){
 function stationAmbience(mode, station){
   const t = clamp((nowMs() - station.createdAt) / (6 * 60 * 60 * 1000), 0, 1.3);
   const tide = (Math.sin((nowMs() - station.createdAt) / 90000) + 1) * 0.5;
+
   if(cleanOverride) return 1;
   if(mode === 'all-clean') return clamp(0.62 + tide * 0.14, 0, 1);
   if(mode === 'dead-air') return clamp(0.58 + tide * 0.14, 0, 1);
@@ -1493,6 +1428,7 @@ function getTrackSoftness(track){
 
 function updateAutoLevelAndPeakControl(){
   if(!audioCtx || !outputAnalyser || !autoLevelGain) return;
+
   const data = new Uint8Array(outputAnalyser.fftSize);
   outputAnalyser.getByteTimeDomainData(data);
 
@@ -1504,16 +1440,27 @@ function updateAutoLevelAndPeakControl(){
     if(a > peak) peak = a;
     sum += v * v;
   }
+
   const rms = Math.sqrt(sum / data.length);
   let target = 1;
-  if(rms < 0.08) target = 1.18;
-  else if(rms < 0.12) target = 1.08;
-  else if(rms < 0.17) target = 1.0;
-  else target = lerp(1.0, 0.82, clamp((rms - 0.17) / 0.18, 0, 1));
 
-  if(peak > 0.93) levelPeakSuppression = clamp(levelPeakSuppression + 0.08, 0, 1);
-  else if(peak > 0.85) levelPeakSuppression = clamp(levelPeakSuppression + 0.03, 0, 1);
-  else levelPeakSuppression = clamp(levelPeakSuppression - 0.02, 0, 1);
+  if(rms < 0.08){
+    target = 1.18;
+  } else if(rms < 0.12){
+    target = 1.08;
+  } else if(rms < 0.17){
+    target = 1.0;
+  } else {
+    target = lerp(1.0, 0.82, clamp((rms - 0.17) / 0.18, 0, 1));
+  }
+
+  if(peak > 0.93){
+    levelPeakSuppression = clamp(levelPeakSuppression + 0.08, 0, 1);
+  } else if(peak > 0.85){
+    levelPeakSuppression = clamp(levelPeakSuppression + 0.03, 0, 1);
+  } else {
+    levelPeakSuppression = clamp(levelPeakSuppression - 0.02, 0, 1);
+  }
 
   target *= (1 - levelPeakSuppression * 0.28);
   autoGainTarget = clamp(target, 0.74, 1.2);
@@ -1522,50 +1469,21 @@ function updateAutoLevelAndPeakControl(){
   autoLevelGain.gain.cancelScheduledValues(now);
   autoLevelGain.gain.setValueAtTime(autoLevelGain.gain.value, now);
   autoLevelGain.gain.setTargetAtTime(autoGainTarget, now, 0.22);
+
   updateOutputLevel(false);
 }
 
-function updateMicModulation(){
-  if(!audioCtx || !micAnalyser || !mainFilter || !micState.active) return;
-  const data = new Uint8Array(micAnalyser.fftSize);
-  micAnalyser.getByteTimeDomainData(data);
-
-  let sum = 0;
-  for(let i = 0; i < data.length; i++){
-    const v = (data[i] - 128) / 128;
-    sum += v * v;
-  }
-  const rms = Math.sqrt(sum / data.length);
-  const envelope = clamp((rms - 0.015) / 0.14, 0, 1);
-
-  const baseCut = mainFilter.frequency.value;
-  const motion = 320 + envelope * 3400;
-  mainFilter.frequency.setTargetAtTime(clamp(baseCut + motion * 0.16, 500, 19000), audioCtx.currentTime, 0.06);
-
-  if(mainDelay){
-    mainDelay.delayTime.setTargetAtTime(clamp(mainDelay.delayTime.value + envelope * 0.016, 0.07, 0.42), audioCtx.currentTime, 0.06);
-  }
-  if(mainWet){
-    mainWet.gain.setTargetAtTime(clamp(mainWet.gain.value + envelope * 0.012, 0, 0.28), audioCtx.currentTime, 0.06);
-  }
-  if(micLiveGain){
-    micLiveGain.gain.setTargetAtTime(envelope * 0.1, audioCtx.currentTime, 0.05);
-  }
-
-  const micPitch = detectPitchFromAnalyser(micPitchAnalyser, audioCtx.sampleRate);
-  if(micPitch && currentTrack && running && textureFilter){
-    const colorShift = clamp((micPitch - 120) / 600, -1, 1);
-    textureFilter.frequency.setTargetAtTime(clamp(1100 + colorShift * 700, 300, 3200), audioCtx.currentTime, 0.07);
-  }
-}
 
 function updatePitchEgg(){
   if(!audioCtx || !pitchAnalyser) return;
   const hz = detectPitchFromAnalyser(pitchAnalyser, audioCtx.sampleRate);
   detectedPitchHz = hz || 0;
-  if(isFSharp(hz)) eggHoldUntil = nowMs() + 1800;
-  const egg = document.getElementById('goldEgg');
-  if(egg) egg.classList.toggle('on', nowMs() < eggHoldUntil);
+
+  if(isFSharp(hz)){
+    eggHoldUntil = nowMs() + 1800;
+  }
+
+  els.goldEgg.classList.toggle('on', nowMs() < eggHoldUntil);
 }
 
 function isFSharp(freq){
@@ -1592,11 +1510,18 @@ function autoCorrelate(buf, sampleRate){
   let r2 = buf.length - 1;
   const thres = 0.2;
   for(let i = 0; i < buf.length / 2; i++){
-    if(Math.abs(buf[i]) < thres){ r1 = i; break; }
+    if(Math.abs(buf[i]) < thres){
+      r1 = i;
+      break;
+    }
   }
   for(let i = 1; i < buf.length / 2; i++){
-    if(Math.abs(buf[buf.length - i]) < thres){ r2 = buf.length - i; break; }
+    if(Math.abs(buf[buf.length - i]) < thres){
+      r2 = buf.length - i;
+      break;
+    }
   }
+
   const trimmed = buf.slice(r1, r2);
   const c = new Array(trimmed.length).fill(0);
 
@@ -1611,8 +1536,12 @@ function autoCorrelate(buf, sampleRate){
   let maxpos = -1;
   let maxval = -1;
   for(let i = d; i < c.length; i++){
-    if(c[i] > maxval){ maxval = c[i]; maxpos = i; }
+    if(c[i] > maxval){
+      maxval = c[i];
+      maxpos = i;
+    }
   }
+
   if(maxpos <= 0) return 0;
 
   let T0 = maxpos;
@@ -1639,9 +1568,9 @@ function updateProcessing(forceGhost = false){
   const peace = getPeaceCurve();
   const reward = getLongListenReward();
   const trackSoft = getTrackSoftness(currentTrack || (station ? station.currentTrack : null));
-  const weatherHeavy = weatherState.enabled || weatherState.status === 'emenating' ? weatherState.intensity : 0;
-  const weatherClear = weatherState.enabled || weatherState.status === 'emenating' ? weatherState.clarityBias : 0;
-  const stormBias = weatherState.enabled || weatherState.status === 'emenating' ? weatherState.stormBias : 0;
+  const weatherHeavy = weatherState.enabled ? weatherState.intensity : 0;
+  const weatherClear = weatherState.enabled ? weatherState.clarityBias : 0;
+  const stormBias = weatherState.enabled ? weatherState.stormBias : 0;
 
   updateOutputLevel(false);
 
@@ -1684,7 +1613,8 @@ function updateProcessing(forceGhost = false){
 
   const weatherClarityLift = weatherClear * 0.5;
   const effectiveAmbient = clamp(ambient + fine * 0.55 + weatherClarityLift - stormBias * 0.1, 0, 1);
-  const delayedEffects = peace;
+  const postPeace = peace;
+  const delayedEffects = postPeace;
   const intensityRise = clamp(t * 0.72 + reward * 0.38 + weatherHeavy * 0.48, 0, 1.6);
   const softness = clamp(trackSoft + weatherClear * 0.26 + (1 - delayedEffects) * 0.55, 0, 0.95);
 
@@ -1693,10 +1623,13 @@ function updateProcessing(forceGhost = false){
 
   mainAmount *= delayedEffects;
   textureAmount *= delayedEffects;
+
   mainAmount *= (1 - softness * 0.82);
   textureAmount *= (1 - softness * 0.86);
+
   mainAmount *= (1 - fine * 0.88);
   textureAmount *= (1 - fine * 0.96);
+
   mainAmount *= (1 - levelPeakSuppression * 0.35);
   textureAmount *= (1 - levelPeakSuppression * 0.38);
 
@@ -1736,9 +1669,11 @@ function updateProcessing(forceGhost = false){
   if(texturesOnly){
     mainSend.gain.setTargetAtTime(0.018 * delayedEffects * (1 - fine * 0.9), audioCtx.currentTime, 0.45);
   }
+
   if(centreOnly){
     textureGain.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.15);
   }
+
   if(mainGain){
     const baseMainGain = deadAir ? 0.65 : 1.0;
     mainGain.gain.setTargetAtTime(baseMainGain, audioCtx.currentTime, 0.2);
@@ -1749,24 +1684,35 @@ function updateProcessing(forceGhost = false){
 
 function makeFilteredNoise(durationSec, config = {}){
   if(!audioCtx || cleanOverride) return;
+
   const now = audioCtx.currentTime;
   const buffer = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * durationSec), audioCtx.sampleRate);
   const data = buffer.getChannelData(0);
-  for(let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (config.noiseLevel || 0.22);
+
+  for(let i = 0; i < data.length; i++){
+    data[i] = (Math.random() * 2 - 1) * (config.noiseLevel || 0.22);
+  }
 
   const src = audioCtx.createBufferSource();
   src.buffer = buffer;
+
   const pre = audioCtx.createBiquadFilter();
   pre.type = config.preType || 'lowpass';
   pre.frequency.value = config.preFreq || 1200;
+
   const band = audioCtx.createBiquadFilter();
   band.type = config.bandType || 'bandpass';
   band.frequency.value = config.bandFreq || 900;
   band.Q.value = config.bandQ || 0.7;
+
   const gain = audioCtx.createGain();
   gain.gain.value = 0.0001;
 
-  src.connect(pre); pre.connect(band); band.connect(gain); gain.connect(noiseGain);
+  src.connect(pre);
+  pre.connect(band);
+  band.connect(gain);
+  gain.connect(noiseGain);
+
   gain.gain.setValueAtTime(0.0001, now);
   gain.gain.exponentialRampToValueAtTime(config.peak || 0.05, now + (config.attack || 0.7));
   gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
@@ -1776,14 +1722,18 @@ function makeFilteredNoise(durationSec, config = {}){
 
   const stop = () => {
     try{ src.stop(); }catch(e){}
-    [src, pre, band, gain].forEach(node => { try{ node.disconnect(); }catch(e){} });
+    [src, pre, band, gain].forEach(node => {
+      try{ node.disconnect(); }catch(e){}
+    });
   };
+
   activeNodeStops.push(stop);
   return stop;
 }
 
 function makeHumCluster(durationSec, peak = 0.02){
   if(!audioCtx || cleanOverride) return;
+
   const now = audioCtx.currentTime;
   const base = chance(0.5) ? 50 : 60;
 
@@ -1799,47 +1749,69 @@ function makeHumCluster(durationSec, peak = 0.02){
   osc1.frequency.value = base;
   osc2.frequency.value = base * 2;
   osc3.frequency.value = base * 0.5;
+
   gain.gain.value = 0.0001;
 
-  osc1.connect(gain); osc2.connect(gain); osc3.connect(gain); gain.connect(humGain);
+  osc1.connect(gain);
+  osc2.connect(gain);
+  osc3.connect(gain);
+  gain.connect(humGain);
+
   gain.gain.setValueAtTime(0.0001, now);
   gain.gain.exponentialRampToValueAtTime(peak, now + 0.5);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
 
-  osc1.start(now); osc2.start(now); osc3.start(now);
+  osc1.start(now);
+  osc2.start(now);
+  osc3.start(now);
   osc1.stop(now + durationSec + 0.05);
   osc2.stop(now + durationSec + 0.05);
   osc3.stop(now + durationSec + 0.05);
 
-  activeNodeStops.push(() => {
+  const stop = () => {
     try{ osc1.stop(); }catch(e){}
     try{ osc2.stop(); }catch(e){}
     try{ osc3.stop(); }catch(e){}
-    [osc1, osc2, osc3, gain].forEach(node => { try{ node.disconnect(); }catch(e){} });
-  });
+    [osc1, osc2, osc3, gain].forEach(node => {
+      try{ node.disconnect(); }catch(e){}
+    });
+  };
+
+  activeNodeStops.push(stop);
 }
 
 function synthesizeTuningSound(durationSec = 1.8, intensity = 0.8){
   if(!audioCtx || cleanOverride) return;
+
   const now = audioCtx.currentTime;
   const hissBuffer = audioCtx.createBuffer(1, Math.floor(audioCtx.sampleRate * durationSec), audioCtx.sampleRate);
   const hissData = hissBuffer.getChannelData(0);
-  for(let i = 0; i < hissData.length; i++) hissData[i] = (Math.random() * 2 - 1) * 0.25 * intensity;
+
+  for(let i = 0; i < hissData.length; i++){
+    hissData[i] = (Math.random() * 2 - 1) * 0.25 * intensity;
+  }
 
   const hiss = audioCtx.createBufferSource();
   hiss.buffer = hissBuffer;
+
   const hp = audioCtx.createBiquadFilter();
   hp.type = 'highpass';
   hp.frequency.value = 320;
+
   const bp = audioCtx.createBiquadFilter();
   bp.type = 'bandpass';
   bp.frequency.setValueAtTime(rand(900, 2200), now);
   bp.frequency.exponentialRampToValueAtTime(rand(450, 2800), now + durationSec);
   bp.Q.value = 0.8;
+
   const hissGain = audioCtx.createGain();
   hissGain.gain.value = 0.0001;
 
-  hiss.connect(hp); hp.connect(bp); bp.connect(hissGain); hissGain.connect(noiseGain);
+  hiss.connect(hp);
+  hp.connect(bp);
+  bp.connect(hissGain);
+  hissGain.connect(noiseGain);
+
   hissGain.gain.setValueAtTime(0.0001, now);
   hissGain.gain.exponentialRampToValueAtTime(0.05 * intensity, now + 0.08);
   hissGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
@@ -1859,153 +1831,45 @@ function synthesizeTuningSound(durationSec = 1.8, intensity = 0.8){
   toneFilter.type = 'bandpass';
   toneFilter.frequency.value = rand(950, 2100);
   toneFilter.Q.value = 2;
+
   toneGain.gain.value = 0.0001;
 
-  toneA.connect(toneFilter); toneB.connect(toneFilter); toneFilter.connect(toneGain); toneGain.connect(noiseGain);
+  toneA.connect(toneFilter);
+  toneB.connect(toneFilter);
+  toneFilter.connect(toneGain);
+  toneGain.connect(noiseGain);
+
   toneGain.gain.setValueAtTime(0.0001, now);
   toneGain.gain.exponentialRampToValueAtTime(0.02 * intensity, now + 0.04);
   toneGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 0.82);
 
-  hiss.start(now); hiss.stop(now + durationSec + 0.05);
-  toneA.start(now); toneB.start(now);
+  hiss.start(now);
+  hiss.stop(now + durationSec + 0.05);
+  toneA.start(now);
+  toneB.start(now);
   toneA.stop(now + durationSec + 0.05);
   toneB.stop(now + durationSec + 0.05);
 
-  activeNodeStops.push(() => {
+  const stop = () => {
     try{ hiss.stop(); }catch(e){}
     try{ toneA.stop(); }catch(e){}
     try{ toneB.stop(); }catch(e){}
-    [hiss, hp, bp, hissGain, toneA, toneB, toneFilter, toneGain].forEach(node => { try{ node.disconnect(); }catch(e){} });
-  });
-}
-
-async function ensureMic(){
-  await ensureAudio();
-  if(micState.stream) return;
-
-  try{
-    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
-    micState.stream = stream;
-    micState.permission = 'granted';
-
-    micSource = audioCtx.createMediaStreamSource(stream);
-    micAnalyser = audioCtx.createAnalyser();
-    micAnalyser.fftSize = 1024;
-    micPitchAnalyser = audioCtx.createAnalyser();
-    micPitchAnalyser.fftSize = 2048;
-    micGate = audioCtx.createGain();
-    micBand = audioCtx.createBiquadFilter();
-    micRecorderDest = audioCtx.createMediaStreamDestination();
-
-    micBand.type = 'bandpass';
-    micBand.frequency.value = 1200;
-    micBand.Q.value = 1.2;
-    micGate.gain.value = 0.0001;
-
-    micSource.connect(micAnalyser);
-    micSource.connect(micPitchAnalyser);
-    micSource.connect(micBand);
-    micBand.connect(micGate);
-    micGate.connect(micLiveGain);
-    micBand.connect(micRecorderDest);
-
-    micRecorder = new MediaRecorder(micRecorderDest.stream);
-    micRecorder.addEventListener('dataavailable', e => {
-      if(e.data && e.data.size > 0) micChunks.push(e.data);
+    [hiss, hp, bp, hissGain, toneA, toneB, toneFilter, toneGain].forEach(node => {
+      try{ node.disconnect(); }catch(e){}
     });
-    micRecorder.addEventListener('stop', async () => {
-      try{
-        const blob = new Blob(micChunks, { type: micRecorder.mimeType || 'audio/webm' });
-        micChunks = [];
-        const arr = await blob.arrayBuffer();
-        micLoopBuffer = await audioCtx.decodeAudioData(arr.slice(0));
-        startMicLoopPlayback();
-        log(`Mic phrase captured (${(micLoopBuffer.duration || 0).toFixed(1)}s)`);
-      } catch(err){
-        log(`Mic phrase decode failed: ${err.message || err}`);
-      } finally {
-        micState.recording = false;
-        micState.active = true;
-        syncMicButton();
-        updateTelemetry();
-      }
-    });
+  };
 
-    log('Microphone ready');
-  } catch(err){
-    micState.permission = 'denied';
-    log(`Microphone unavailable: ${err.message || err}`);
-    throw err;
-  }
+  activeNodeStops.push(stop);
 }
 
-function startMicLive(){
-  if(!audioCtx || !micGate) return;
-  micState.active = true;
-  micState.recording = true;
-  stopMicLoopPlayback();
-  const now = audioCtx.currentTime;
-  micGate.gain.cancelScheduledValues(now);
-  micGate.gain.setValueAtTime(micGate.gain.value, now);
-  micGate.gain.setTargetAtTime(0.9, now, 0.08);
-  micLiveGain.gain.setTargetAtTime(0.0, now, 0.08);
-  micChunks = [];
-  if(micRecorder && micRecorder.state !== 'recording') micRecorder.start();
-  log('Mic live capture started');
-  syncMicButton();
-  updateTelemetry();
-}
 
-function stopMicLiveAndLoop(){
-  if(!audioCtx || !micGate) return;
-  micState.recording = false;
-  const now = audioCtx.currentTime;
-  micGate.gain.cancelScheduledValues(now);
-  micGate.gain.setValueAtTime(micGate.gain.value, now);
-  micGate.gain.setTargetAtTime(0.0001, now, 0.12);
-  if(micRecorder && micRecorder.state === 'recording') micRecorder.stop();
-  log('Mic capture stopped, preparing loop');
-  syncMicButton();
-  updateTelemetry();
-}
 
-function startMicLoopPlayback(){
-  if(!audioCtx || !micLoopBuffer) return;
-  stopMicLoopPlayback();
 
-  micLoopSource = audioCtx.createBufferSource();
-  micLoopSource.buffer = micLoopBuffer;
-  micLoopSource.loop = true;
-
-  micLoopFilter = audioCtx.createBiquadFilter();
-  micLoopFilter.type = 'lowpass';
-  micLoopFilter.frequency.value = 1650;
-
-  micLoopDelay = audioCtx.createDelay(4.0);
-  micLoopDelay.delayTime.value = 0.34;
-
-  micLoopFeedback = audioCtx.createGain();
-  micLoopFeedback.gain.value = 0.38;
-
-  micLoopSource.connect(micLoopFilter);
-  micLoopFilter.connect(micLoopGain);
-  micLoopFilter.connect(micLoopDelay);
-  micLoopDelay.connect(micLoopGain);
-  micLoopDelay.connect(micLoopFeedback);
-  micLoopFeedback.connect(micLoopDelay);
-
-  micLoopGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-  micLoopGain.gain.setTargetAtTime(0.18, audioCtx.currentTime, 0.32);
-
-  micLoopSource.start();
-  micState.loopPlaying = true;
-  syncMicButton();
-  updateTelemetry();
-}
 
 function initStation(channel){
   const meta = CHANNELS[channel];
   const allTracks = [...meta.centrepieces, ...meta.textures];
+
   stationStates[channel] = {
     channel,
     name: meta.name,
@@ -2039,14 +1903,19 @@ function refillBag(station, key){
 }
 
 function pullFromBag(station, key, excludeSrc = null){
-  if(!station.bags[key] || station.bags[key].length === 0) refillBag(station, key);
+  if(!station.bags[key] || station.bags[key].length === 0){
+    refillBag(station, key);
+  }
+
   let pool = station.bags[key];
   let idx = pool.findIndex(track => !excludeSrc || track.src !== excludeSrc);
+
   if(idx < 0){
     refillBag(station, key);
     pool = station.bags[key];
     idx = pool.findIndex(track => !excludeSrc || track.src !== excludeSrc);
   }
+
   if(idx < 0) idx = 0;
   return pool.splice(idx, 1)[0] || null;
 }
@@ -2081,15 +1950,24 @@ function chooseTrackForStation(station){
   }
 
   let picked = null;
-  if(station.mode === 'textures-only') picked = pullFromBag(station, 'textures', station.lastTrackSrc);
-  else if(station.mode === 'centrepieces-only') picked = pullFromBag(station, 'centrepieces', station.lastTrackSrc);
-  else if(station.mode === 'all-clean') picked = pullFromBag(station, 'all', station.lastTrackSrc);
-  else if(station.mode === 'main'){
+
+  if(station.mode === 'textures-only'){
+    picked = pullFromBag(station, 'textures', station.lastTrackSrc);
+  } else if(station.mode === 'centrepieces-only'){
     picked = pullFromBag(station, 'centrepieces', station.lastTrackSrc);
-    if(!picked && chance(0.22)) picked = pullFromBag(station, 'textures', station.lastTrackSrc);
+  } else if(station.mode === 'all-clean'){
+    picked = pullFromBag(station, 'all', station.lastTrackSrc);
+  } else if(station.mode === 'main'){
+    picked = pullFromBag(station, 'centrepieces', station.lastTrackSrc);
+    if(!picked && chance(0.22)){
+      picked = pullFromBag(station, 'textures', station.lastTrackSrc);
+    }
   }
 
-  if(!picked && station.mode !== 'dead-air') picked = pullFromBag(station, 'all', station.lastTrackSrc);
+  if(!picked && station.mode !== 'dead-air'){
+    picked = pullFromBag(station, 'all', station.lastTrackSrc);
+  }
+
   if(!picked) return null;
 
   if(picked.src === AMBULANCE_SRC && chance(0.5) && (nowMs() - globalAmbulanceLastAt) > 5 * 60 * 1000){
@@ -2097,7 +1975,11 @@ function chooseTrackForStation(station){
     globalAmbulanceLastAt = nowMs();
   }
 
-  return { title: picked.title, src: picked.src, soft: !!picked.soft };
+  return {
+    title: picked.title,
+    src: picked.src,
+    soft: !!picked.soft
+  };
 }
 
 function tuningDurationFor(station){
@@ -2112,7 +1994,11 @@ function deadAirDurationFor(){
 
 function chooseRandomTrackStart(duration, station){
   if(!Number.isFinite(duration) || duration < 8) return 0;
-  if(station.currentTrack && station.currentTrack.forcedWindow) return station.currentTrack.windowStart;
+
+  if(station.currentTrack && station.currentTrack.forcedWindow){
+    return station.currentTrack.windowStart;
+  }
+
   const minPct = station.mode === 'all-clean' ? 0.16 : 0.1;
   const maxPct = station.mode === 'all-clean' ? 0.82 : 0.88;
   const endBuffer = station.mode === 'all-clean' ? 15 : 10;
@@ -2132,7 +2018,9 @@ function enterTuning(station, at, preparedTrack = null){
   station.phaseEndsAt = at + tuningDurationFor(station);
   station.currentTrack = null;
   station.preparedTrack = preparedTrack;
-  station.preparedPreviewOffset = preparedTrack ? (preparedTrack.forcedWindow ? preparedTrack.windowStart : rand(12, 90)) : 0;
+  station.preparedPreviewOffset = preparedTrack
+    ? (preparedTrack.forcedWindow ? preparedTrack.windowStart : rand(12, 90))
+    : 0;
   station.playOffsetAtPhaseStart = 0;
   station.ambience = stationAmbience(station.mode, station);
 }
@@ -2152,22 +2040,33 @@ function enterTrack(station, at){
   const picked = station.preparedTrack || chooseTrackForStation(station);
   station.preparedTrack = null;
   station.preparedPreviewOffset = 0;
+
   if(!picked){
     enterTuning(station, at);
     return;
   }
+
   station.currentTrack = picked;
   station.lastTrackSrc = picked.src;
 
   let entryMode = 'start';
-  if(picked.forcedWindow) entryMode = 'window';
-  else if(station.firstTrackStartsMidway) entryMode = 'mid';
-  else if(chance(0.06)) entryMode = 'short';
+  if(picked.forcedWindow){
+    entryMode = 'window';
+  } else if(station.firstTrackStartsMidway){
+    entryMode = 'mid';
+  } else if(chance(0.06)){
+    entryMode = 'short';
+  }
 
   station.trackEntryMode = entryMode;
   station.firstTrackStartsMidway = false;
 
-  const fallbackDuration = picked.forcedWindow ? (picked.windowEnd - picked.windowStart) : entryMode === 'start' ? 300 : entryMode === 'short' ? 230 : 220;
+  const fallbackDuration =
+    picked.forcedWindow ? (picked.windowEnd - picked.windowStart) :
+    entryMode === 'start' ? 300 :
+    entryMode === 'short' ? 230 :
+    220;
+
   station.phase = 'track';
   station.phaseStartedAt = at;
   station.playOffsetAtPhaseStart = entryMode === 'window' ? picked.windowStart : 0;
@@ -2177,23 +2076,32 @@ function enterTrack(station, at){
 
 function bootStation(station){
   const bootAt = station.createdAt;
+
   if(station.mode === 'dead-air'){
     enterTuning(station, bootAt);
     return;
   }
+
   const picked = chooseTrackForStation(station);
   enterTuning(station, bootAt - tuningDurationFor(station), picked);
   enterTrack(station, bootAt);
 }
 
 function advanceStationToNow(station, t = nowMs()){
-  if(station.phase === 'idle') bootStation(station);
+  if(station.phase === 'idle'){
+    bootStation(station);
+  }
+
   let safety = 0;
   while(station.phaseEndsAt <= t && safety < 120){
     const edge = station.phaseEndsAt;
+
     if(station.mode === 'dead-air'){
-      if(station.phase === 'tuning') enterDeadAir(station, edge);
-      else enterTuning(station, edge);
+      if(station.phase === 'tuning'){
+        enterDeadAir(station, edge);
+      } else {
+        enterTuning(station, edge);
+      }
     } else {
       if(station.phase === 'track'){
         const nextTrack = chooseTrackForStation(station);
@@ -2202,8 +2110,10 @@ function advanceStationToNow(station, t = nowMs()){
         enterTrack(station, edge);
       }
     }
+
     safety += 1;
   }
+
   station.ambience = stationAmbience(station.mode, station);
   return station;
 }
@@ -2214,11 +2124,13 @@ async function getTrackDurationCached(src){
     a.preload = 'metadata';
     a.crossOrigin = 'anonymous';
     a.src = src;
+
     const done = (dur) => {
       a.removeAttribute('src');
       a.load();
       resolve(Number.isFinite(dur) ? dur : null);
     };
+
     a.addEventListener('loadedmetadata', () => done(a.duration), { once:true });
     a.addEventListener('error', () => done(null), { once:true });
   });
@@ -2226,6 +2138,7 @@ async function getTrackDurationCached(src){
 
 async function stabilizeStationDurations(station){
   if(station.phase !== 'track' || !station.currentTrack) return;
+
   const track = station.currentTrack;
 
   if(track.forcedWindow){
@@ -2236,11 +2149,17 @@ async function stabilizeStationDurations(station){
 
   const dur = track.fullDuration || await getTrackDurationCached(track.src);
   if(!dur) return;
+
   track.fullDuration = dur;
 
   let startOffset = 0;
-  if(station.trackEntryMode === 'mid') startOffset = chooseRandomTrackStart(dur, station);
-  else if(station.trackEntryMode === 'short') startOffset = chooseRareShortenStart(dur);
+  if(station.trackEntryMode === 'mid'){
+    startOffset = chooseRandomTrackStart(dur, station);
+  } else if(station.trackEntryMode === 'short'){
+    startOffset = chooseRareShortenStart(dur);
+  } else {
+    startOffset = 0;
+  }
 
   station.playOffsetAtPhaseStart = startOffset;
   station.phaseEndsAt = station.phaseStartedAt + ((dur - startOffset) * 1000);
@@ -2248,7 +2167,8 @@ async function stabilizeStationDurations(station){
 
 function stationTrackOffsetNow(station, t = nowMs()){
   if(!station || station.phase !== 'track' || !station.currentTrack) return 0;
-  return Math.max(0, station.playOffsetAtPhaseStart + ((t - station.phaseStartedAt) / 1000));
+  const offset = station.playOffsetAtPhaseStart + ((t - station.phaseStartedAt) / 1000);
+  return Math.max(0, offset);
 }
 
 async function prepareTrackPlayback(track, offset){
@@ -2304,13 +2224,27 @@ function playTuningBurstFor(meta){
   } else if(meta.mode === 'dead-air'){
     synthesizeTuningSound(rand(1.1, 2.0), 0.7);
     makeFilteredNoise(rand(1.4, 2.6), {
-      preType:'highpass', preFreq:340, bandType:'bandpass', bandFreq:900, bandQ:0.6, peak:0.03, attack:0.18, noiseLevel:0.18
+      preType:'highpass',
+      preFreq:340,
+      bandType:'bandpass',
+      bandFreq:900,
+      bandQ:0.6,
+      peak:0.03,
+      attack:0.18,
+      noiseLevel:0.18
     });
     makeHumCluster(rand(1.6, 2.6), 0.009);
   } else {
     synthesizeTuningSound(rand(0.9, 1.4), 0.56);
     makeFilteredNoise(rand(1.0, 2.0), {
-      preType:'highpass', preFreq:580, bandType:'bandpass', bandFreq:1100, bandQ:0.7, peak:0.03, attack:0.12, noiseLevel:0.14
+      preType:'highpass',
+      preFreq:580,
+      bandType:'bandpass',
+      bandFreq:1100,
+      bandQ:0.7,
+      peak:0.03,
+      attack:0.12,
+      noiseLevel:0.14
     });
   }
 }
@@ -2320,18 +2254,20 @@ function scheduleSelectedStationRefresh(delayMs){
   selectedStationTimer = setTimeout(() => {
     if(!running || pausedByKey) return;
     renderSelectedStation(false);
-  }, Math.max(40, delayMs));
+  }, Math.max(30, delayMs));
 }
 
 function scheduleAmbulanceFadeIfNeeded(station){
   if(!audioCtx || !station || station.phase !== 'track' || !station.currentTrack) return;
   if(!station.currentTrack.forcedWindow) return;
+
   clearTimeout(selectedFadeTimer);
 
   const remainingSec = (station.phaseEndsAt - nowMs()) / 1000;
   if(remainingSec <= 0) return;
 
   const msToFade = Math.max(0, (remainingSec - AMBULANCE_WINDOW_FADE) * 1000);
+
   selectedFadeTimer = setTimeout(() => {
     if(!running || currentChannel !== station.channel || !station.currentTrack || !station.currentTrack.forcedWindow) return;
     fadeGain(mainGain, 0.0001, Math.min(AMBULANCE_WINDOW_FADE, remainingSec));
@@ -2341,12 +2277,15 @@ function scheduleAmbulanceFadeIfNeeded(station){
 
 async function playGhostSignal(track, offset, meta){
   if(!track || !audioCtx) return;
+
   try{
     await prepareTrackPlayback(track, offset);
     updateProcessing(true);
+
     currentTrack = null;
     currentMode = 'tuning';
     setStatusTuning();
+
     fadeGain(mainGain, meta.mode === 'all-clean' ? 0.08 : 0.06, 0.12);
     await els.music.play().catch(() => {});
   } catch(err){
@@ -2362,10 +2301,12 @@ async function renderSelectedStation(fromRetune = false){
   if(station.phase === 'track' && station.currentTrack){
     await stabilizeStationDurations(station);
     const actualOffset = stationTrackOffsetNow(station);
+
     try{
       await prepareTrackPlayback(station.currentTrack, actualOffset);
       currentTrack = station.currentTrack;
       updateProcessing(false);
+
       fadeGain(mainGain, 1, fromRetune ? 0.7 : 0.35);
       await els.music.play().catch(() => {});
       els.status.textContent = station.currentTrack.title;
@@ -2380,12 +2321,14 @@ async function renderSelectedStation(fromRetune = false){
     }
   } else {
     currentTrack = null;
+
     if(station.phase === 'tuning' && station.preparedTrack){
       await playGhostSignal(station.preparedTrack, station.preparedPreviewOffset, meta);
     } else {
       try{ els.music.pause(); }catch(e){}
       fadeGain(mainGain, 0.0001, 0.14);
     }
+
     setStatusTuning();
     scheduleSelectedStationRefresh(station.phaseEndsAt - nowMs() + 40);
     log(`Listening to ${meta.name} / ${station.phase}`);
@@ -2438,14 +2381,12 @@ async function tuneToChannel(channel){
   scheduleSelectedStationRefresh(lockDelay);
 }
 
-function clearVisibleLog(){
-  fullLog.push(`[${String(++logSeq).padStart(5,'0')} ${new Date().toLocaleTimeString()}] --- visible log cleared marker ---`);
-  renderVisibleLog();
-}
 
 function toggleSecretPause(){
   if(!running) return;
+
   pausedByKey = !pausedByKey;
+
   if(pausedByKey){
     try{ els.music.pause(); }catch(e){}
     try{ els.texture.pause(); }catch(e){}
@@ -2455,13 +2396,20 @@ function toggleSecretPause(){
     renderSelectedStation(false);
     log('Secret pause released');
   }
+
   syncLiveState();
   updateTelemetry();
 }
 
 function toggleCleanMode(){
   cleanOverride = !cleanOverride;
-  log(cleanOverride ? 'Clean mode on' : 'Clean mode off');
+
+  if(cleanOverride){
+    log('Clean mode on');
+  } else {
+    log('Clean mode off');
+  }
+
   updateOutputLevel(false);
   updateProcessing(false);
   updateTelemetry();
@@ -2479,7 +2427,10 @@ function closeWeatherPanel(){
 }
 
 async function fetchWeatherForPosition(lat, lon){
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,is_day&timezone=auto`;
+  const url =
+    `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}` +
+    `&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,is_day&timezone=auto`;
+
   const res = await fetch(url);
   if(!res.ok) throw new Error(`weather request failed: ${res.status}`);
   const json = await res.json();
@@ -2504,45 +2455,21 @@ async function fetchWeatherForPosition(lat, lon){
   log(`Weather linked: ${weatherState.label}`);
 }
 
-function fallbackWeather(reason = 'signal weak'){
-  const hour = new Date().getHours();
-  const dayFactor = (hour >= 6 && hour <= 18) ? 1 : 0;
-  weatherState.enabled = false;
-  weatherState.status = 'emenating';
-  weatherState.tempC = 10 + Math.sin(hour / 24 * Math.PI * 2) * 8;
-  weatherState.windKmh = 5 + Math.random() * 20;
-  weatherState.cloud = Math.random() * 100;
-  weatherState.weatherCode = dayFactor ? (Math.random() < 0.6 ? 1 : 2) : (Math.random() < 0.5 ? 3 : 45);
-  weatherState.isDay = !!dayFactor;
-  Object.assign(weatherState, computeWeatherMood(weatherState));
-  weatherState.label = 'emenating';
-  updateWeatherPanelText(`Weather ${reason} → emenating`);
-  updateTelemetry();
-  log('Weather fallback engaged (emenating)');
-}
-
-function scheduleWeatherRefresh(lat = null, lon = null){
+function scheduleWeatherRefresh(lat, lon){
   if(weatherRefreshTimer){
     clearInterval(weatherRefreshTimer);
     weatherRefreshTimer = null;
   }
   weatherRefreshTimer = setInterval(() => {
-    if(lat != null && lon != null){
-      fetchWeatherForPosition(lat, lon).catch(() => fallbackWeather('refresh drift'));
-    } else {
-      fallbackWeather('ambient cycle');
-    }
+    fetchWeatherForPosition(lat, lon).catch(err => {
+      log(`Weather refresh failed: ${err.message || err}`);
+    });
   }, WEATHER_REFRESH_MS);
 }
 
-function tryTimezoneFallback(){
-  fallbackWeather('timezone drift');
-  scheduleWeatherRefresh(null, null);
-}
-
-function requestWeather(){
+async function enableWeather(){
   if(!navigator.geolocation){
-    tryTimezoneFallback();
+    updateWeatherPanelText('This browser does not support geolocation.');
     return;
   }
 
@@ -2554,22 +2481,22 @@ function requestWeather(){
       await fetchWeatherForPosition(latitude, longitude);
       scheduleWeatherRefresh(latitude, longitude);
     } catch(err){
-      fallbackWeather('weather fetch weak');
+      updateWeatherPanelText(`Could not load weather.\n${err.message || err}`);
+      log(`Weather load failed: ${err.message || err}`);
     }
   }, err => {
-    if(err && err.code === err.TIMEOUT){
-      updateWeatherPanelText('Location timed out. Switching to emenating weather and will keep trying.');
-    }
-    tryTimezoneFallback();
+    updateWeatherPanelText(`Location unavailable.\n${err.message || 'permission denied'}`);
+    log(`Weather permission denied: ${err.message || err}`);
   }, {
-    enableHighAccuracy:true,
-    timeout:25000,
-    maximumAge:0
+    enableHighAccuracy:false,
+    timeout:10000,
+    maximumAge:300000
   });
 }
 
 els.startBtn.addEventListener('click', async () => {
   await ensureAudio();
+
   if(running){
     if(pausedByKey){
       toggleSecretPause();
@@ -2582,44 +2509,56 @@ els.startBtn.addEventListener('click', async () => {
     }
     return;
   }
+
   if(!sessionStart) sessionStart = nowMs();
   await tuneToChannel(currentChannel);
 });
 
 els.stopBtn.addEventListener('click', async () => {
   await ensureAudio();
-  if(!running || muted) return;
+  if(!running) return;
+  if(muted) return;
+
   setMuted(true);
   try{ els.music.pause(); }catch(e){}
   try{ els.texture.pause(); }catch(e){}
   log('Muted');
 });
 
-els.clearBtn.addEventListener('click', clearVisibleLog);
+els.clearBtn.addEventListener('click', () => {
+  const panel=document.getElementById('logPanel');
+  panel.hidden=!panel.hidden;
+  els.clearBtn.setAttribute('aria-expanded',String(!panel.hidden));
+  els.clearBtn.textContent=panel.hidden?'See log':'Hide log';
+});
 
+document.getElementById('closeLog').onclick=()=>els.clearBtn.click();
+document.getElementById('logPanel').onclick=e=>{if(e.target.id==='logPanel')els.clearBtn.click();};
 els.fineTuneBtn.addEventListener('click', async () => {
   await ensureAudio();
   beginFineTune();
-  if(running && !pausedByKey && !muted) renderSelectedStation(false);
+
+  if(running && !pausedByKey && !muted){
+    renderSelectedStation(false);
+  }
 });
 
-els.weatherBtn.addEventListener('click', openWeatherPanel);
-els.weatherEnableBtn.addEventListener('click', requestWeather);
-els.weatherRetryBtn.addEventListener('click', requestWeather);
-els.weatherCloseBtn.addEventListener('click', closeWeatherPanel);
+els.weatherBtn.addEventListener('click', () => {
+  openWeatherPanel();
+});
+
+els.weatherEnableBtn.addEventListener('click', async () => {
+  await enableWeather();
+});
+
+els.weatherCloseBtn.addEventListener('click', () => {
+  closeWeatherPanel();
+});
+
 els.weatherPop.addEventListener('click', e => {
   if(e.target === els.weatherPop) closeWeatherPanel();
 });
 
-els.recPlayBtn.addEventListener('click', async () => {
-  try{
-    await ensureMic();
-    if(!micState.recording) startMicLive();
-    else stopMicLiveAndLoop();
-  } catch(err){
-    updateTelemetry();
-  }
-});
 
 els.channelButtons.forEach((btn, idx) => {
   btn.addEventListener('click', async () => {
@@ -2668,10 +2607,6 @@ window.addEventListener('keydown', async e => {
     toggleCleanMode();
   }
 
-  if(e.key.toLowerCase() === 'r'){
-    e.preventDefault();
-    els.recPlayBtn.click();
-  }
 
   if(e.key.toLowerCase() === 'w'){
     e.preventDefault();
@@ -2684,33 +2619,42 @@ window.addEventListener('keydown', async e => {
   }
 });
 
-els.music.addEventListener('ended', () => scheduleSelectedStationRefresh(40));
+els.music.addEventListener('ended', () => {
+  scheduleSelectedStationRefresh(40);
+});
+
 els.music.addEventListener('error', () => {
   log(`Main audio error on ${currentTrack ? currentTrack.title : 'unknown track'}`);
   scheduleSelectedStationRefresh(500);
 });
 
 function seedStations(){
-  for(let i = 1; i <= 5; i++) initStation(i);
-  for(let i = 1; i <= 5; i++) advanceStationToNow(stationStates[i]);
+  for(let i = 1; i <= 5; i++){
+    initStation(i);
+  }
+  for(let i = 1; i <= 5; i++){
+    advanceStationToNow(stationStates[i]);
+  }
 }
 
 updateClock();
 seedStations();
-mountEggInTelemetry();
-loadPoetry();
-fallbackWeather('ambient start');
 
 setInterval(() => {
   updateClock();
-  for(let i = 1; i <= 5; i++) advanceStationToNow(stationStates[i]);
 
-  if(running && !pausedByKey) updateProcessing(false);
-  else if(audioCtx && outputGain) updateOutputLevel(false);
+  for(let i = 1; i <= 5; i++){
+    advanceStationToNow(stationStates[i]);
+  }
+
+  if(running && !pausedByKey){
+    updateProcessing(false);
+  } else if(audioCtx && outputGain){
+    updateOutputLevel(false);
+  }
 
   if(audioCtx){
     updateAutoLevelAndPeakControl();
-    updateMicModulation();
     updatePitchEgg();
   }
 
@@ -2720,24 +2664,19 @@ setInterval(() => {
   }
 
   syncFineTuneButton();
-  syncMicButton();
   syncWeatherButton();
 
   heartbeatCounter += 1;
-
-  if(running && heartbeatCounter % POETIC_LOG_EVERY === 0){
-    maybeLogPoetry();
-  }
-
-  if(heartbeatCounter % TICK_LOG_EVERY === 0){
+  if(heartbeatCounter % 10 === 0){
     const station = currentStationState();
-    log(`tick | ch ${currentChannel} ${CHANNELS[currentChannel].mode} | mode ${currentMode} | station ${station.phase} | main ${station.phase === 'track' && station.currentTrack ? station.currentTrack.title : '—'} | live ${running ? (muted ? 'muted' : (pausedByKey ? 'paused' : 'on')) : 'off'}`);
+    log(
+      `tick | ch ${currentChannel} ${CHANNELS[currentChannel].mode} | mode ${currentMode} | station ${station.phase} | main ${station.phase === 'track' && station.currentTrack ? station.currentTrack.title : '—'} | live ${running ? (muted ? 'muted' : (pausedByKey ? 'paused' : 'on')) : 'off'}`
+    );
   }
-}, HEARTBEAT_INTERVAL_MS);
+}, 250);
 
 currentChannel = 1;
 syncLiveState();
-syncMicButton();
 syncWeatherButton();
 els.status.textContent = 'Stopped';
 updateTelemetry();
