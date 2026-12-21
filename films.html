@@ -337,6 +337,11 @@ body.cinema-preview #preview-frame{width:min(86vw,177.78dvh)!important;height:au
 body.cinema-preview #preview-controls{position:absolute;top:18px;left:20px;margin:0;color:#fff;z-index:2}
 body.cinema-preview #preview-stop{color:#fff;font-size:24px;text-decoration:none;padding:8px}
 body.cinema-preview #preview-sound{display:inline;color:#fff;font-size:12px;opacity:.7}
+@media(orientation:landscape) and (min-height:651px){
+.profile-view .exhibitions{justify-content:center}
+.profile-view .exhibitions:before{display:none}
+#viewer #archive-intro:not([hidden]){top:46%}
+}
 </style>
 </head>
 <body class="profile-open">
