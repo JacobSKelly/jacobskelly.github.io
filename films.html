@@ -328,6 +328,9 @@ a:hover{text-decoration:underline}
 #viewer:not(.preview-playing) #preview-frame{background:none;aspect-ratio:auto;height:auto;text-align:center}
 #viewer:not(.preview-playing) #preview-frame button{display:inline;width:auto;height:auto;background:none;color:inherit;text-decoration:underline;padding:.35rem;font:inherit}
 #viewer.preview-playing #archive-preview{margin:0 auto}
+#viewer:has(#archive-intro:not([hidden])){position:relative;padding-top:0}
+#viewer #archive-intro:not([hidden]){position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);margin:0}
+#viewer:not(.preview-playing) #archive-preview:not([hidden]){position:absolute;top:40%;left:50%;transform:translateX(-50%);margin:0;padding-top:0}
 </style>
 </head>
 <body class="profile-open">
@@ -880,5 +883,7 @@ window.addEventListener('hashchange',()=>show());
 buildIndex();
 show();
 </script>
-</body>
+<script>
+(function(){const intro=document.getElementById('archive-intro'),preview=document.getElementById('archive-preview');function align(){if(!intro.hidden){preview.style.top=(intro.offsetTop+intro.offsetHeight/2+12)+'px';}else{preview.style.top='';}}new ResizeObserver(align).observe(intro);new MutationObserver(align).observe(intro,{attributes:true,attributeFilter:['hidden']});window.addEventListener('resize',align);align();})();
+</script></body>
 </html>
