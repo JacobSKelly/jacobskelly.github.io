@@ -336,7 +336,7 @@ body.cinema-preview #archive-preview{position:fixed!important;inset:0!important;
 body.cinema-preview #preview-frame{width:min(86vw,177.78dvh)!important;height:auto!important;max-height:none!important;aspect-ratio:16/9;background:#000}
 body.cinema-preview #preview-controls{position:absolute;top:18px;left:20px;margin:0;color:#fff;z-index:2}
 body.cinema-preview #preview-stop{color:#fff;font-size:24px;text-decoration:none;padding:8px}
-body.cinema-preview #preview-sound{display:none}
+body.cinema-preview #preview-sound{display:inline;color:#fff;font-size:12px;opacity:.7}
 </style>
 </head>
 <body class="profile-open">
@@ -791,7 +791,7 @@ byId('more').onclick=()=>{
  byId('notes').scrollTop=0;
 };
 window.addEventListener('resize',fitCaption);
-let previewPlayer=null,previewActive=false,previewMuted=true,previewTimer,previewWatch,previewBag=[],previewGeneration=0;
+let previewPlayer=null,previewActive=false,previewMuted=false,previewTimer,previewWatch,previewBag=[],previewGeneration=0;
 function previewClear(){clearTimeout(previewTimer);clearTimeout(previewWatch);}
 function previewNext(){
  if(!previewActive||!previewPlayer)return;
@@ -801,7 +801,7 @@ function previewNext(){
  const length=20+Math.random()*30;
  const start=Math.max(0,Math.min(Math.floor(duration*(.42+Math.random()*.16)),Math.floor(duration-length)));
  previewPlayer.loadVideoById({videoId:film.id,startSeconds:start,endSeconds:Math.min(duration,start+length)});
- if(previewMuted)previewPlayer.mute();else previewPlayer.unMute();
+ if(previewMuted)previewPlayer.mute();else{previewPlayer.unMute();previewPlayer.setVolume(100);}
  previewWatch=setTimeout(previewNext,18000);
 }
 function stopPreview(){
@@ -821,10 +821,10 @@ function startPreview(){
  if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
  byId('viewer').classList.add('preview-playing');byId('archive-intro').hidden=true;
  byId('preview-frame').innerHTML='<div id="preview-player"></div>';
- byId('preview-controls').hidden=false;
+ byId('preview-controls').hidden=false;byId('preview-sound').textContent=previewMuted?'enable sound':'mute';
  function ready(){
  if(!previewActive||generation!==previewGeneration)return;
- previewPlayer=new YT.Player('preview-player',{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,controls:1,rel:0,origin:location.origin},events:{
+ previewPlayer=new YT.Player('preview-player',{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,controls:0,rel:0,fs:0,origin:location.origin},events:{
  onReady:()=>{if(previewActive&&generation===previewGeneration)previewNext();},
  onStateChange:e=>{if(!previewActive||generation!==previewGeneration)return;if(e.data===YT.PlayerState.ENDED){previewNext();}else if(e.data===YT.PlayerState.PLAYING){clearTimeout(previewWatch);previewWatch=setTimeout(previewNext,65000);}},
  onError:()=>{if(previewActive&&generation===previewGeneration){previewClear();previewTimer=setTimeout(previewNext,500);}}
