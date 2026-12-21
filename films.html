@@ -314,6 +314,16 @@ a:hover{text-decoration:underline}
 #viewer #archive-intro:not([hidden]){position:absolute;top:40%;left:50%;transform:translate(-50%,-50%)}
 @media(orientation:landscape) and (min-height:651px){.profile-view .exhibitions{display:flex;flex-direction:column;justify-content:flex-start}.profile-view .exhibitions:before{content:'';flex:0 1 12.5%;min-height:0}.profile-view .exhibitions h2,#list{flex:none}}
 @media(orientation:portrait) and (max-width:850px){#viewer #archive-intro:not([hidden]){position:static;transform:none;margin:0 auto}#viewer:has(#archive-intro:not([hidden])){justify-content:flex-start;padding-top:8vh}}
+#viewer #archive-intro:not([hidden]){position:static;transform:none;margin:0 auto}
+#viewer:has(#archive-intro:not([hidden])){justify-content:flex-start;padding-top:clamp(12px,6vh,65px)}
+#archive-preview{align-self:center;width:min(76%,560px)!important;margin:1.1rem auto 0}
+#preview-frame{width:100%;aspect-ratio:16/9;background:#080808;position:relative}
+#preview-frame iframe,#preview-frame button{width:100%;height:100%;border:0;display:block}
+#preview-frame button{background:#080808;color:white;font:inherit;cursor:pointer}
+#preview-controls{display:flex;justify-content:center;gap:1rem;margin:.45rem 0;font-size:.78rem}
+#preview-controls button{font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
+@media(max-height:650px){#archive-preview{width:min(65%,420px)!important;margin:.5rem auto 0}#viewer:has(#archive-intro:not([hidden])){padding-top:0}}
+@media(orientation:portrait){#archive-preview{width:90%!important}}
 </style>
 </head>
 <body class="profile-open">
@@ -347,6 +357,7 @@ a:hover{text-decoration:underline}
 </section>
 <section class="bio" id="viewer" aria-label="Selected film">
 <p id="archive-intro">An archive of moving-image works produced between 2017 and 2026. Photography, animation, experimental filmmaking and sound explore the boundaries between the body and the landscape, drawing on analogue photographic techniques, matte painting, photogrammetry and the history of cinema.</p>
+<div id="archive-preview"><div id="preview-frame"><button id="preview-start" aria-label="Play random film excerpts">▶ play archive</button></div><div id="preview-controls" hidden><button id="preview-stop">stop</button><button id="preview-sound">enable sound</button></div></div>
 <div id="screen" hidden></div>
 <div aria-live="polite" aria-atomic="true">
 <div class="details"><h2 id="work"></h2><div class="meta" id="meta"></div></div>
@@ -767,11 +778,51 @@ byId('more').onclick=()=>{
  byId('notes').scrollTop=0;
 };
 window.addEventListener('resize',fitCaption);
+let previewPlayer=null,previewActive=false,previewMuted=true,previewTimer,previewWatch,previewBag=[],previewGeneration=0;
+function previewClear(){clearTimeout(previewTimer);clearTimeout(previewWatch);}
+function previewNext(){
+ if(!previewActive||!previewPlayer)return;
+ previewClear();
+ if(!previewBag.length)previewBag=films.slice().sort(()=>Math.random()-.5);
+ const film=previewBag.pop(),duration=film.duration.split(':').reduce((a,b)=>a*60+Number(b),0);
+ const start=Math.max(0,Math.floor(duration*(.42+Math.random()*.16)));
+ const length=3+Math.random()*3;
+ previewPlayer.loadVideoById({videoId:film.id,startSeconds:start,endSeconds:Math.min(duration,start+length)});
+ if(previewMuted)previewPlayer.mute();else previewPlayer.unMute();
+ previewWatch=setTimeout(previewNext,18000);
+}
+function stopPreview(){
+ previewActive=false;previewGeneration++;previewClear();
+ if(previewPlayer){previewPlayer.destroy();previewPlayer=null;}
+ byId('preview-frame').innerHTML='<button id="preview-start" aria-label="Play random film excerpts">▶ play archive</button>';
+ byId('preview-start').onclick=startPreview;byId('preview-controls').hidden=true;
+}
+function startPreview(){
+ if(previewActive)return;
+ previewActive=true;const generation=++previewGeneration;
+ byId('preview-frame').innerHTML='<div id="preview-player"></div>';
+ byId('preview-controls').hidden=false;
+ function ready(){
+ if(!previewActive||generation!==previewGeneration)return;
+ previewPlayer=new YT.Player('preview-player',{host:'https://www.youtube-nocookie.com',playerVars:{playsinline:1,controls:0,rel:0,origin:location.origin},events:{
+ onReady:()=>{if(previewActive&&generation===previewGeneration)previewNext();},
+ onStateChange:e=>{if(!previewActive||generation!==previewGeneration)return;if(e.data===YT.PlayerState.ENDED){previewNext();}else if(e.data===YT.PlayerState.PLAYING){clearTimeout(previewWatch);previewWatch=setTimeout(previewNext,12000);}},
+ onError:()=>{if(previewActive&&generation===previewGeneration){previewClear();previewTimer=setTimeout(previewNext,500);}}
+ }});
+ }
+ if(window.YT&&YT.Player)ready();else{window.onYouTubeIframeAPIReady=ready;if(!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')){const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=stopPreview;document.head.append(s);}}
+}
+byId('preview-start').onclick=startPreview;
+byId('preview-stop').onclick=stopPreview;
+byId('preview-sound').onclick=()=>{previewMuted=!previewMuted;byId('preview-sound').textContent=previewMuted?'enable sound':'mute';if(previewPlayer&&previewPlayer.mute){if(previewMuted)previewPlayer.mute();else previewPlayer.unMute();}};
+
 function show(start=false){
  if(byId('notes').open)byId('notes').close();
  const key=location.hash.slice(1);
  const f=films.find(x=>x.id===key);
  byId('archive-intro').hidden=!!f;
+ byId('archive-preview').hidden=!!f;
+ if(f&&previewActive)stopPreview();
  screenBox.hidden=!f;
  byId('direct').hidden=!f;
  if(!f){
