@@ -345,12 +345,12 @@ body.cinema-preview #preview-sound{display:inline;color:#fff;font-size:12px;opac
 body.cinema-preview #preview-sound{position:fixed;top:calc(50% + min(24.1875vw,50dvh) + 8px);top:min(calc(50% + 24.1875vw + 8px),calc(100dvh - 32px));left:50%;transform:translateX(-50%);color:white;background:none;border:0;text-decoration:none;padding:5px 18px;opacity:1;transition:opacity .65s;overflow:hidden}
 body.cinema-preview #preview-sound.quiet{opacity:0}
 body.cinema-preview #preview-sound:hover,body.cinema-preview #preview-sound:focus-visible{opacity:1}
-body.cinema-preview #preview-sound.glint:not(:hover){animation:coin-glint .85s ease-out}
-@keyframes coin-glint{0%,100%{opacity:0;clip-path:inset(0 100% 0 0)}20%{opacity:.65;clip-path:inset(0 78% 0 0)}65%{opacity:.45;clip-path:inset(0 0 0 65%)}}
+body.cinema-preview #preview-sound.glint:not(:hover){animation:coin-glint 2.4s ease-in-out .55s both}
+@keyframes coin-glint{0%,100%{opacity:0;clip-path:inset(0 100% 0 0)}15%{opacity:0;clip-path:inset(0 95% 0 0)}35%{opacity:.22;clip-path:inset(0 65% 0 5%)}65%{opacity:.18;clip-path:inset(0 5% 0 65%)}85%{opacity:0;clip-path:inset(0 0 0 95%)}}
 @media(prefers-reduced-motion:reduce){body.cinema-preview #preview-sound.glint{animation:none}}
 body.cinema-preview #preview-sound{display:flex;align-items:center;justify-content:center;position:fixed;left:50%;top:min(calc(50% + 24.1875vw + 8px),calc(100dvh - 38px));width:40px;height:32px;padding:0;border:0;background:none;color:#fff;text-decoration:none!important;transition:opacity .45s;overflow:visible}
 body.cinema-preview #preview-sound svg{display:block}
-body.cinema-preview #preview-sound.glint:not(:hover){animation:coin-glint .85s ease-out}
+body.cinema-preview #preview-sound.glint:not(:hover){animation:coin-glint 2.4s ease-in-out .55s both}
 </style>
 </head>
 <body class="profile-open">
@@ -912,8 +912,8 @@ show();
 </script><script>document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('cinema-preview'))stopPreview();});</script><script>
 (function(){const b=document.getElementById('preview-sound');let clicked=false,last=0;
 function icon(){const label=previewMuted?'unmute':'mute';if(b.textContent!==label)b.textContent=label;b.setAttribute('aria-label',label);}
-b.addEventListener('click',()=>{clicked=true;icon();b.blur();});
-document.addEventListener('pointermove',e=>{if(!document.body.classList.contains('cinema-preview')||!clicked)return;const r=b.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);b.style.opacity=String(Math.max(0,1-Math.max(0,d-22)/150));if(d>172&&Date.now()-last>1800){last=Date.now();b.classList.remove('glint');void b.offsetWidth;b.classList.add('glint');}});
+b.addEventListener('click',()=>{clicked=true;last=Date.now()-7000;icon();b.blur();});
+document.addEventListener('pointermove',e=>{if(!document.body.classList.contains('cinema-preview')||!clicked)return;const r=b.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);b.style.opacity=String(Math.max(0,1-Math.max(0,d-22)/150));if(d>172&&Date.now()-last>10000){last=Date.now();b.classList.remove('glint');void b.offsetWidth;b.classList.add('glint');}});
 new MutationObserver(()=>{if(document.body.classList.contains('cinema-preview')){clicked=false;b.style.opacity='1';b.classList.remove('quiet','glint');icon();}}).observe(document.body,{attributes:true,attributeFilter:['class']});
 new MutationObserver(()=>{if(b.textContent!==(previewMuted?'unmute':'mute'))icon();}).observe(b,{childList:true});icon();
 })();
