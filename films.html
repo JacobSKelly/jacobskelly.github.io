@@ -307,24 +307,12 @@ a:hover{text-decoration:underline}
 #notes p{margin-top:.9rem}
 #notes form{display:flex;justify-content:space-between;position:sticky;top:-1.25rem;background:white;padding:1rem 0;margin:-1rem 0 -.5rem}
 #notes p:last-child:not(:only-child){font-style:italic}
- 
-#film-intro{margin:28px auto 40px;padding:0 18px;text-align:center}
-#film-intro p{max-width:550px;margin:0 auto 30px;font-size:.88rem;line-height:1.4}
-#film-square{display:block;width:300px;height:300px;margin:auto;padding:0;border:0;background:#111;cursor:pointer;overflow:hidden}
-#film-square img{width:100%;height:100%;object-fit:cover;display:block}
-#archive-link{display:inline-block;margin-top:18px;font-size:.85rem;color:inherit;text-decoration:underline}
-body:not(.profile-open) .profile-view{display:none}
-body.profile-open #film-intro{display:none}
-body.cinema{background:#000;color:#fff;min-height:100vh}
-body.cinema header,body.cinema footer,body.cinema #film-intro p,body.cinema #archive-link{display:none}
-body.cinema #film-intro{position:fixed;inset:0;display:grid;place-items:center;margin:0;padding:0}
-body.cinema #film-square{width:min(90vw,85vh);height:min(90vw,85vh);cursor:default}
-#cinema-back{display:none;position:fixed;top:18px;left:18px;color:white;background:none;border:0;font-size:26px;cursor:pointer;z-index:10}
-body.cinema #cinema-back{display:block}
-@media(max-width:768px){#film-square{width:260px;height:260px}}
+
+#viewer [hidden]{display:none!important}
+#archive-intro{max-width:65ch}
 </style>
 </head>
-<body>
+<body class="profile-open">
 <header>
 
 <h1><a class="portfolio-home" href="https://jacobskelly.github.io/" aria-label="Jacob Samuel Kelly, portfolio home">Jacob Samuel Kelly</a></h1>
@@ -348,13 +336,14 @@ body.cinema #cinema-back{display:block}
 </div>
 
 </header>
-<section id="film-intro"><p>An archive of moving-image works produced between 2017 and 2026. Photography, animation, experimental filmmaking and sound explore the boundaries between the body and the landscape, drawing on analogue photographic techniques, matte painting, photogrammetry and the history of cinema.</p><button id="film-square" aria-label="Open image sequence"><img id="film-still" alt=""></button><a id="archive-link" href="#archive">View archive</a></section><button id="cinema-back" aria-label="Back">←</button><main class="profile-view">
+<main class="profile-view">
 <section class="exhibitions" aria-label="Film index">
 <h2>Films</h2>
 <div id="list"></div>
 </section>
 <section class="bio" id="viewer" aria-label="Selected film">
-<div id="screen"></div>
+<p id="archive-intro">An archive of moving-image works produced between 2017 and 2026. Photography, animation, experimental filmmaking and sound explore the boundaries between the body and the landscape, drawing on analogue photographic techniques, matte painting, photogrammetry and the history of cinema.</p>
+<div id="screen" hidden></div>
 <div aria-live="polite" aria-atomic="true">
 <div class="details"><h2 id="work"></h2><div class="meta" id="meta"></div></div>
 <p id="caption"></p>
@@ -777,7 +766,22 @@ window.addEventListener('resize',fitCaption);
 function show(start=false){
  if(byId('notes').open)byId('notes').close();
  const key=location.hash.slice(1);
- const f=films.find(x=>x.id===key)||films[0];
+ const f=films.find(x=>x.id===key);
+ byId('archive-intro').hidden=!!f;
+ screenBox.hidden=!f;
+ byId('direct').hidden=!f;
+ if(!f){
+  selected=null;
+  screenBox.replaceChildren();
+  byId('work').textContent='';
+  byId('meta').textContent='';
+  byId('caption').textContent='';
+  byId('more').hidden=true;
+  document.querySelectorAll('.film[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
+  openYear(null);
+  document.title='Films — Jacob Samuel Kelly';
+  return;
+ }
  const current=document.querySelector('.film[aria-current]');
  if(current)current.removeAttribute('aria-current');
  const link=document.querySelector('.film[href="#'+f.id+'"]');
@@ -807,37 +811,11 @@ byId('list').addEventListener('click',e=>{
  if(!a||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  e.preventDefault();
  if(location.hash!==a.hash)history.pushState(null,'',a.hash);
- byId('direct').hidden=false;
  show(true);
 });
-let montageTimer, montageToken=0, bag=[];
-function stopMontage(){clearTimeout(montageTimer);montageToken++;}
-function montage(){
- stopMontage();const token=montageToken;
- function next(){
-  if(token!==montageToken)return;
-  if(!bag.length){bag=films.slice();for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]];}}
-  const f=bag.pop(), img=new Image();
-  const frame=1+Math.floor(Math.random()*3);
-  img.onload=()=>{if(token!==montageToken)return;if(img.naturalWidth<100){montageTimer=setTimeout(next,100);return;}byId('film-still').src=img.src;montageTimer=setTimeout(next,2000+Math.random()*4000);};
-  img.onerror=()=>{if(token===montageToken)montageTimer=setTimeout(next,200);};
-  img.src='https://i.ytimg.com/vi/'+f.id+'/'+frame+'.jpg';
- }
- next();
-}
-function route(){
- const key=location.hash.slice(1), f=films.find(x=>x.id===key), archive=key==='archive'||!!f, cinema=key==='sequence';
- document.body.classList.toggle('profile-open',archive);
- document.body.classList.toggle('cinema',cinema);
- if(archive){stopMontage();if(f)show();else{selected=null;screenBox.replaceChildren();byId('work').textContent='';byId('meta').textContent='';byId('caption').textContent='';byId('more').hidden=true;byId('direct').hidden=true;openYear(null);document.querySelectorAll('.film[aria-current]').forEach(a=>a.removeAttribute('aria-current'));}}
- else{screenBox.replaceChildren();document.title='Films — Jacob Samuel Kelly';montage();}
- if(f)byId('direct').hidden=false;
-}
-byId('film-square').onclick=()=>{if(!document.body.classList.contains('cinema'))location.hash='sequence';};
-byId('cinema-back').onclick=()=>{location.hash='films';};
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>show());
 buildIndex();
-route();
+show();
 </script>
 </body>
 </html>
