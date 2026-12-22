@@ -317,6 +317,8 @@ a:hover{text-decoration:underline}
 @media(orientation:portrait) and (max-width:850px){#viewer #archive-intro:not([hidden]){position:static;transform:none;margin:0 auto}#viewer:has(#archive-intro:not([hidden])){justify-content:flex-start;padding-top:8vh}}
 #screen{background:transparent;aspect-ratio:auto;max-height:none;overflow:visible}
 #screen audio{width:100%;height:54px}
+#year-list a.year{margin-block-end:.65rem}
+#play-all{margin-block-start:.65rem}
 @media(orientation:landscape) and (min-height:651px){#viewer #archive-intro:not([hidden]){top:46%}}
 @media(orientation:portrait) and (max-width:850px){body.profile-open{height:auto;min-height:100dvh}.profile-view{min-height:70vh}}
 </style>
@@ -348,9 +350,11 @@ a:hover{text-decoration:underline}
 </header>
 <main class="profile-view">
 <section class="exhibitions" aria-label="Music index">
-<h2><a href="#music">Music</a></h2>
 <div id="list">
- <div id="year-list"><a class="year" href="radio.html">Radio</a></div>
+ <div id="year-list">
+  <a class="year" href="radio.html">Radio</a>
+  <button id="play-all" class="year" type="button">Play all</button>
+ </div>
  <div id="year-entries"></div>
 </div>
 </section>
@@ -454,11 +458,13 @@ const audio=byId('audio');
 const list=byId('list');
 const years=byId('year-list');
 const entries=byId('year-entries');
+const playAll=byId('play-all');
 let selected=-1;
+let playQueue=[];
 
 function openYear(year){
  const activeYear=years.querySelector('[aria-expanded="true"]')?.textContent??null;
- for(const button of years.querySelectorAll('button.year')){
+ for(const button of years.querySelectorAll('button[aria-controls]')){
   const open=button.textContent===year;
   button.setAttribute('aria-expanded',String(open));
   byId(button.getAttribute('aria-controls')).hidden=!open;
@@ -482,7 +488,7 @@ for(const year of new Set(tracks.map(t=>t.year))){
  const li=document.createElement('li'),a=document.createElement('a');a.className='film';a.href='#track-'+track.id;
  const span=document.createElement('span');span.className='name';span.textContent=track.title;a.append(span);li.append(a);ul.append(li);
  }
- years.append(button);
+ years.insertBefore(button,playAll);
  entries.append(ul);
 }
 function show(){
@@ -506,11 +512,43 @@ function show(){
   else link.removeAttribute('aria-current');
  }
 }
-audio.addEventListener('error',()=>{if(selected>=0)byId('error').hidden=false;});
+function playNext(start=false){
+ const next=playQueue.shift();
+ if(!next)return;
+ const hash='#track-'+next.id;
+ if(location.hash!==hash){
+  if(start)history.pushState(null,'',hash);
+  else history.replaceState(null,'',hash);
+ }
+ show();
+ if(audio.currentTime>0)audio.currentTime=0;
+ audio.play().catch(()=>{});
+}
+
+playAll.addEventListener('click',()=>{
+ playQueue=tracks.slice();
+ for(let i=playQueue.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [playQueue[i],playQueue[j]]=[playQueue[j],playQueue[i]];
+ }
+ playNext(true);
+});
+
+audio.addEventListener('ended',()=>playNext());
+audio.addEventListener('error',()=>{
+ if(playQueue.length)playNext();
+ else if(selected>=0)byId('error').hidden=false;
+});
+entries.addEventListener('click',event=>{
+ if(event.target.closest('a')&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)playQueue=[];
+});
 for(const link of document.querySelectorAll('a[href="#music"]')){
  link.addEventListener('click',()=>{if(location.hash==='#music')show();});
 }
-window.addEventListener('hashchange',show);
+window.addEventListener('hashchange',()=>{
+ playQueue=[];
+ show();
+});
 show();
 </script>
 </body></html>
