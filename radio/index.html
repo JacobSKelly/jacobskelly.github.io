@@ -183,10 +183,10 @@ function syncVoice(v,i,p){
  }
  if(a.readyState>=1&&!a.seeking){
   const delta=p.offset-a.currentTime;
-  if(Math.abs(delta)>(mobileAudio?2:.28)&&at-v.lastSeek>(mobileAudio?12000:1200)&&p.offset<a.duration){
+  if(Math.abs(delta)>(mobileAudio?2:1.25)&&at-v.lastSeek>(mobileAudio?12000:8000)&&p.offset<a.duration){
    a.currentTime=p.offset;v.lastSeek=at;
   }else if(a.readyState>=2){
-   const rate=mobileAudio?1:Math.abs(delta)<.04?1:clamp(1+delta*.06,.985,1.015);if(a.playbackRate!==rate)a.playbackRate=rate;
+   const rate=1;if(a.playbackRate!==rate)a.playbackRate=rate;
   }
  }
  if(a.paused&&!a.ended){
@@ -256,10 +256,10 @@ function tick(){
  if(sync)lastSync=performance.now();
  const logs=[],errors=[];
  voices.forEach((v,i)=>{
-  const w=weights[i],near=mobileAudio?w>.0001:Math.abs(f-centers[i])<=3.2,wasNear=v.near;
+  const w=weights[i],near=w>.0001,wasNear=v.near;
   v.near=near;
   if(near&&(sync||!wasNear))syncVoice(v,i,program(i,time));
-  if(!near&&wasNear){v.el.pause();v.ready=false;if(mobileAudio){v.el.removeAttribute('src');v.el.load();v.track=null}}
+  if(!near&&wasNear){v.el.pause();v.ready=false;{v.el.removeAttribute('src');v.el.load();v.track=null}}
   const level=v.ready?w*program(i,time).fade:0;
   target(v.g.gain,v.el===v.web?level:0,.022);
   if(v.el===v.direct){
