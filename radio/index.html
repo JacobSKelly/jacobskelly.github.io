@@ -145,7 +145,8 @@ function program(i,t=now()){
 async function correctClock(){try{const a=Date.now(),r=await fetch(location.pathname+'?clock='+a,{method:'HEAD',cache:'no-store'}),b=Date.now(),d=Date.parse(r.headers.get('Date'));if(Number.isFinite(d)&&b-a<1800&&r.ok&&!Number(r.headers.get("Age"))){const diff=d+500-(a+b)/2;clockOffset=Math.abs(diff)>1000?diff:0}}catch{}}
 function gain(v=0){const g=ctx.createGain();g.gain.value=v;return g}
 const mobileAudio=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function init(){ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:mobileAudio?'playback':'interactive'});master=gain(0);const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=24;const shelf=ctx.createBiquadFilter();shelf.type='highshelf';shelf.frequency.value=6200;shelf.gain.value=-1.5;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-17;comp.ratio.value=1.7;comp.knee.value=18;limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-5;limiter.ratio.value=20;limiter.knee.value=0;limiter.attack.value=.003;master.connect(hp).connect(shelf).connect(comp).connect(limiter).connect(ctx.destination);
+let receiverColor,receiverEcho,receiverEchoGain,receiverFeedback,receiverHum,receiverHumGain;
+function init(){ctx=new (window.AudioContext||window.webkitAudioContext)({latencyHint:mobileAudio?'playback':'interactive'});master=gain(0);const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=24;const shelf=ctx.createBiquadFilter();shelf.type='highshelf';shelf.frequency.value=6200;shelf.gain.value=-1.5;const comp=ctx.createDynamicsCompressor();comp.threshold.value=-17;comp.ratio.value=1.7;comp.knee.value=18;limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-5;limiter.ratio.value=20;limiter.knee.value=0;limiter.attack.value=.003;receiverColor=ctx.createBiquadFilter();receiverColor.type='lowpass';receiverColor.frequency.value=22000;receiverColor.Q.value=.25;receiverEcho=ctx.createDelay(2);receiverEcho.delayTime.value=.42;receiverEchoGain=gain(0);receiverFeedback=gain(.18);master.connect(receiverColor).connect(hp).connect(shelf).connect(comp).connect(limiter).connect(ctx.destination);receiverColor.connect(receiverEcho);receiverEcho.connect(receiverFeedback).connect(receiverEcho);receiverEcho.connect(receiverEchoGain).connect(hp);receiverHum=ctx.createOscillator();receiverHum.frequency.value=50;receiverHumGain=gain(0);receiverHum.connect(receiverHumGain).connect(master);receiverHum.start();
 voices=centers.map((_,i)=>{const el=new Audio();el.crossOrigin='anonymous';el.preload='auto';const src=ctx.createMediaElementSource(el),g=gain(),filter=ctx.createBiquadFilter(),drive=ctx.createWaveShaper(),delay=ctx.createDelay(3),feedback=gain(i===5?.42:.18),wet=gain(i===5?.27:.09);filter.type=i%2?'bandpass':'allpass';filter.frequency.value=[0,3300,0,1500,0,2200,0,900,0][i]||1000;filter.Q.value=i%2?1.1:0;const curve=new Float32Array(2048);for(let j=0;j<curve.length;j++){const x=j*2/(curve.length-1)-1;curve[j]=i%2?Math.tanh(x*(i===1?3:1.6))/Math.tanh(i===1?3:1.6):x}drive.curve=curve;drive.oversample=mobileAudio?'none':'2x';g.connect(master);if(i%2)src.connect(drive).connect(filter).connect(g);else src.connect(g);if(i%2){filter.connect(delay);delay.delayTime.value=i===5?.7:.16;delay.connect(feedback).connect(delay);delay.connect(wet).connect(g)}const direct=new Audio();direct.preload="auto";direct.muted=true;return {web:el,direct,el,g,filter,track:null,ready:false}});
 const buf=ctx.createBuffer(1,ctx.sampleRate*4,ctx.sampleRate),data=buf.getChannelData(0),rng=random(891);for(let i=0;i<data.length;i++)data[i]=rng()*2-1;const n=ctx.createBufferSource();n.buffer=buf;n.loop=true;noiseFilter=ctx.createBiquadFilter();noiseFilter.type='bandpass';noise=gain();n.connect(noiseFilter).connect(noise).connect(master);n.start();tones=[92,96,100,104].map(c=>{const o=ctx.createOscillator(),g=gain();o.connect(g).connect(master);o.start();return {c,o,g}})}
 function target(p,v,t=.045){p.setTargetAtTime(v,ctx.currentTime,t)}
@@ -280,6 +281,12 @@ function tick(){
   target(o.frequency,Math.min(6500,85+d*1300));
   target(g.gain,x*Math.exp(-d*d)*(.009+.012*motion)*(.7+.3*Math.sin(t*9+c)),.025);
  });
+ // Slow analogue colour and occasional distant echoes, only between station locks.
+ const drift=.5+.5*Math.sin(t*.17+f*.9),pulse=Math.pow(.5+.5*Math.sin(t*.047+f*1.7),12);
+ target(receiverColor.frequency,22000*(1-x)+x*(1800+4200*drift),.22);
+ target(receiverEchoGain.gain,x*(.025+.085*pulse),.45);
+ target(receiverFeedback.gain,.15+.19*x*pulse,.45);
+ target(receiverHumGain.gain,x*(.003+.005*drift),.3);
  target(master.gain,.78);
  if(sync){
   $('status').textContent=errors.length?'Unable to play '+errors.join(', ')+'. Retrying…':'';
@@ -303,7 +310,7 @@ function stop(){
  sweep=null;startPresses=[];$('start').classList.remove('active');
  if(running)eventLog("Receiver stopped");running=false;
  if(ctx){
-  target(master.gain,0);
+  target(master.gain,0);target(receiverEchoGain.gain,0);target(receiverHumGain.gain,0);
   voices.forEach(v=>{v.el.pause();v.direct.muted=true;v.ready=v.near=false;v.track=null});
   ctx.suspend();
  }
