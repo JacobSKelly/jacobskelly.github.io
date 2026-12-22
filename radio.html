@@ -9,7 +9,7 @@
 .pointer:before{content:"";position:absolute;top:12%;left:calc(50% - 2.5px);height:25%;width:5px;background:#fff4d4;box-shadow:0 0 0 1px #222,0 1px 3px #000;border-radius:1px}
 #marks{filter:drop-shadow(0 1px 1px #000) drop-shadow(0 0 2px #ffe1a033);font-weight:bold}
 @media(max-width:620px){.tuner{flex-direction:column-reverse;gap:22px}.glass{width:100%;padding:8px 0}.channels{gap:4px}button{font-size:12px;padding:10px 4px}.actions{gap:5px}.radio{gap:16px}}
-#log{width:min(850px,94vw);height:min(85dvh,720px);max-height:85dvh;padding:16px}#log[open]{display:flex;flex-direction:column;gap:10px}#close{align-self:flex-end}.state-grid{flex:none;max-height:55%;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;border-top:1px solid #444;padding-top:10px;font:12px/1.45 monospace;color:#aaa}.state-grid pre{margin:0;font:inherit}.log-title{font:12px monospace;color:#aaa}#details{border-top:1px solid #444;padding-top:8px;margin:0;font:11px/1.4 monospace;color:#aaa;flex:1;overflow:auto;min-height:100px}@media(max-width:420px){.state-grid{gap:8px;font-size:10px}#log{padding:10px}}#live{display:inline-block;width:9px;height:9px;flex:none;border-radius:50%;background:#321416;border:1px solid #512326;box-shadow:inset 0 1px 2px #0009;transition:background .2s,box-shadow .2s}#live.on{background:radial-gradient(circle at 38% 30%,#ffaaa0 0%,#f04436 32%,#c51118 75%);border-color:#e34a40;box-shadow:0 0 7px #ff302a65,inset 0 1px 1px #ffb4a66b}</style></head><body><a href="index.html" data-back>back</a><h1>radio</h1><main class="radio"><div class="top"><span id="clock"></span><span id="live" role="status" aria-label="Standby" title="Standby"></span></div><div class="tuner"><div class="knob" id="knob" role="slider" tabindex="0" aria-label="Tuning" aria-valuemin="88" aria-valuemax="108"><div class="rotor"></div></div><div class="glass" id="glass"><svg viewBox="0 0 480 92" aria-label="FM frequency scale"><defs><linearGradient id="orange"><stop stop-color="#ffb34b"/><stop offset=".45" stop-color="#ff671c"/><stop offset="1" stop-color="#c4380b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="2"/></filter></defs><g id="needle"><rect x="-5" y="20" width="10" height="53" rx="2" fill="#ff641b" opacity=".5" filter="url(#glow)"/><rect x="-3" y="20" width="6" height="53" rx="1" fill="url(#orange)" opacity=".92"/></g><g id="marks" fill="#fff7df" stroke="#fff7df"></g></svg></div></div><div class="channels" id="channels"></div><div class="actions"><button id="start">Start</button><button id="stop">Stop</button><button id="fine">Fine Tune</button><button id="show">See log</button></div><div id="status" role="status"></div></main><dialog id="log"><button id="close">Close log</button><div class="log-title">State</div><div id="receiverState">Stopped</div><div class="state-grid"><pre id="stateLeft"></pre><pre id="stateRight"></pre></div><div class="log-title">Log</div><pre id="details"></pre></dialog><script>
+#log{width:min(850px,94vw);height:min(85dvh,720px);max-height:85dvh;padding:16px}#log[open]{display:flex;flex-direction:column;gap:10px}#close{align-self:flex-end}.state-grid{flex:none;max-height:55%;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;border-top:1px solid #444;padding-top:10px;font:12px/1.45 monospace;color:#aaa}.state-grid pre{margin:0;font:inherit}.log-title{font:12px monospace;color:#aaa}#details{border-top:1px solid #444;padding-top:8px;margin:0;font:11px/1.4 monospace;color:#aaa;flex:1;overflow:auto;min-height:100px}@media(max-width:420px){.state-grid{gap:8px;font-size:10px}#log{padding:10px}}#live{display:inline-block;width:9px;height:9px;flex:none;border-radius:50%;background:#321416;border:1px solid #512326;box-shadow:inset 0 1px 2px #0009;transition:background .2s,box-shadow .2s}#live.on{background:radial-gradient(circle at 38% 30%,#ffaaa0 0%,#f04436 32%,#c51118 75%);border-color:#e34a40;box-shadow:0 0 7px #ff302a65,inset 0 1px 1px #ffb4a66b}@media(max-width:620px){h1{left:50%;transform:translateX(-50%);text-align:center}}</style></head><body><a href="index.html" data-back>back</a><h1>radio</h1><main class="radio"><div class="top"><span id="clock"></span><span id="live" role="status" aria-label="Standby" title="Standby"></span></div><div class="tuner"><div class="knob" id="knob" role="slider" tabindex="0" aria-label="Tuning" aria-valuemin="88" aria-valuemax="108"><div class="rotor"></div></div><div class="glass" id="glass"><svg viewBox="0 0 480 92" aria-label="FM frequency scale"><defs><linearGradient id="orange"><stop stop-color="#ffb34b"/><stop offset=".45" stop-color="#ff671c"/><stop offset="1" stop-color="#c4380b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="2"/></filter></defs><g id="needle"><rect x="-5" y="20" width="10" height="53" rx="2" fill="#ff641b" opacity=".5" filter="url(#glow)"/><rect x="-3" y="20" width="6" height="53" rx="1" fill="url(#orange)" opacity=".92"/></g><g id="marks" fill="#fff7df" stroke="#fff7df"></g></svg></div></div><div class="channels" id="channels"></div><div class="actions"><button id="start">Start</button><button id="stop">Stop</button><button id="fine">Fine Tune</button><button id="show">See log</button></div><div id="status" role="status"></div></main><dialog id="log"><button id="close">Close log</button><div class="log-title">State</div><div id="receiverState">Stopped</div><div class="state-grid"><pre id="stateLeft"></pre><pre id="stateRight"></pre></div><div class="log-title">Log</div><pre id="details"></pre></dialog><script>
 const CHANNELS = {
   1: {
     name: 'Channel 1',
@@ -116,9 +116,29 @@ const centers=Array.from({length:9},(_,i)=>90+2*i), epoch=Date.UTC(2026,0,1);
 let f=90,ctx,master,limiter,noise,noiseFilter,tones=[],voices=[],running=false,starting=false,speed=0,lastMove=0,clockOffset=0,drag=null, schedules=[],lastSync=0;
 function random(seed){return()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function shuffle(a,seed){a=a.slice();const rng=random(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function build(){schedules=pools.map((p,i)=>{let tracks=shuffle(i===8||i%2?p:[...p,...shuffle(ambient.filter(t=>t.ms<480000),321+i).slice(0,2)],19273+i*137);let total=0;return {tracks:tracks.map(t=>{const start=total;total+=t.ms;return {...t,start,end:total}}),total}})}
+// Shared special transmissions: one station at a time, independent of listener.
+const fire=ambient.find(t=>t.title.toLowerCase()==='fires');
+const ambulance=main.find(t=>t.title==='Ambulance Land');
+const special=t=>/^(fires|ambulance land)$/i.test(t.title);
+const period=60*60*1000;
+const specialCache=new Map();
+function specialBlock(block){
+ if(specialCache.has(block))return specialCache.get(block);
+ const rng=random((block^0x5a13c9)>>>0);
+ const a=[0,1,3,4,5,6,7][Math.floor(rng()*7)];
+ const b=[0,2,4,6,8][Math.floor(rng()*5)];
+ const begin=300000+Math.floor(rng()*500000);
+ const entries=[{station:a,start:0,end:1140000-begin,track:{...ambulance,sourceOffset:begin,fadeMs:42000}},{station:b,start:1500000,end:1500000+fire.ms,track:fire}];
+ specialCache.set(block,entries);if(specialCache.size>8)specialCache.delete(specialCache.keys().next().value);return entries;
+}
+function build(){schedules=pools.map((p,i)=>{const tracks=shuffle((i===8||i%2?p:[...p,...shuffle(ambient.filter(t=>t.ms<480000&&!special(t)),321+i).slice(0,2)]).filter(t=>!special(t)),19273+i*137);let total=0;return {tracks:tracks.map(t=>{const start=total;total+=t.ms;return {...t,start,end:total}}),total}})}
 function now(){return Date.now()+clockOffset}
-function program(i,t=now()){const s=schedules[i],pos=((t-epoch)%s.total+s.total)%s.total;const track=s.tracks.find(x=>pos<x.end);return {track,offset:(pos-track.start)/1000}}
+function program(i,t=now()){
+ const elapsed=t-epoch,block=Math.floor(elapsed/period),within=elapsed-block*period;
+ const e=specialBlock(block).find(e=>e.station===i&&within>=e.start&&within<e.end);
+ if(e)return {track:e.track,offset:((e.track.sourceOffset||0)+within-e.start)/1000,fade:e.track.fadeMs?Math.min(1,(e.end-within)/e.track.fadeMs):1};
+ const s=schedules[i],pos=((elapsed%s.total)+s.total)%s.total;const track=s.tracks.find(x=>pos<x.end);return {track,offset:(pos-track.start)/1000,fade:1}
+}
 async function correctClock(){try{const a=Date.now(),r=await fetch(location.pathname+'?clock='+a,{method:'HEAD',cache:'no-store'}),b=Date.now(),d=Date.parse(r.headers.get('Date'));if(Number.isFinite(d)&&b-a<1800&&r.ok&&!Number(r.headers.get("Age"))){const diff=d+500-(a+b)/2;clockOffset=Math.abs(diff)>1000?diff:0}}catch{}}
 function gain(v=0){const g=ctx.createGain();g.gain.value=v;return g}
 const mobileAudio=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -235,7 +255,7 @@ function tick(){
   v.near=near;
   if(near&&(sync||!wasNear))syncVoice(v,i,program(i,time));
   if(!near&&wasNear){v.el.pause();v.ready=false;if(mobileAudio){v.el.removeAttribute('src');v.el.load();v.track=null}}
-  const level=v.ready?w:0;
+  const level=v.ready?w*program(i,time).fade:0;
   target(v.g.gain,v.el===v.web?level:0,.022);
   if(v.el===v.direct){
    v.direct.volume=level*.68;
