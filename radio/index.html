@@ -128,7 +128,7 @@ function specialBlock(block){
  const a=[0,1,3,4,5,6,7][Math.floor(rng()*7)];
  const b=[0,2,4,6,8][Math.floor(rng()*5)];
  const begin=300000+Math.floor(rng()*500000);
- const entries=[{station:a,start:0,end:1140000-begin,track:{...ambulance,sourceOffset:begin,fadeMs:42000}},{station:b,start:1500000,end:1500000+fire.ms,track:fire}];
+ const entries=[{station:a,start:0,end:1140000-begin,track:{...ambulance,sourceOffset:begin,fadeMs:42000}},{station:b,start:1500000,end:1500000+fire.ms,track:fire},{station:[0,2,4,6,8][Math.floor(rng()*5)],start:2700000,end:2700000+fire.ms,track:fire}];
  specialCache.set(block,entries);if(specialCache.size>8)specialCache.delete(specialCache.keys().next().value);return entries;
 }
 function build(){schedules=pools.map((p,i)=>{const tracks=shuffle((i===8||i%2?p:[...p,...shuffle(ambient.filter(t=>t.ms<480000&&!special(t)),321+i).slice(0,2)]).filter(t=>!special(t)),19273+i*137);let total=0;return {tracks:tracks.map(t=>{const start=total;total+=t.ms;return {...t,start,end:total}}),total}})}
