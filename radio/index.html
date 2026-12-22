@@ -129,9 +129,9 @@ function specialBlock(block){
  const b=[0,2,4,6,8][Math.floor(rng()*5)];
  const begin=300000+Math.floor(rng()*500000);
  const entries=[{station:a,start:0,end:1140000-begin,track:{...ambulance,sourceOffset:begin,fadeMs:42000}}];
- // Six non-overlapping Fires transmissions, spaced across the remaining hour.
- const first=1140000-begin+30000, spacing=(period-first-fire.ms)/5;
- for(let j=0;j<6;j++){const start=Math.floor(first+j*spacing);entries.push({station:j===0?b:[0,2,4,6,8][Math.floor(rng()*5)],start,end:start+fire.ms,track:fire});}
+ // Three non-overlapping Fires transmissions, spaced across the remaining hour.
+ const first=1140000-begin+30000, spacing=(period-first-fire.ms)/2;
+ for(let j=0;j<3;j++){const start=Math.floor(first+j*spacing);entries.push({station:j===0?b:[0,2,4,6,8][Math.floor(rng()*5)],start,end:start+fire.ms,track:fire});}
  specialCache.set(block,entries);if(specialCache.size>8)specialCache.delete(specialCache.keys().next().value);return entries;
 }
 function build(){schedules=pools.map((p,i)=>{const tracks=shuffle((i===8||i%2?p:[...p,...shuffle(ambient.filter(t=>t.ms<480000&&!special(t)),321+i).slice(0,2)]).filter(t=>!special(t)),19273+i*137);let total=0;return {tracks:tracks.map(t=>{const start=total;total+=t.ms;return {...t,start,end:total}}),total}})}
