@@ -300,7 +300,7 @@ async function start(){
  }catch(e){stop();$('status').textContent='Press Start to retry. '+e.message}
 }
 function stop(){
- sweep=null;startPresses=[];
+ sweep=null;startPresses=[];$('start').classList.remove('active');
  if(running)eventLog("Receiver stopped");running=false;
  if(ctx){
   target(master.gain,0);
@@ -323,5 +323,5 @@ $('marks').innerHTML='<path d="M5 46H475" stroke-width="1.6"/><g stroke="none" f
 for(let i=0;i<5;i++){const b=document.createElement('button');b.textContent='CH '+(i+1);b.onclick=()=>{move(90+i*4);start()};$('channels').append(b)}
 $('knob').onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,f};$('knob').setPointerCapture(e.pointerId)};$('knob').onpointermove=e=>{if(drag)move(drag.f+(drag.y-e.clientY+e.clientX-drag.x)*.065)};$('knob').onlostpointercapture=()=>drag=null;$('knob').addEventListener('wheel',e=>{e.preventDefault();move(f-Math.sign(e.deltaY)*.12)},{passive:false});$('knob').onkeydown=e=>{if(['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].includes(e.key)){e.preventDefault();move(f+(['ArrowUp','ArrowRight'].includes(e.key)?.1:-.1))}};
 function glassMove(e){const r=$('glass').querySelector('svg').getBoundingClientRect();move(88+20*((e.clientX-r.left)/r.width*480-48)/400)}$('glass').onpointerdown=e=>{$('glass').setPointerCapture(e.pointerId);glassMove(e)};$('glass').onpointermove=e=>{if($('glass').hasPointerCapture(e.pointerId))glassMove(e)};
-$('start').onclick=()=>{const t=performance.now();startPresses=startPresses.filter(p=>t-p<2500);startPresses.push(t);if(!sweep&&startPresses.length>=5){const p=(f-88)/20;sweep={at:t,phase:Math.random()<.5?p:2-p};startPresses=[];eventLog('Receiver drift engaged');}start()};$('stop').onclick=stop;$('fine').onclick=()=>{move(90+4*clamp(Math.round((f-90)/4),0,4));eventLog('Fine tune engaged / '+f.toFixed(2)+' MHz')};$('show').onclick=()=>{if(running){lastSync=-Infinity;tick()}else refreshStandby();$('log').showModal()};$('close').onclick=()=>$('log').close();setInterval(tick,mobileAudio?100:40);setInterval(()=>{if(!running&&$('log').open)refreshStandby()},250);setInterval(()=>{$('clock').textContent=new Date(now()).toISOString().slice(11,19)+' UTC'},1000);setInterval(correctClock,300000);draw();eventLog('radio debug ready');loadPoetry();
+$('start').onclick=()=>{const t=performance.now();startPresses=startPresses.filter(p=>t-p<2500);startPresses.push(t);if(!sweep&&startPresses.length>=5){const p=(f-88)/20;sweep={at:t,phase:Math.random()<.5?p:2-p};startPresses=[];$('start').classList.add('active');}start()};$('stop').onclick=stop;$('fine').onclick=()=>{move(90+4*clamp(Math.round((f-90)/4),0,4));eventLog('Fine tune engaged / '+f.toFixed(2)+' MHz')};$('show').onclick=()=>{if(running){lastSync=-Infinity;tick()}else refreshStandby();$('log').showModal()};$('close').onclick=()=>$('log').close();setInterval(tick,mobileAudio?100:40);setInterval(()=>{if(!running&&$('log').open)refreshStandby()},250);setInterval(()=>{$('clock').textContent=new Date(now()).toISOString().slice(11,19)+' UTC'},1000);setInterval(correctClock,300000);draw();eventLog('radio debug ready');loadPoetry();
 </script></body></html>
