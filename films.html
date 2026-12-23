@@ -359,6 +359,7 @@ body.cinema-preview #preview-title.visible-title{animation:preview-title-fade 11
 @media (max-width:700px), (hover:none) and (pointer:coarse){
   #viewer:not(.preview-playing) #archive-preview{display:none!important}
 }
+#viewer:has(#screen:not([hidden])){justify-content:flex-start;overflow:auto;min-height:0} #viewer #screen:not([hidden]){flex:none} #caption a{color:inherit;text-decoration:underline}
 </style>
 <link rel="stylesheet" href="archive-index.css">
 </head>
@@ -400,15 +401,12 @@ body.cinema-preview #preview-title.visible-title{animation:preview-title-fade 11
 <div aria-live="polite" aria-atomic="true">
 <div class="details"><h2 id="work"></h2><div class="meta" id="meta"></div></div>
 <p id="caption"></p>
-<button id="more" hidden aria-haspopup="dialog">read full description</button>
+
 </div>
 <a class="direct" target="_blank" rel="noopener" id="direct">watch on YouTube</a>
 </section>
 </main>
-<dialog id="notes" aria-labelledby="noteTitle">
-<form method="dialog"><h2 id="noteTitle"></h2><button class="close-note" autofocus>close</button></form>
-<div id="text"></div>
-</dialog>
+
 <footer>
 
 <a href="https://gofund.me/5230ddea1" target="_blank" rel="noopener noreferrer">support me</a>
@@ -438,7 +436,10 @@ const films = [
   "id": "HTGlmjqWpxU",
   "duration": "0:20",
   "title": "VHS fragment",
-  "note": "An attempt to imitate the effect of backlit animation on VHS, featuring the opening title cards of an imaginary Saturday morning cartoon. The music is an excerpt from The Agalma (2020)."
+  "note": "An attempt to imitate the effect of backlit animation on VHS, featuring the opening title cards of an imaginary Saturday morning cartoon. The music is an excerpt from The Agalma (2020).",
+  "links": {
+   "The Agalma": "music.html#track-66"
+  }
  },
  {
   "year": "2026",
@@ -459,14 +460,20 @@ const films = [
   "id": "Jjt2-QfPgDg",
   "duration": "3:02",
   "title": "Sold",
-  "note": "A digital painting shown as a short film, accompanied by December Song."
+  "note": "A digital painting shown as a short film, accompanied by December Song.",
+  "links": {
+   "December Song": "music.html#track-1"
+  }
  },
  {
   "year": "2026",
   "id": "uJWd_kXG2Zw",
   "duration": "12:03",
   "title": "The Apple",
-  "note": "An animation attempting to capture the ambience of looking out across the Irish Sea from Skelmersdale, with the mountains of North Wales to the left and the fells of the Lake District to the right. The arrangement of roads and buildings across the landscape bears a curious resemblance to an apple eating itself."
+  "note": "An animation attempting to capture the ambience of looking out across the Irish Sea from Skelmersdale, with the mountains of North Wales to the left and the fells of the Lake District to the right. The arrangement of roads and buildings across the landscape bears a curious resemblance to an apple eating itself. Using an excerpt from the song rusholme.",
+  "links": {
+   "rusholme": "music.html#track-63"
+  }
  },
  {
   "year": "2026",
@@ -480,7 +487,7 @@ const films = [
   "id": "gEkW3pWlJOk",
   "duration": "8:29",
   "title": "Slime Demo",
-  "note": "A soundscape released under the moniker Peaches Geldof."
+  "note": "A soundscape."
  },
  {
   "year": "2024",
@@ -641,7 +648,7 @@ const films = [
   "id": "js7gg2F__f8",
   "duration": "28:51",
   "title": "Samantha",
-  "note": "A sound work released as Peaches Geldof."
+  "note": "A sound work."
  },
  {
   "year": "2020",
@@ -749,6 +756,7 @@ const films = [
   "note": ""
  }
 ];
+function renderNote(el,note,links={}){el.replaceChildren();const keys=Object.keys(links);if(!keys.length){el.textContent=note;return;}let rest=note;while(rest){let key=keys.filter(k=>rest.includes(k)).sort((a,b)=>rest.indexOf(a)-rest.indexOf(b)||b.length-a.length)[0];if(!key){el.append(document.createTextNode(rest));break;}let i=rest.indexOf(key);el.append(document.createTextNode(rest.slice(0,i)));const a=document.createElement('a');a.href=links[key];a.textContent=key;el.append(a);rest=rest.slice(i+key.length);}}
 const byId=id=>document.getElementById(id);
 const make=(tag,txt,cls)=>{
  const el=document.createElement(tag);
@@ -798,28 +806,8 @@ function play(f){
  screenBox.replaceChildren(iframe);
 }
 let selected;
-function fitCaption(){
- if(!selected)return;
- const note=selected.note,caption=byId('caption'),more=byId('more');
- caption.hidden=!note;
- caption.textContent=note;
- more.hidden=true;
- if(!note)return;
- const minimum=Math.min(screenBox.clientWidth*9/16,innerHeight*.36);
- if(note.length>550||screenBox.clientHeight<minimum-2){
-   more.hidden=false;
-   caption.textContent=note.split(/\n\n|(?<=\.) /)[0];
-   if(note.length>550)caption.textContent=note.split('\n')[0];
-   if(screenBox.clientHeight<minimum-2)caption.hidden=true;
- }
-}
-byId('more').onclick=()=>{
- byId('noteTitle').textContent=selected.title;
- byId('text').replaceChildren(...selected.note.split('\n\n').map(t=>make('p',t)));
- byId('notes').showModal();
- byId('notes').scrollTop=0;
-};
-window.addEventListener('resize',fitCaption);
+function fitCaption(){if(!selected)return;const caption=byId('caption');caption.hidden=!selected.note;renderNote(caption,selected.note,selected.links);}
+
 let previewPlayer=null,previewActive=false,previewMuted=true,previewTimer,previewWatch,previewBag=[],previewGeneration=0;
 function previewClear(){clearTimeout(previewTimer);clearTimeout(previewWatch);}
 function previewNext(){
@@ -866,7 +854,7 @@ byId('preview-stop').onclick=stopPreview;
 byId('preview-sound').onclick=()=>{if(!previewPlayer||!previewPlayer.isMuted)return;previewMuted=!previewPlayer.isMuted();if(previewMuted)previewPlayer.mute();else{previewPlayer.unMute();previewPlayer.setVolume(100);}byId('preview-sound').textContent=previewMuted?'unmute':'mute';};
 
 function show(start=false){
- if(byId('notes').open)byId('notes').close();
+
  const key=location.hash.slice(1);
  const f=films.find(x=>x.id===key);
  if(previewActive)stopPreview();
@@ -881,7 +869,7 @@ function show(start=false){
   byId('work').textContent='';
   byId('meta').textContent='';
   byId('caption').textContent='';
-  byId('more').hidden=true;
+
   document.querySelectorAll('.film[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
   openYear(null);
   document.title='Films — Jacob Samuel Kelly';
