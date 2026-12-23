@@ -187,7 +187,7 @@ body.profile-open>header,body.profile-open>footer{flex:none}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline}
 .film{display:block;line-height:1.18;overflow-wrap:anywhere}
-.meta,.direct{font-variant-numeric:tabular-nums;color:#666;font-size:.75rem}
+.meta{font-variant-numeric:tabular-nums;color:#666;font-size:.75rem}
 .film:hover .name{text-decoration:underline}
 .film:hover{text-decoration:none}
 .film[aria-current]{text-shadow:0.3px 0 currentColor}
@@ -203,7 +203,6 @@ a:hover{text-decoration:underline}
 .details h2{margin:0!important;font-weight:bold}
 .meta{line-height:1.5}
 .profile-view .bio #caption{max-width:65ch;line-height:1.45}
-.direct{text-decoration:underline;text-underline-offset:2px}
 #viewer{min-width:0}
 @media(max-width:700px){
  header{padding:12px 6px 6px}header h1{font-size:1.55rem}
@@ -405,7 +404,6 @@ body.cinema-preview #preview-title.visible-title{animation:preview-title-fade 11
 <p id="caption"></p>
 
 </div>
-<a class="direct" target="_blank" rel="noopener" id="direct">watch on YouTube</a>
 </section>
 </main>
 
@@ -678,7 +676,7 @@ const films = [
   "id": "5AoHd84rs10",
   "duration": "10:07",
   "title": "Tabret Tabret",
-  "note": "Digital art and film score, with references to horror and magic."
+  "note": "Music with references to horror and magic. A tabret is a small hand drum mentioned in the Bible, held in one hand and struck with the other."
  },
  {
   "year": "2020",
@@ -692,7 +690,7 @@ const films = [
   "id": "V5PLBGWcMK4",
   "duration": "15:20",
   "title": "Oumuamua",
-  "note": ""
+  "note": "Music about exploration, made in response to ʻOumuamua, the first object we recognised as having come from outside our solar system. Its Hawaiian name means ‘scout’."
  },
  {
   "year": "2020",
@@ -740,8 +738,8 @@ const films = [
   "year": "2019",
   "id": "TcK83uz36J4",
   "duration": "34:51",
-  "title": "ambulance land",
-  "note": ""
+  "title": "Ambulance Land",
+  "note": "You can’t take in a landscape all at once. For ‘Ambulance Land’ I made screen prints of photographs of trees, pieced them together into a panorama and animated it as a slow pan. I wanted to recreate the feeling of moving through a landscape.\n\nI wanted the music to take just as long to get to know, changing shape as you move through it. It explores the effects of industry and human activity on the natural world. I was thinking of Delia Derbyshire’s electronic realisation of Ron Grainer’s ‘Doctor Who’ theme and the music of ‘The X-Files’.\n\nFor all that sound can feel quite ethereal, there’s no sound in a vacuum. The music is physically there in the air between you and the speaker."
  },
  {
   "year": "2019",
@@ -754,8 +752,8 @@ const films = [
   "year": "2018",
   "id": "62NQPR_po-8",
   "duration": "8:45",
-  "title": "fuckoffalypse",
-  "note": ""
+  "title": "Fuckoffalypse",
+  "note": "Music exploring the destruction of the natural world."
  },
  {
   "year": "2017",
@@ -878,7 +876,6 @@ function show(start=false){
  byId('archive-preview').hidden=!!f;
  if(f&&previewActive)stopPreview();
  screenBox.hidden=!f;
- byId('direct').hidden=!f;
  if(!f){
   selected=null;
   screenBox.replaceChildren();
@@ -901,7 +898,6 @@ function show(start=false){
  byId('meta').textContent=f.duration;
  selected=f;
  fitCaption();
- byId('direct').href='https://www.youtube.com/watch?v='+f.id;
 
  const local=location.protocol==='file:';
  if(start&&!local){play(f);return}
@@ -911,7 +907,7 @@ function show(start=false){
  img.onerror=()=>{img.remove();btn.lastElementChild.textContent='▶  '+f.title;};
  img.src='https://i.ytimg.com/vi/'+f.id+'/hqdefault.jpg';
  btn.append(img,make('span','▶  play film'));
- btn.onclick=()=>local?byId('direct').click():play(f);
+ btn.onclick=()=>play(f);
  screenBox.replaceChildren(btn);
 }
 byId('list').addEventListener('click',e=>{
