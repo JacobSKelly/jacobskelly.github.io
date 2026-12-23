@@ -320,10 +320,19 @@ a:hover{text-decoration:underline}
 #year-list a.year{margin-block-end:.65rem}
 #play-all{margin-block-start:.65rem}
 @media(orientation:landscape) and (min-height:651px){#viewer #archive-intro:not([hidden]){top:46%}}
-@media(orientation:portrait) and (max-width:850px){body.profile-open{height:auto;min-height:100dvh}.profile-view{min-height:70vh}}
 #caption a{color:inherit;text-decoration:underline}
 </style>
 <link rel="stylesheet" href="archive-index.css">
+<style>
+.profile-view{grid-template-rows:minmax(0,1fr)}
+.profile-view #viewer{min-height:0;overflow:auto;justify-content:safe center}
+#viewer #screen{flex:none;min-height:54px}
+#viewer #caption{flex:0 1 auto;min-height:3em;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+@media(orientation:portrait) and (max-width:850px){
+ .profile-view{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,40%) minmax(0,1fr)}
+ .profile-view .exhibitions{height:auto}
+}
+</style>
 </head>
 <body class="profile-open">
 <header>
@@ -363,7 +372,7 @@ a:hover{text-decoration:underline}
 <div id="archive-intro"><p>A collection of music, sound recordings, loops and fragments.</p><a id="radio-preview" href="/radio/">click here for interactive demonstration</a></div>
 <div id="screen" hidden><audio id="audio" controls preload="none" aria-label="Audio player"></audio></div>
 <div class="details" id="details" hidden><h2 id="work"></h2><span id="meta"></span></div>
-<p id="caption" hidden></p>
+<p id="caption" tabindex="0" hidden></p>
 <p id="error" role="status" hidden>Audio could not be loaded.</p>
 </section>
 </main>
@@ -491,22 +500,6 @@ const tracks=[
   "links": {
    "bānhūs": "films.html#4nHMu962dF8"
   }
- },
- {
-  "title": "Rainhouse - Untitled Loop",
-  "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/Rainhouse%20-%20Untitled%20Loop.m4a",
-  "id": 26,
-  "year": "2022",
-  "note": "",
-  "date": "13 December 2022"
- },
- {
-  "title": "The Afterimage Technique Loop",
-  "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/Peaches%20Geldof%20-%20Afterimage%20Technique%20Loop.m4a",
-  "id": 21,
-  "year": "2022",
-  "note": "",
-  "date": "12 December 2022"
  },
  {
   "title": "sleepwalking",
@@ -671,13 +664,6 @@ const tracks=[
   }
  },
  {
-  "title": "The Saola - Pseudoryx nghetinhensis Loop",
-  "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/The%20Saola%20-%20Pseudoryx%20nghetinhensis%20Loop.m4a",
-  "id": 5,
-  "year": "2020",
-  "note": "A loop from pseudoryx nghetinhensis (2020)."
- },
- {
   "title": "blue bears",
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/blue%20bears.m4a",
   "id": 10,
@@ -701,27 +687,8 @@ const tracks=[
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/PEACHES.m4a",
   "id": 24,
   "year": "2020",
-  "note": "A photographic short with music. See ‘Peaches’.",
-  "date": "4 December 2020",
-  "links": {
-   "Peaches": "films.html#UPpIF1uHZtI"
-  }
- },
- {
-  "title": "brig 2",
-  "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/Peaches%20Geldof%20-%20brig%202.m4a",
-  "id": 61,
-  "year": "2020",
-  "note": "",
-  "date": "Uploaded 2 December 2020"
- },
- {
-  "title": "brigitte",
-  "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/Peaches%20Geldof%20-%20brigitte.m4a",
-  "id": 22,
-  "year": "2020",
-  "note": "",
-  "date": "Uploaded 1 December 2020"
+  "note": "A foley piece commissioned by the artist Brigitte Jurack for her film ‘What’s Left Behind’, part of the digital archive for her 2021 exhibition at Williamson Art Gallery, Wirral.",
+  "date": "4 December 2020"
  },
  {
   "title": "Shira",
@@ -752,7 +719,7 @@ const tracks=[
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/untitled.m4a",
   "id": 38,
   "year": "2020",
-  "note": "happy halloween",
+  "note": "A sound piece inspired by the Halloween season. Made on the day.",
   "date": "31 October 2020"
  },
  {
@@ -760,18 +727,15 @@ const tracks=[
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/Peaches%20Geldof%20-%20Samantha.m4a",
   "id": 23,
   "year": "2020",
-  "note": "A sound work. See ‘Samantha’.",
-  "date": "25 October 2020",
-  "links": {
-   "Samantha": "films.html#js7gg2F__f8"
-  }
+  "note": "Ambient music.",
+  "date": "25 October 2020"
  },
  {
   "title": "Siphonophore",
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/Siphonophore.m4a",
   "id": 30,
   "year": "2020",
-  "note": "",
+  "note": "A fear of the deep blue sea. Music exploring the depth of the unknown, made for my film ‘Siphonophore’.\n\nWhat looks like a single animal drifting through the sea is a whole colony. Some parts swim, some catch food, others digest it. I like the difficulty of saying where one animal ends and the next begins.",
   "date": "Uploaded 21 October 2020"
  },
  {
@@ -801,26 +765,23 @@ const tracks=[
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/Tabret%20Tabret.m4a",
   "id": 34,
   "year": "2020",
-  "note": "Digital art and film score, with references to horror and magic. See ‘Tabret Tabret’.",
-  "date": "3 October 2020",
-  "links": {
-   "Tabret Tabret": "films.html#5AoHd84rs10"
-  }
+  "note": "Music with references to horror and magic. A tabret is a small hand drum mentioned in the Bible, held in one hand and struck with the other.",
+  "date": "3 October 2020"
  },
  {
   "title": "Fallowfield",
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/Fallowfield.m4a",
   "id": 51,
   "year": "2020",
-  "note": "",
+  "note": "Ambient music and foley recorded in Fallowfield with a shotgun microphone.",
   "date": "19 September 2020"
  },
  {
-  "title": "OUMUAMUA",
+  "title": "Oumuamua",
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/OUMUAMUA.m4a",
   "id": 60,
   "year": "2020",
-  "note": "",
+  "note": "Music about exploration, made in response to ʻOumuamua, the first object we recognised as having come from outside our solar system. Its Hawaiian name means ‘scout’.",
   "date": "18 August 2020"
  },
  {
@@ -897,15 +858,18 @@ const tracks=[
   }
  },
  {
-  "title": "ambulance land",
+  "title": "Ambulance Land",
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/ambulance%20land.m4a",
   "id": 43,
   "year": "2019",
-  "note": "",
-  "date": "16 November 2019"
+  "note": "You can’t take in a landscape all at once. For ‘Ambulance Land’ I made screen prints of photographs of trees, pieced them together into a panorama and animated it as a slow pan. I wanted to recreate the feeling of moving through a landscape.\n\nI wanted the music to take just as long to get to know, changing shape as you move through it. It explores the effects of industry and human activity on the natural world. I was thinking of Delia Derbyshire’s electronic realisation of Ron Grainer’s ‘Doctor Who’ theme and the music of ‘The X-Files’.\n\nFor all that sound can feel quite ethereal, there’s no sound in a vacuum. The music is physically there in the air between you and the speaker.",
+  "date": "16 November 2019",
+  "links": {
+   "Ambulance Land": "films.html#TcK83uz36J4"
+  }
  },
  {
-  "title": "rf",
+  "title": "Rainforest Breakdown",
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/rf.m4a",
   "id": 28,
   "year": "2019",
@@ -913,36 +877,12 @@ const tracks=[
   "date": "Uploaded 5 November 2019"
  },
  {
-  "title": "koyanisqaatsi",
-  "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/koyanisqaatsi.m4a",
-  "id": 57,
-  "year": "2019",
-  "note": "",
-  "date": "Uploaded 29 October 2019"
- },
- {
-  "title": "fuckoffalypse",
+  "title": "Fuckoffalypse",
   "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/fuckoffalypse.m4a",
   "id": 14,
   "year": "2018",
-  "note": "",
+  "note": "Music exploring the destruction of the natural world.",
   "date": "15 February 2018"
- },
- {
-  "title": "FRUIT EATING ITSELF",
-  "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/FRUIT%20EATING%20ITSELF.m4a",
-  "id": 53,
-  "year": "2018",
-  "note": "",
-  "date": "Uploaded 9 February 2018"
- },
- {
-  "title": "Influences part 2",
-  "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/Influences%20part%202.m4a",
-  "id": 54,
-  "year": "2016",
-  "note": "",
-  "date": "25 May 2016"
  },
  {
   "title": "Cast 2",
@@ -951,14 +891,6 @@ const tracks=[
   "year": "2016",
   "note": "",
   "date": "Uploaded 11 March 2016"
- },
- {
-  "title": "Fuckoffalypse",
-  "url": "https://ambienttracks.s3.eu-west-2.amazonaws.com/Fuckoffalypse.m4a",
-  "id": 13,
-  "year": "2016",
-  "note": "",
-  "date": "15 January 2016"
  },
  {
   "title": "New Shoes",
@@ -1046,6 +978,7 @@ function show(){
  byId('error').hidden=true;
  byId('work').textContent=i<0?'':tracks[i].title;
  byId('meta').textContent=i<0||tracks[i].year==='Undated'?'':(tracks[i].date||tracks[i].year);
+ byId('viewer').scrollTop=byId('caption').scrollTop=0;
  byId('caption').hidden=i<0||!tracks[i].note;renderNote(byId('caption'),i<0?'':tracks[i].note,i<0?{}:tracks[i].links);
  document.title=(i<0?'':tracks[i].title+' — ')+'Music — Jacob Samuel Kelly';
  for(const link of list.querySelectorAll('a')){
