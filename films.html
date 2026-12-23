@@ -301,8 +301,8 @@ a:hover{text-decoration:underline}
 #caption{white-space:pre-line}
 #more,.close-note{cursor:pointer;background:none;font:inherit;color:inherit;border:0;text-decoration:underline;text-underline-offset:3px}
 #more{font-size:.8rem;margin-bottom:.6rem}
-#notes{margin:auto;padding:1.25rem;width:min(92vw,65ch);max-height:88dvh;border:1px solid #ccc;color:#111;text-align:left;line-height:1.45;font-size:.92rem}
-#notes::backdrop{background:rgba(0,0,0,.42)}
+
+
 #notes h2{font-size:1rem}
 #notes p{margin-top:.9rem}
 #notes form{display:flex;justify-content:space-between;position:sticky;top:-1.25rem;background:white;padding:1rem 0;margin:-1rem 0 -.5rem}
@@ -360,6 +360,8 @@ body.cinema-preview #preview-title.visible-title{animation:preview-title-fade 11
   #viewer:not(.preview-playing) #archive-preview{display:none!important}
 }
 #viewer:has(#screen:not([hidden])){justify-content:flex-start;overflow:auto;min-height:0} #viewer #screen:not([hidden]){flex:none} #caption a{color:inherit;text-decoration:underline}
+/* Full descriptions remain inline below the film. */
+#viewer:has(#screen:not([hidden])){justify-content:flex-start;overflow-y:auto;overflow-x:hidden} #viewer #caption{white-space:pre-wrap;max-height:none;overflow:visible;display:block} #viewer #caption[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="archive-index.css">
 </head>
@@ -591,15 +593,15 @@ const films = [
   "year": "2021",
   "id": "Sl5XByhnpx0",
   "duration": "6:38",
-  "title": "solve coagula",
-  "note": "A short film with photography and foley."
+  "title": "Solve Coagula",
+  "note": "Music exploring the alchemical concept of solve et coagula: dissolution and recombination, breaking things down so that they can take on new forms."
  },
  {
   "year": "2021",
   "id": "K2I8JOIifZc",
   "duration": "6:01",
   "title": "anthrocene",
-  "note": "A photographic short with a dark soundtrack."
+  "note": "A short film moving through virtual shells of the environment in 3D, using techniques similar to Blind Alley, nihtsċada (Nightshade) and joiner, accompanied by an original soundtrack."
  },
  {
   "year": "2021",
